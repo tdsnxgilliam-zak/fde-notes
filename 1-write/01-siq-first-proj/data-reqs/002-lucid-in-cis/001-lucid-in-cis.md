@@ -2,28 +2,153 @@
 tags:
   - fde
 ---
-## What is the goal of this exercise
+# Lucid → CIS build assessment: agent instructions
+
+> **For the agent reading this:** this file is your whole brief. Read all of it before you call any tool. Do **one shaded region per run**, update the two outputs (the artifact and the Lucid page), record progress in the **Run log** at the bottom, then **stop and wait** for the user to name the next region.
+
+## 1. Goal
 ---
-We need to understand the feasibility, required work, estimated hours, number of components, new vs. existing builds (not taking existing NDPs that aren't related), new APIs that need to be built,  and overall just the effort it would take to build each of the required components of the aspirational lucid chart in the current development ecosystem in CIS.
+Work out how feasible each component of the **aspirational Lucid chart** is to build in the **current CIS development ecosystem** (built with **Dev Studio**), and how much work it would take. For every component, determine:
 
-## Overall Steps
+- Whether it's **feasible** in CIS today (Yes / Partial / No + why)
+- **New vs. existing**: does a CIS build, API, MCP or NDP already cover it? Mention NDPs related to the build but do not assume they can be reused, they are only precedent.
+- **New APIs/MCPs** that must be built, with a rough contract (purpose, inputs, outputs, caller)
+- **Required work** as concrete build items
+- **Effort** as a T-shirt size plus an hour range (rubric in §6)
+- **Dependencies** on other components or regions
+- **Problems / risks / open questions**
+
+The chart is the build diagram for the first FDE project: capturing MicroSMB through the **MyCTO agent**, a proactive agent that connects uncaptured small businesses to distribution. Read `../001-lucid-chart.md` for the chart summary, workflow steps and human gates.
+
+## 2. Inputs & sources
 ---
-Go through each shaded area one at a time and identify what needs to be built for that component to exist. There are lots of references to Azure and other services, ignore those. We must assume the build will be conducted in the CIS ecosystem with the components/requests available to be built using dev studio.
 
-There is a document in the `../res` folder of this directory with more and even redundant information on what MCPs/APIs/etc. exist within our ecosystem as well - when needed - query that for gaps only to verify that gap exists.
+| Input | Location |
+|---|---|
+| Aspirational chart (page 1, "Architecture") | https://lucid.app/lucidchart/042d477d-7b02-4a31-b08b-3d137e2e63ee/edit |
+| Target page for the CIS chart | Same doc, **page 2 "1.1 - MVP in CIS"** (currently empty) |
+| Chart summary | `../001-lucid-chart.md` |
+| Business context | `../../problem-definition/004-business-case-brief.md`, `../../intake/006-post-reyna-intake-planning.md` |
+| Ecosystem inventory (MCPs/APIs/etc.) | `../res/` (the user will add it; it may be redundant/noisy) |
 
-One important aspect of this project is agent isolation as a security measure, keep that in mind when defining components
+**Source priority (strict):**
+1. **Atlassian MCP** (Confluence + Jira) is the primary source for anything about the current CIS ecosystem, Dev Studio capabilities and existing builds. Search it first for every component.
+2. **CIS API KB MCP** (`gateway-cis-api-kb`) plus the doc in `../res/` are secondary. Use them **only to verify a gap** that Atlassian didn't resolve, i.e. to confirm whether something exists before you call it "new".
+3. Other MCPs or docs only when 1 and 2 have nothing.
 
-At the bottom of each section, include a security section on what needs to be built to ensure the componets are secure.
+If `../res/` is still empty, carry on with sources 1 and 2 and note that in the run's "Problems" section. Don't stop.
 
-Also include a traceability/observability layer for each major component of the chart, this will be required.
+**Cite every ecosystem claim** (Confluence page title + link, Jira key, or KB API name). If nothing can be found, say "not found in Atlassian/KB" explicitly. Don't guess.
 
-Create a new document for each shaded region.
+## 3. Ground rules
+---
+- **Ignore Azure.** The chart references Azure OpenAI, AI Search, Key Vault, Entra, Monitor, PostgreSQL and similar. Treat each one as a *capability need* and map it to the CIS / Dev Studio equivalent. If there's no equivalent, that's a gap (a new build). Record the mapping (Azure term → CIS equivalent or "gap").
+- **Agent isolation is a primary security requirement.** Each agent, journey agent, tool and data store must be scoped as narrowly as possible:
+  - Per-tenant data isolation, so no agent can read another customer's context
+  - Each agent gets only the tools/APIs its journey needs (least privilege, explicit allow-lists)
+  - Agents don't call each other directly; they communicate only through the orchestrator
+  - Context is passed in scoped slices from the Context Assembler, never as raw store access
+  - Separate credentials/identities per agent; no shared service account
+  - Every step that spends money or changes something keeps a human gate (owner approval, credit, margin; see `../001-lucid-chart.md`)
+- **Traceability / observability is mandatory** for every major component: what gets logged, trace/correlation IDs across agent → orchestrator → API, where logs and traces go in CIS, what metrics and alerts exist, and how the audit trail lets a human replay a decision.
+- Stay inside the region you're working on. If you spot a cross-region dependency, record it and leave it for that region's run.
 
-You must use Atlassian MCP to understand and speak to the current ecosystem, use other MCPs or documents only when information is missing from the Atlassian MCP.
+## 4. Region order
+---
+Shaded regions, one per run:
 
-Start with **AI Core** → **Context Engine** and then I will define which section is next.
+| # | Region | Status |
+|---|---|---|
+| 1 | AI Core (MyCTO router, Workflow Orchestrator, 9 journey agents, LLM) | ☐ |
+| 2 | Context Engine (tenant profile & inventory, long-context memory, retrieval index, Q2C record, Context Assembler) | ☐ |
+| 3 | Integration | ☐ (user decides) |
+| 4 | Channels | ☐ (user decides) |
+| 5 | Governance (this run also consolidates the security items from every earlier region) | ☐ (user decides) |
+| 6 | External (contracts/adapters to external systems only, not the external systems themselves) | ☐ (user decides) |
 
+Run 1 = **AI Core**. Run 2 = **Context Engine**. After that, the user names the next region. Tick the box when a region is done.
 
+## 5. Per-run procedure
+---
+1. **Read the chart.** Use the Lucid MCP to read page 1 and list every shape in the region you're working on, including the connectors that enter and leave it. Save that shape list as the region's scope.
+2. **Research each component** in source-priority order (§2). Find what exists, what's partial and what's missing.
+3. **Analyze each component** using the template in §7.
+4. **Write the region's security section** and its **observability section**, both required.
+5. **Update the artifact** (§8): add this region's section and update the roll-up and decision log.
+6. **Update the Lucid page** (§9).
+7. **Update the Run log** at the bottom of this file and tick the region in §4.
+8. **Stop.** Give the user a 5-line summary (component count, new vs. existing, total hours, top 3 risks, the artifact link) and ask which region is next.
 
+## 6. Estimation rubric
+---
 
+| Size | Hours | Meaning |
+|---|---|---|
+| XS | ≤ 8h | Configuration only / reuse an existing build |
+| S | 8–24h | Small Dev Studio build or extend an existing API |
+| M | 24–80h | New component or new API with a clear pattern in CIS |
+| L | 80–200h | New component with no CIS precedent, or one with multiple integrations |
+| XL | 200h+ | Must be split. Break it into smaller items before you estimate. |
+
+Give every estimate a **confidence** (High/Med/Low) and the **assumptions** behind it. Roll the hours up per region (min–max) and across all completed regions.
+
+## 7. Component template (repeat for each component)
+---
+- **Name / chart label**
+- **What it does** (1–2 lines, from the chart)
+- **Azure term → CIS equivalent** (or "gap")
+- **Existing CIS coverage**: what exists, with citations
+- **Feasibility**: Yes / Partial / No, plus the reason
+- **Build type**: Reuse / Extend / New
+- **New APIs/MCPs**: name, purpose, inputs → outputs, caller, auth model
+- **Work items**: a bulleted list of build tasks
+- **Isolation design**: tenant scope, tool allow-list, identity
+- **Observability hooks**: logs, trace IDs, metrics, audit events
+- **Effort**: size · hours · confidence · assumptions
+- **Dependencies**
+- **Problems / open questions**
+
+Every region section ends with **Security (what must be built)** and **Traceability / Observability** subsections.
+
+## 8. Output A: the single running artifact
+---
+- There is **one** Claude artifact (HTML) for the whole assessment. Do **not** create one per region. Each run adds to it.
+- Durable source file: `./artifact/lucid-in-cis.html` (in this folder). Edit this file and publish from it.
+- **First run:** create the file, publish it, then write the artifact URL into the Run log.
+- **Later runs:** read the URL from the Run log, read the live artifact (`Artifact` action `read`), merge your new region into `./artifact/lucid-in-cis.html`, then publish to the **same URL**. Never create a second artifact.
+- Structure:
+  1. **Header**: purpose, sources, last updated, regions completed (x/6)
+  2. **Executive roll-up**: a table with one row per region (component count, new/extend/reuse counts, new APIs, hours min–max, feasibility). Add totals.
+  3. **Decision log**: every non-obvious decision (Azure → CIS mappings, isolation choices, scope cuts), each with its rationale and date
+  4. **Problems & open questions**: across all regions, each with an owner if known
+  5. **One section per region**: the component cards from §7, the region's security section, its observability section, and its citations
+  6. **Cross-region dependencies**: a table
+- Keep it scannable: collapsible region sections, plus a component table at the top of each region.
+
+## 9. Output B: Lucid page "1.1 - MVP in CIS"
+---
+- Draw on **page 2 of the existing doc**. Don't edit page 1 and don't create a new document.
+- Mirror the shaded-region layout of page 1, but show the **CIS build**: label each component with its CIS equivalent and its effort size.
+- Color-code: **Reuse** (green), **Extend** (amber), **New** (red), **Gap / not feasible** (grey dashed).
+- Add the new APIs/MCPs as their own shapes, with connectors to their callers.
+- Show the isolation boundaries (agent ↔ orchestrator ↔ context slices) and the observability/audit path explicitly.
+- Each run adds or updates **only its region's** shapes. Leave the other regions as they are.
+- If the Lucid MCP can't edit page 2 of the existing doc (check `lucid_run_script` / the script catalog first), **stop and tell the user**. Don't fall back to a new doc unless the user agrees.
+
+## 10. Definition of done (per run)
+---
+- [ ] Every shape in the region is covered by a component card
+- [ ] Every "exists" claim has a citation; every "new" claim was gap-checked against the KB / res doc
+- [ ] The region has its security and observability sections
+- [ ] Artifact republished to the same URL; roll-up and decision log updated
+- [ ] Lucid page 2 updated for this region only
+- [ ] Run log updated; region ticked in §4
+- [ ] Stopped and asked the user for the next region
+
+## Run log
+---
+**Artifact URL:** _(set on first run)_
+**Lucid doc:** https://lucid.app/lucidchart/042d477d-7b02-4a31-b08b-3d137e2e63ee/edit (page "1.1 - MVP in CIS")
+
+| Date | Region | Components | Hours (min–max) | Notes |
+|---|---|---|---|---|

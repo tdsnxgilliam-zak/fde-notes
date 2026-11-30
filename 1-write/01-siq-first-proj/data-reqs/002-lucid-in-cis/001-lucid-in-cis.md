@@ -59,7 +59,7 @@ Shaded regions, one per run:
 
 | # | Region | Status |
 |---|---|---|
-| 1 | AI Core (MyCTO router, Workflow Orchestrator, 9 journey agents, LLM) | ☐ |
+| 1 | AI Core (MyCTO router, Workflow Orchestrator, 9 journey agents, LLM) | ☑ |
 | 2 | Context Engine (tenant profile & inventory, long-context memory, retrieval index, Q2C record, Context Assembler) | ☐ |
 | 3 | Integration | ☐ (user decides) |
 | 4 | Channels | ☐ (user decides) |
@@ -147,8 +147,9 @@ Every region section ends with **Security (what must be built)** and **Traceabil
 
 ## Run log
 ---
-**Artifact URL:** _(set on first run)_
-**Lucid doc:** https://lucid.app/lucidchart/042d477d-7b02-4a31-b08b-3d137e2e63ee/edit (page "1.1 - MVP in CIS")
+**Artifact URL:** https://claude.ai/artifact/RhQ6K6G8oA5gfJqqLdAC5q
+**Lucid doc:** https://lucid.app/lucidchart/042d477d-7b02-4a31-b08b-3d137e2e63ee/edit (page "1.1 - MVP in CIS", page id `WpqRmGTs~xm3`)
 
 | Date | Region | Components | Hours (min–max) | Notes |
 |---|---|---|---|---|
+| 2026-11-30 | 1 · AI Core | 13 (2 Reuse · 11 Extend · 0 New) + 4 new APIs/MCPs | 504–808 (432–696 components + 72–112 security/observability/eval) | Jira MCP auth failed (P-01), so no Jira citations; `res/` was empty (P-02). Page 2: title, legend (x 80) and AI Core region scaled 1.35× (x 1260–3555, y 260–1610); place later regions relative to it (D-10). AI Core container id `NLuRhB.NhhQE`. |

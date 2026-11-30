@@ -1,0 +1,557 @@
+<title>MyCTO CIS Build Assessment</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a build sheet. Narrow reading column, wide tables scroll in place, regions collapse. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#1b2230; --muted:#5a6475; --line:#d9dee6; --accent:#3b4cca;
+  --reuse:#2e7d32; --reuse-bg:#e6f4e7; --extend:#a86400; --extend-bg:#fff3dc; --new:#c62828; --new-bg:#fde8e8; --gap:#6b7280; --gap-bg:#f1f2f4;
+  --font-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1f28; --fg:#e6e9ef; --muted:#9aa3b2; --line:#2e3542; --accent:#8f9bff;
+  --reuse:#7fd08a; --reuse-bg:#183021; --extend:#f2b85c; --extend-bg:#33270f; --new:#ff8a8a; --new-bg:#3a1a1c; --gap:#a3aab6; --gap-bg:#242a34; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1f28; --fg:#e6e9ef; --muted:#9aa3b2; --line:#2e3542; --accent:#8f9bff;
+  --reuse:#7fd08a; --reuse-bg:#183021; --extend:#f2b85c; --extend-bg:#33270f; --new:#ff8a8a; --new-bg:#3a1a1c; --gap:#a3aab6; --gap-bg:#242a34; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3,h4{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.35rem;font-weight:600}
+h3{font-size:1.1rem;font-weight:600}
+h4{font-size:.95rem;font-weight:600}
+p{margin:0;max-width:72ch}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--line);padding-bottom:24px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px}
+.meta div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.meta dt{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.meta dd{margin:0}
+.progress{display:flex;gap:4px}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress span.done{background:var(--accent)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--font-mono);font-weight:500;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:600;border-top:2px solid var(--line)}
+.chip{display:inline-block;font-family:var(--font-mono);font-size:.7rem;font-weight:500;padding:1px 7px;border-radius:999px;border:1px solid;white-space:nowrap}
+.reuse{color:var(--reuse);background:var(--reuse-bg);border-color:var(--reuse)}
+.extend{color:var(--extend);background:var(--extend-bg);border-color:var(--extend)}
+.new{color:var(--new);background:var(--new-bg);border-color:var(--new)}
+.gap{color:var(--gap);background:var(--gap-bg);border-color:var(--gap);border-style:dashed}
+.pending{color:var(--muted)}
+details.region{border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+details.region>summary{cursor:pointer;padding:16px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;list-style:none}
+details.region>summary::-webkit-details-marker{display:none}
+details.region>summary::before{content:"▸";font-family:var(--font-mono);color:var(--muted)}
+details.region[open]>summary::before{content:"▾"}
+.region-body{padding:0 18px 22px;display:flex;flex-direction:column;gap:22px}
+details.card{border-top:1px solid var(--line);padding-top:4px}
+details.card>summary{cursor:pointer;padding:10px 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+details.card>summary h4{display:inline}
+dl.fields{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:8px 18px;margin:4px 0 14px}
+dl.fields dt{font-family:var(--font-mono);font-size:.74rem;color:var(--muted);padding-top:2px}
+dl.fields dd{margin:0;min-width:0}
+dl.fields ul{margin:0;padding-left:18px}
+code{font-family:var(--font-mono);font-size:.84em;background:var(--bg);padding:0 4px;border-radius:3px;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:.88rem}
+.cite{font-family:var(--font-mono);font-size:.75rem;color:var(--muted)}
+ol.cites{margin:0;padding-left:22px;font-size:.88rem;display:flex;flex-direction:column;gap:4px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:.85rem}
+@media (max-width:640px){dl.fields{grid-template-columns:1fr}dl.fields dt{padding-top:6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<!-- ===================== 1. HEADER ===================== -->
+<header>
+  <span class="eyebrow">FDE project 1 · Micro-SMB capture via MyCTO</span>
+  <h1>MyCTO CIS Build Assessment</h1>
+  <p>How feasible each component of the aspirational MyCTO architecture is to build in the current CIS ecosystem with Dev Studio, and how much work it takes. One region is assessed per run; this page grows with each one.</p>
+  <dl class="meta">
+    <div><dt>Regions completed</dt><dd><span id="regions-done">1</span> / 6</dd></div>
+    <div><dt>Last updated</dt><dd>2026-11-30 · Run 1 (AI Core)</dd></div>
+    <div><dt>Source chart</dt><dd><a href="https://lucid.app/lucidchart/042d477d-7b02-4a31-b08b-3d137e2e63ee/edit">Lucid, page 1 "MVP Architecture"</a></dd></div>
+    <div><dt>CIS build drawing</dt><dd><a href="https://lucid.app/lucidchart/042d477d-7b02-4a31-b08b-3d137e2e63ee/edit">Same doc, page "1.1 - MVP in CIS"</a></dd></div>
+  </dl>
+  <div class="progress" aria-label="1 of 6 regions completed"><span class="done"></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="note">Sources, in priority order: Atlassian Confluence (primary), CIS API KB MCP (gap checks only). Jira could not be read this run (see P-01). The <code>res/</code> inventory folder was empty (P-02). Azure items in the chart are treated as capability needs and mapped to CIS equivalents.</p>
+  <div class="legend">
+    <span class="chip reuse">Reuse</span><span class="chip extend">Extend</span><span class="chip new">New</span><span class="chip gap">Gap / not feasible as drawn</span>
+    <span class="note">Same colours as the Lucid page.</span>
+  </div>
+</header>
+
+<!-- ===================== 2. EXECUTIVE ROLL-UP ===================== -->
+<section id="rollup">
+  <span class="eyebrow">Executive roll-up</span>
+  <h2>Effort by region</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Region</th><th class="num">Components</th><th class="num">Reuse</th><th class="num">Extend</th><th class="num">New</th><th class="num">New APIs / MCPs</th><th class="num">Hours (min–max)</th><th>Feasibility</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><a href="#r1">AI Core</a></td><td class="num">13</td><td class="num">2</td><td class="num">11</td><td class="num">0</td><td class="num">4</td><td class="num">504–808</td><td>Yes. 4 components Partial (identity, signals, remittance matching).</td></tr>
+      <tr class="pending"><td>2</td><td>Context Engine</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Next run</td></tr>
+      <tr class="pending"><td>3</td><td>Integration</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Not started</td></tr>
+      <tr class="pending"><td>4</td><td>Channels</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Not started</td></tr>
+      <tr class="pending"><td>5</td><td>Governance</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Not started</td></tr>
+      <tr class="pending"><td>6</td><td>External</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Not started</td></tr>
+    </tbody>
+    <tfoot><tr><td></td><td>Total (completed regions)</td><td class="num">13</td><td class="num">2</td><td class="num">11</td><td class="num">0</td><td class="num">4</td><td class="num">504–808</td><td></td></tr></tfoot>
+  </table></div>
+  <p class="note">AI Core hours = 432–696h for the 13 components plus 72–112h of region-wide security, observability and evaluation work. Lead times for platform approvals (LLM key, AgentForge/Agent Builder tenant, MCP client IDs) are calendar time and are not counted in hours.</p>
+</section>
+
+<!-- ===================== 3. DECISION LOG ===================== -->
+<section id="decisions">
+  <span class="eyebrow">Decision log</span>
+  <h2>Decisions and mappings</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>ID</th><th>Date</th><th>Region</th><th>Decision</th><th>Rationale</th></tr></thead>
+    <tbody>
+      <tr><td>D-01</td><td>2026-11-30</td><td>AI Core</td><td>Azure OpenAI → <b>CIS AI Gateway</b> (LLM access, budgets, guardrails).</td><td>AI Gateway is the CIS middleware between agents and LLMs (OpenAI, Azure AI, on-prem) with management, security and monitoring [C12]. Guardrails already run Content Safety checks plus custom rules [C10].</td></tr>
+      <tr><td>D-02</td><td>2026-11-30</td><td>AI Core</td><td>Azure Container Apps / App Service → <b>CIS Kubernetes via Dev Studio DP/DO + OneTool NDP</b>; agent runtime = <b>Agent Builder tenant</b> (AI Workflow engine by default, AgentForge engine where needed).</td><td>Dev Studio deploys workflows, events and components through DP/DO [C23][C25]. Agent Builder is multi-tenant and supports both AI Workflow and AgentForge engines [C8]. Resolves the chart's "Compute OPEN" tag pending platform-team confirmation.</td></tr>
+      <tr><td>D-03</td><td>2026-11-30</td><td>AI Core</td><td>Durable Functions / Service Bus → <b>Dev Studio Workflow (BPM) + Human Task node + Dev Studio Events + Schedule</b>.</td><td>CIS guidance: "AI handles understanding and interaction; Workflow handles rules, execution, and control" [C3]. Human Task nodes pause for approval [C13]; events trigger workflows [C16].</td></tr>
+      <tr><td>D-04</td><td>2026-11-30</td><td>AI Core</td><td>Long waits (fulfilment, settlement, owner approval) are <b>not</b> held as parked human-task workflows. Case state lives in a new <code>mycto-case-service</code>; workflows resume on events.</td><td>CIS governance calls using human-task workflows as pause nodes "extremely bad design" after one business accumulated more than 10,000 pending tasks [C14].</td></tr>
+      <tr><td>D-05</td><td>2026-11-30</td><td>AI Core</td><td>MyCTO gets its <b>own Agent Builder / AgentForge tenant</b>. The PartnerFirst-Commerce 8-sub-agent tenant is precedent only, not reused.</td><td>Tenants are the isolation unit [C7][C8]. The PartnerFirst tenant serves resellers with a different identity model [C1]; sharing would widen blast radius.</td></tr>
+      <tr><td>D-06</td><td>2026-11-30</td><td>AI Core</td><td>Entra app registration per agent → <b>one AI Gateway client ID + one MCP client ID per agent</b> (<code>ai_df_mycto_*</code>, <code>mcp_df_mycto_*</code>).</td><td>Least-privilege identity per agent. Today client IDs are issued per tenant [C1][C9]; per-agent issuance must be confirmed with the AI/MCP Gateway team (P-04).</td></tr>
+      <tr><td>D-07</td><td>2026-11-30</td><td>AI Core</td><td>Customer scope (custNo) is injected by the MCP <b>parameterHandler from the caller's token</b>, never supplied by the LLM.</td><td>MCP Framework supports <code>parameterHandler</code> sourcing <code>custNo</code> from UserInfo [C9]. Stops an agent from requesting another customer's data even under prompt injection.</td></tr>
+      <tr><td>D-08</td><td>2026-11-30</td><td>AI Core</td><td>Transact and Eligibility &amp; Credit run as <b>deterministic workflow steps</b>; the LLM only explains results.</td><td>Keeps the money path free of model judgement, same split as the Flagship Agent where the AI node "does not directly create CRM records" [C3].</td></tr>
+      <tr><td>D-09</td><td>2026-11-30</td><td>AI Core</td><td>Proposed: unmatched remittance is <b>auto-posted only on exact match</b>; otherwise routed to an AR human queue. Needs owner sign-off.</td><td>The chart says Billing &amp; Settlement handles unmatched remittance with no human gate. That conflicts with the brief's rule that every step changing money keeps a human gate (P-08).</td></tr>
+      <tr><td>D-10</td><td>2026-11-30</td><td>All</td><td>Lucid page "1.1 - MVP in CIS" keeps page 1's arrangement but scales each region 1.35× (AI Core spans x 1260–3555, y 260–1610). Later regions are placed relative to it rather than at page 1 coordinates.</td><td>CIS labels (equivalent, build type, size, hours) do not fit page 1's box sizes at a readable font size.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ===================== 4. PROBLEMS & OPEN QUESTIONS ===================== -->
+<section id="problems">
+  <span class="eyebrow">Problems &amp; open questions</span>
+  <h2>What needs an answer</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>ID</th><th>Region</th><th>Problem / question</th><th>Impact</th><th>Owner</th></tr></thead>
+    <tbody>
+      <tr><td>P-01</td><td>All</td><td>Jira MCP failed with "Invalid header-based Jira token or configuration". No Jira keys could be checked for existing builds.</td><td>Possible missed in-flight work; citations are Confluence + KB only.</td><td>User (re-auth Jira MCP)</td></tr>
+      <tr><td>P-02</td><td>All</td><td><code>data-reqs/res/</code> ecosystem inventory was empty this run.</td><td>Gap checks relied on CIS API KB only.</td><td>User</td></tr>
+      <tr><td>P-03</td><td>AI Core</td><td>How is a micro-SMB end customer identified in CIS? The MCP tenant scoping uses <code>custNo</code>/<code>systemNo</code> from the token [C9]; an end-user on the direct-commerce rail may not have a CIS customer number.</td><td>Blocks tenant isolation design, credit checks and onboarding.</td><td>Venture team (demand side) + CIS customer master</td></tr>
+      <tr><td>P-04</td><td>AI Core</td><td>Can AI Gateway and MCP Gateway issue client IDs per agent rather than per tenant?</td><td>Without it, agents in the tenant share one identity (violates isolation rule).</td><td>AI / MCP Gateway team (contacts on P1 AgentForge page)</td></tr>
+      <tr><td>P-05</td><td>AI Core</td><td>Which engine for each agent: AI Workflow Agent Node or AgentForge (DeerFlow)? Chart marks Compute as OPEN.</td><td>Affects runtime, memory model and estimates for Advisor and Exception agents.</td><td>Pod + platform team</td></tr>
+      <tr><td>P-06</td><td>AI Core</td><td>Model availability differs by engine: Agent Node lists gemini-2.x/3 and gpt-4o/4.1-mini [C4]; AgentForge tenants run gpt-5.4-mini / gpt-5.6-terra [C1].</td><td>Prompt quality and cost assumptions.</td><td>AI Gateway team</td></tr>
+      <tr><td>P-07</td><td>AI Core</td><td>UAT LLM budget defaults to $50 per client per month [C11]. With per-agent clients, load and eval runs will hit the cap.</td><td>Testing throughput; needs a budget request.</td><td>Pod lead</td></tr>
+      <tr><td>P-08</td><td>AI Core</td><td>Chart: "Unmatched remittance handled by Billing &amp; Settlement agent (no human gate)". Conflicts with the human-gate rule.</td><td>Financial control and audit risk.</td><td>Finance / AR owner + sponsor</td></tr>
+      <tr><td>P-09</td><td>AI Core</td><td>No remittance-matching API found in KB; payment-service exposes only a paged remittance query [K5].</td><td>Billing &amp; Settlement needs a new API (N-04).</td><td>FinOps (finops-ai tenant is in Dev [C1])</td></tr>
+      <tr><td>P-10</td><td>AI Core</td><td>Source of the "hiring intent" signal for Proactive Monitor is undefined. Unused-seat signals can come from Graph; hiring intent cannot.</td><td>Maria journey trigger may need to be conversational only for MVP.</td><td>Pod</td></tr>
+      <tr><td>P-11</td><td>AI Core</td><td>Agent Builder supports Test only after deploy, and only in DEV/UAT [C8].</td><td>Slow iteration; offline eval harness added to estimate.</td><td>Pod</td></tr>
+      <tr><td>P-12</td><td>AI Core</td><td>Conversation memory pattern uses Redis with 12h default retention [C3]. Retention and residency for consented transcript uploads are not defined.</td><td>Privacy / residency. Hand to Context Engine (R2) and Governance (R5).</td><td>Governance</td></tr>
+      <tr><td>P-13</td><td>AI Core</td><td>Live eligibility check is marked OPEN on the chart.</td><td>Eligibility &amp; Credit estimate assumes a stub rule set.</td><td>Venture team</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ===================== 5. REGION SECTIONS ===================== -->
+<section id="regions">
+  <span class="eyebrow">Regions</span>
+  <h2>Component assessments</h2>
+  <div class="toolbar"><button type="button" id="expand-all">Expand all cards</button><button type="button" id="collapse-all">Collapse all cards</button></div>
+
+<!-- ===== REGION 1: AI CORE ===== -->
+<details class="region" id="r1" open>
+  <summary><h3>1 · AI Core</h3><span class="note">13 components · 504–808h · run 1 · 2026-11-30</span></summary>
+  <div class="region-body">
+    <p>Scope taken from page 1 of the chart: everything inside the "AI Core - Azure" container (MyCTO Agent, Workflow Orchestrator, Compute, Azure OpenAI, four journey agents, the four-agent Q2C pipeline, Exception Resolution agent) and the 12 connectors that touch it. The note "Unmatched remittance: handled by Billing &amp; Settlement agent (no human gate)" is assessed under Billing &amp; Settlement.</p>
+
+    <div class="tbl"><table>
+      <thead><tr><th>Component</th><th>CIS equivalent</th><th>Build</th><th>Feasible</th><th>Size</th><th class="num">Hours</th><th>Conf.</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#c-router">MyCTO Agent (router)</a></td><td>AI Workflow, routing pattern + Redis memory</td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>M</td><td class="num">40–64</td><td>Med</td></tr>
+        <tr><td><a href="#c-orch">Workflow Orchestrator</a></td><td>Dev Studio BPM workflow + Human Task + Events + new case service</td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>L</td><td class="num">116–168</td><td>Low–Med</td></tr>
+        <tr><td><a href="#c-compute">Compute</a></td><td>CIS K8s via Dev Studio DP/DO; Agent Builder tenant</td><td><span class="chip reuse">Reuse</span></td><td>Yes</td><td>XS</td><td class="num">4–8</td><td>High</td></tr>
+        <tr><td><a href="#c-llm">Azure OpenAI (shared LLM)</a></td><td>AI Gateway + Guardrails</td><td><span class="chip reuse">Reuse</span></td><td>Yes</td><td>S</td><td class="num">8–16</td><td>Med</td></tr>
+        <tr><td><a href="#c-onb">Onboarding &amp; Discovery</a></td><td>Agent template + Skills (Graph, consent tools)</td><td><span class="chip extend">Extend</span></td><td>Partial</td><td>M</td><td class="num">24–40</td><td>Med</td></tr>
+        <tr><td><a href="#c-mon">Proactive Monitor</a></td><td>Scheduled workflow + decision rules + Agent Node</td><td><span class="chip extend">Extend</span></td><td>Partial</td><td>M</td><td class="num">32–56</td><td>Low</td></tr>
+        <tr><td><a href="#c-adv">Advisor &amp; Configure</a></td><td>Agent template on catalog/price MCP tools</td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>M</td><td class="num">40–64</td><td>Med</td></tr>
+        <tr><td><a href="#c-tx">Transact</a></td><td>Deterministic workflow step, gate-token checked</td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>S</td><td class="num">16–24</td><td>Med</td></tr>
+        <tr><td><a href="#c-elig">Eligibility &amp; Credit</a></td><td>Decision rules + customer-service credit info</td><td><span class="chip extend">Extend</span></td><td>Partial</td><td>M</td><td class="num">24–40</td><td>Med</td></tr>
+        <tr><td><a href="#c-quote">Quote &amp; Order Validation</a></td><td>AI Workflow (Flagship Agent pattern)</td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>M</td><td class="num">32–56</td><td>Med</td></tr>
+        <tr><td><a href="#c-ful">Fulfilment Tracking</a></td><td>Event-driven workflow on order + tracking services</td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>S</td><td class="num">16–32</td><td>Med</td></tr>
+        <tr><td><a href="#c-bill">Billing &amp; Settlement</a></td><td>Workflow on invoice/payment services + new matching API</td><td><span class="chip extend">Extend</span></td><td>Partial</td><td>M</td><td class="num">40–64</td><td>Low</td></tr>
+        <tr><td><a href="#c-exc">Exception Resolution agent</a></td><td>AI Workflow classifier + Human Task escalation</td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>M</td><td class="num">40–64</td><td>Med</td></tr>
+        <tr><td colspan="5"><a href="#r1-sec">Region-wide: security, observability, evaluation harness</a></td><td class="num">72–112</td><td>Med</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5">AI Core total</td><td class="num">504–808</td><td></td></tr></tfoot>
+    </table></div>
+
+    <h4>New APIs / MCPs introduced in this region</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>Name</th><th>Purpose</th><th>Inputs → outputs</th><th>Caller</th><th>Auth</th><th>Built in</th></tr></thead>
+      <tbody>
+        <tr><td>N-01</td><td><code>mycto-case-service</code> (REST API) <span class="chip new">New</span></td><td>System of record for each MyCTO workflow case: state, gate records, correlation ID, idempotency keys.</td><td><code>POST /cases</code> {tenantRef, caseType, intent, conversationId} → {caseId, state}; <code>POST /cases/{id}/transitions</code> {event, idempotencyKey} → {state}; <code>POST /cases/{id}/gates</code> {gateType, offerHash, approverRole} → {gateId, token}; <code>POST /gates/{id}/decision</code> {token, decision} → {state}; <code>GET /cases/{id}</code></td><td>Orchestrator (write); Router (create, read own); Exception agent (read); Ops Console (read)</td><td>Service token per caller; tenantRef injected from token, not body</td><td>AI Core</td></tr>
+        <tr><td>N-02</td><td><code>mycto.*</code> event contracts (Dev Studio Events) <span class="chip new">New</span></td><td>Decouple router → orchestrator and resume long waits.</td><td><code>mycto.intent.submitted</code>, <code>mycto.gate.decided</code>, <code>mycto.order.shipped</code>, <code>mycto.invoice.settled</code>, <code>mycto.exception.cleared</code>; each carries caseId + traceId</td><td>Router, Channels, Integration adapters → Orchestrator</td><td>Dev Studio event registration + consumer approval [C17]</td><td>AI Core</td></tr>
+        <tr><td>N-03</td><td><code>mycto_mcp_server</code> (MCP, per-agent tool sets) <span class="chip new">New</span></td><td>Expose existing CIS APIs as MCP tools grouped into per-agent Skills with allow-lists.</td><td>One tool per API [C9]; custNo via parameterHandler; outputs per outputSchema</td><td>Journey agents (via MCP Gateway)</td><td><code>mcp_df_mycto_&lt;agent&gt;</code> client per agent</td><td>Contract here; build in Integration (R3)</td></tr>
+        <tr><td>N-04</td><td><code>remittance-match</code> (REST API) <span class="chip new">New</span></td><td>Propose and (on exact match) apply remittance-to-invoice matches.</td><td><code>POST /remittances/{id}/match-proposals</code> → [{invoiceNo, amount, confidence, rule}]; <code>POST /match-proposals/{id}/apply</code> {gateToken?}</td><td>Billing &amp; Settlement agent</td><td>Per-agent client; apply requires exact-match rule or gate token</td><td>Owner TBD (FinOps), see P-09</td></tr>
+      </tbody>
+    </table></div>
+
+    <!-- ---------- component cards ---------- -->
+    <div class="cards">
+
+    <details class="card" id="c-router" open><summary><h4>MyCTO Agent (router)</h4><span class="chip extend">Extend</span><span class="note">M · 40–64h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Conversational router: understands intent, explains, recommends. Receives Teams messages and portal requests/transcripts (steps 1–2) and hands intent to the orchestrator.</dd>
+        <dt>Azure → CIS</dt><dd>Azure Bot Services + Azure OpenAI → Dev Studio AI Workflow with an Agent Node using the Routing Pattern, called by the Teams bot (Channels, R4).</dd>
+        <dt>Existing coverage</dt><dd>Routing Pattern documented with a router prompt that outputs only <code>{agent_id, confidence, reason}</code> [C2]. Flagship Agent shows multi-turn memory (<code>loadAgentMemory</code>/<code>addAgentMemory</code> in Redis, 12h), deterministic validation after the AI node, and a Teams-formatted response node [C3]. CIS AI Troubleshooting Agent runs a Teams bot on AgentForge [C24].</dd>
+        <dt>Feasibility</dt><dd>Yes. Pattern and runtime exist; the router prompt, intent schema and handoff are new.</dd>
+        <dt>Build type</dt><dd>Extend (new workflow on existing platform)</dd>
+        <dt>New APIs/MCPs</dt><dd>Uses N-01 (create case) and N-02 (<code>mycto.intent.submitted</code>).</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Intent taxonomy and JSON schema (hire staff, licence change, status, report, explain).</li>
+          <li>Router AI Workflow: initVar → loadMemory → Agent Node (routing) → parse/validate → emit event or answer.</li>
+          <li>Explanation responses drawn only from the context slice the orchestrator provides.</li>
+          <li>Confidence threshold and clarifying-question branch.</li>
+          <li>Unit prompts + 30 golden conversations for the two journeys (Maria, Sam).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>No business tools. Allowed: <code>case.create</code>, <code>case.get</code> (own conversation only), emit N-02 event. Cannot invoke journey agents. Own AI Gateway client <code>ai_df_mycto_router</code>. Memory keyed by tenantRef + conversationId.</dd>
+        <dt>Observability</dt><dd>Log intent, confidence, chosen workflow, caseId; propagate caseId and workflow traceId into the event; Agent Builder Activity Log Request ID [C8]; AI Gateway request log per client.</dd>
+        <dt>Effort</dt><dd>M · 40–64h · Med. Assumes Teams bot plumbing is counted in Channels and the Flagship workflow can be copied as a starting point.</dd>
+        <dt>Dependencies</dt><dd>Channels (Teams app, portal); Context Engine (Context Assembler slice for explanations); N-01, N-02.</dd>
+        <dt>Problems</dt><dd>P-03 (who the end customer is), P-06 (model choice).</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c-orch"><summary><h4>Workflow Orchestrator</h4><span class="chip extend">Extend</span><span class="note">L · 116–168h · Low–Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Deterministic state machine: approval gates, state, retry, escalation; writes the audit log. Invokes agents (1·3·6), requests owner approval (4), releases approved orders to the Q2C pipeline (5), routes exceptions.</dd>
+        <dt>Azure → CIS</dt><dd>Durable Functions + Service Bus → Dev Studio Workflow (BPM) + Human Task node + Dev Studio Events + Schedule, with case state in N-01.</dd>
+        <dt>Existing coverage</dt><dd>Workflow + Human Task node for approvals [C13]; human-task-service create API and bpm-service Complete Task [C15]; events trigger workflows [C16][C17]; workflow/schedule/event alert mail governance [C18]; AgentForge can be called from a workflow script via <code>WE_ScriptHelper.getThreadIdForAgentForge</code> / <code>waitResultForAgentForge</code> [C6]. KB search found no case or agent-orchestration API [K7].</dd>
+        <dt>Feasibility</dt><dd>Yes. Engine exists. Multi-day cases need a state store because parking human-task workflows is discouraged [C14].</dd>
+        <dt>Build type</dt><dd>Extend (workflows) + New API (N-01)</dd>
+        <dt>New APIs/MCPs</dt><dd>N-01 <code>mycto-case-service</code>, N-02 event contracts.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>N-01 case service: schema, state transitions, idempotency, gate records with offer hash (40–64h).</li>
+          <li>Two journey workflows (Maria: hire → bundle → eligibility/quote → approval → order → fulfil → bill → verify; Sam: unused seats → reduction → sign-off → approval → renewal change → apply → bill → verify), one sub-flow per step (48–64h).</li>
+          <li>Gate binding: approval token tied to exact offer hash; reject on any change (16–24h).</li>
+          <li>Retry policy per step (idempotent steps only), timeouts, escalation to Exception agent (12–16h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>Only the orchestrator invokes agents and passes each one a context slice (from Context Assembler, R2) as workflow variables. Agents return proposals; the orchestrator performs writes. Own identity; no LLM in the orchestrator.</dd>
+        <dt>Observability</dt><dd>Every transition writes an audit event {caseId, step, actor, input hash, output hash, gate decision}; workflow traceId visible through log-service <code>/api/traces/{traceId}</code> (workflow and event-flow views) [C19]; alert mail on failures [C18]; metrics: cases by state, gate wait time, retries, escalations.</dd>
+        <dt>Effort</dt><dd>L · 116–168h · Low–Med. Assumes 2 journeys only, no compensation logic beyond cancel-before-release, and that the audit store itself is built in Governance (R5).</dd>
+        <dt>Dependencies</dt><dd>Context Engine (slices, Q2C record), Channels (email/push approvals, Ops Console), Governance (audit log store), Integration (adapters emit N-02 events).</dd>
+        <dt>Problems</dt><dd>Human task volume at micro-SMB scale (one gate per order); approval UX for external owners (Channels).</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c-compute"><summary><h4>Compute</h4><span class="chip reuse">Reuse</span><span class="note">XS · 4–8h · High</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Hosts the agents and orchestrator. Marked OPEN on the chart.</dd>
+        <dt>Azure → CIS</dt><dd>Azure Container Apps / App Service → CIS Kubernetes through Dev Studio DP/DO and OneTool NDP; Agent Builder tenant with an engine instance (<code>deer-flow-&lt;tenant&gt;</code> for AgentForge).</dd>
+        <dt>Existing coverage</dt><dd>Dev Studio deployment workflow and roles [C23]; NDP + DP binding flow [C25]; AgentForge tenant request table and engine deployment form [C1]; Agent Builder engines [C8].</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Reuse</dd>
+        <dt>New APIs/MCPs</dt><dd>None</dd>
+        <dt>Work items</dt><dd><ul><li>Dev Studio project + DP/DO setup; OneTool NDP.</li><li>Agent Builder / AgentForge tenant request (tenant name, admins, engine, MCP client).</li><li>Environment promotion checklist DEV → UAT → PROD.</li></ul></dd>
+        <dt>Isolation design</dt><dd>Dedicated tenant (D-05); no shared engine with PartnerFirst tenants.</dd>
+        <dt>Observability</dt><dd>Platform metrics in Grafana / VictoriaMetrics [C20]; deployment history in Agent Builder Deployment log [C8].</dd>
+        <dt>Effort</dt><dd>XS · 4–8h · High. Calendar lead time for tenant approval not counted.</dd>
+        <dt>Dependencies</dt><dd>Platform team approval.</dd>
+        <dt>Problems</dt><dd>P-05 engine choice.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c-llm"><summary><h4>Azure OpenAI (shared LLM)</h4><span class="chip reuse">Reuse</span><span class="note">S · 8–16h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Shared LLM for all agents.</dd>
+        <dt>Azure → CIS</dt><dd>Azure OpenAI → CIS AI Gateway (Azure and Google models behind one gateway) with Guardrails.</dd>
+        <dt>Existing coverage</dt><dd>AI Gateway [C12]; LLM key process, UAT $50/client/month default budget, PROD approval path [C11]; Guardrails: Shield Prompt, Analyze Text, custom rules, detection events, alert rules, and a <b>Cross-Customer Data Access Detection</b> rule [C10]; NDP-8333 added custom model config for the Agent Node [C21].</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Reuse (configuration)</dd>
+        <dt>New APIs/MCPs</dt><dd>None</dd>
+        <dt>Work items</dt><dd><ul><li>Apply LLM keys for DEV/UAT/PROD; one client per agent (D-06).</li><li>Guardrail policy for the MyCTO clients: Enforce on prompt shield, Enforce on cross-customer rule.</li><li>Alert rules to the pod mailbox; budget request for UAT eval load.</li></ul></dd>
+        <dt>Isolation design</dt><dd>Per-agent client IDs give per-agent budgets, policies and usage attribution.</dd>
+        <dt>Observability</dt><dd>AI Gateway request logs (queryable via <code>ai_gateway_log_mcp</code>) [C9]; guardrail detection events + email alerts [C10].</dd>
+        <dt>Effort</dt><dd>S · 8–16h · Med. Approval lead time not counted.</dd>
+        <dt>Dependencies</dt><dd>Governance (AI guardrails region shape maps here too).</dd>
+        <dt>Problems</dt><dd>P-04, P-06, P-07.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c-onb"><summary><h4>Onboarding &amp; Discovery</h4><span class="chip extend">Extend</span><span class="note">M · 24–40h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Step 1: sign-up and consent, discover the customer's M365 tenant (users, licences, devices) and build the tenant profile.</dd>
+        <dt>Azure → CIS</dt><dd>Entra app registration icon → Agent Builder agent template + Skills; Graph reads through the Integration connector.</dd>
+        <dt>Existing coverage</dt><dd>Agent template + Skills + MCP binding model [C8]. No CIS build for M365 tenant discovery found in Confluence; MS Graph connector is Integration (R3).</dd>
+        <dt>Feasibility</dt><dd>Partial. Agent is straightforward; depends on P-03 (customer identity) and the Graph connector.</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>Tools in N-03: <code>graph.readTenantInventory</code>, <code>consent.record</code> (contracts; built in R3/R5).</dd>
+        <dt>Work items</dt><dd><ul><li>Agent template + system prompt + Skill "discover tenant".</li><li>Map Graph inventory to tenant profile proposal (returned to orchestrator, not written directly).</li><li>Consent check before any Graph call.</li><li>Golden tests on 3 sample tenants.</li></ul></dd>
+        <dt>Isolation design</dt><dd>Read-only Graph scopes for the one consented tenant; no write tools; profile written by orchestrator via Context Engine.</dd>
+        <dt>Observability</dt><dd>Log consent ID used, Graph scopes called, items discovered; caseId on every call.</dd>
+        <dt>Effort</dt><dd>M · 24–40h · Med. Assumes Graph connector and consent store exist.</dd>
+        <dt>Dependencies</dt><dd>Integration (Graph connector), Governance (consent), Context Engine (tenant profile).</dd>
+        <dt>Problems</dt><dd>P-03.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c-mon"><summary><h4>Proactive Monitor</h4><span class="chip extend">Extend</span><span class="note">M · 32–56h · Low</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Step 2 trigger: spots unused seats (Sam) or hiring intent (Maria) and opens a case.</dd>
+        <dt>Azure → CIS</dt><dd>Azure Monitor alerts icon → Dev Studio Schedule + decision rules, with an Agent Node only to word the finding.</dd>
+        <dt>Existing coverage</dt><dd>Schedules and cron workflows run in Dev Studio (e.g. NDP-9260 schedule change) and have alert-mail governance [C18]; AgentForge alert-center RCA agent is precedent for alert reasoning [C1].</dd>
+        <dt>Feasibility</dt><dd>Partial. Unused-seat detection from licence data is feasible; hiring-intent signal has no source (P-10).</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>Tools in N-03: <code>graph.licenseUsage</code>, <code>graph.userChanges</code> (read). Emits <code>mycto.intent.submitted</code> (N-02).</dd>
+        <dt>Work items</dt><dd><ul><li>Scheduled workflow per tenant batch.</li><li>Decision rules: unused seat = no sign-in N days; thresholds configurable.</li><li>LLM summary of the finding for the owner.</li><li>Rate limit: max one proactive prompt per tenant per week.</li></ul></dd>
+        <dt>Isolation design</dt><dd>Iterates tenants in the orchestrator; each run gets one tenant slice. Read-only tools.</dd>
+        <dt>Observability</dt><dd>Metrics: signals found, cases opened, owner acceptance rate; schedule failure alerts.</dd>
+        <dt>Effort</dt><dd>M · 32–56h · Low. Signal definitions not agreed.</dd>
+        <dt>Dependencies</dt><dd>Integration (Graph), Context Engine (tenant list, inventory).</dd>
+        <dt>Problems</dt><dd>P-10.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c-adv"><summary><h4>Advisor &amp; Configure</h4><span class="chip extend">Extend</span><span class="note">M · 40–64h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Step 3: recommends a bundle (Maria) or seat reduction (Sam) and configures it.</dd>
+        <dt>Azure → CIS</dt><dd>Advisor icon → Agent Builder template with catalog and price Skills.</dd>
+        <dt>Existing coverage</dt><dd>Flagship Agent <code>searchProducts</code> tool and candidate disambiguation [C3]; business MCP servers <code>mdm_mcp_server</code> (PROD), <code>price_mcp_server</code> (UAT), <code>dbg_mcp_server</code> (PROD) [C9]; PartnerFirst-Commerce tenant covers discover → configure/quote (precedent) [C1].</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>Tools in N-03: <code>catalog.search</code>, <code>price.get</code>, <code>bundle.rules</code>.</dd>
+        <dt>Work items</dt><dd><ul><li>Bundle rule set for the hiring journey (device + licence + setup).</li><li>Seat-reduction logic respecting renewal terms.</li><li>Agent template + Skills; structured recommendation output.</li><li>Evaluation set of 20 scenarios.</li></ul></dd>
+        <dt>Isolation design</dt><dd>Read-only catalog/price tools; returns a proposal; cannot create quotes or orders.</dd>
+        <dt>Observability</dt><dd>Log recommendation, alternatives considered, rule IDs, prices used with timestamp.</dd>
+        <dt>Effort</dt><dd>M · 40–64h · Med. Assumes price MCP reaches PROD.</dd>
+        <dt>Dependencies</dt><dd>Integration (commerce adapter / MCP tools), Context Engine (inventory slice).</dd>
+        <dt>Problems</dt><dd>Micro-SMB pricing model and vendor resale rights (External).</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c-tx"><summary><h4>Transact</h4><span class="chip extend">Extend</span><span class="note">S · 16–24h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Step 5: releases the approved order (Maria) or submits the renewal change (Sam).</dd>
+        <dt>Azure → CIS</dt><dd>Marketplace icon → deterministic Dev Studio workflow step (D-08).</dd>
+        <dt>Existing coverage</dt><dd>order-service create/validate [K4]; order-highway batch order creation starts a workflow [K4]. Approval-gated creation precedent in Flagship (<code>PENDING_APPROVAL</code> quote card) [C3][C22].</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>Tools in N-03: <code>order.submit</code>, <code>subscription.changeRenewal</code>; both require a valid gate token from N-01.</dd>
+        <dt>Work items</dt><dd><ul><li>Gate-token check: offer hash at approval = offer hash at submit.</li><li>Idempotent submit with case idempotency key.</li><li>Failure path to Exception agent.</li></ul></dd>
+        <dt>Isolation design</dt><dd>Only component allowed to call write tools for orders; no LLM in path.</dd>
+        <dt>Observability</dt><dd>Audit event with gate ID, offer hash, order number, CIS traceId.</dd>
+        <dt>Effort</dt><dd>S · 16–24h · Med.</dd>
+        <dt>Dependencies</dt><dd>Integration (commerce adapter), Channels (approval).</dd>
+        <dt>Problems</dt><dd>Payment method open (chart).</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c-elig"><summary><h4>Eligibility &amp; Credit</h4><span class="chip extend">Extend</span><span class="note">M · 24–40h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Step 3/5: checks eligibility and credit; credit outside policy → Credit team.</dd>
+        <dt>Azure → CIS</dt><dd>Compliance icon → Dev Studio decision rules + credit APIs; Human Task to Credit team.</dd>
+        <dt>Existing coverage</dt><dd><code>GET /api/customers/{custNos}/creditInfo</code> and <code>POST /api/customers/creditInfo/queryForm</code> on customer-service [K1]; credit-cc and credit-form services exist [K2]; finops-ai AgentForge tenant (Credit, AR, AP, GL) in Dev, precedent [C1].</dd>
+        <dt>Feasibility</dt><dd>Partial. Credit data exists for CIS customers; micro-SMB end users may have none (P-03); live eligibility is OPEN (P-13).</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>Tools in N-03: <code>credit.getInfo</code>, <code>eligibility.check</code> (stub until P-13).</dd>
+        <dt>Work items</dt><dd><ul><li>Decision rule set (pass / refer / decline).</li><li>Refer path: Human Task to Credit team with case context.</li><li>LLM explanation of outcome for the owner.</li></ul></dd>
+        <dt>Isolation design</dt><dd>Read-only credit tools; custNo from token (D-07).</dd>
+        <dt>Observability</dt><dd>Rule ID + inputs + outcome per check; referral SLA metric.</dd>
+        <dt>Effort</dt><dd>M · 24–40h · Med.</dd>
+        <dt>Dependencies</dt><dd>Integration, Channels (Ops Console for Credit team).</dd>
+        <dt>Problems</dt><dd>P-03, P-13.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c-quote"><summary><h4>Quote &amp; Order Validation</h4><span class="chip extend">Extend</span><span class="note">M · 32–56h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Step 5: builds and validates the quote and order; margin exceptions → Sales manager.</dd>
+        <dt>Azure → CIS</dt><dd>Offers icon → AI Workflow following the Flagship Agent pattern.</dd>
+        <dt>Existing coverage</dt><dd>Flagship Agent: completeness check, <code>parseAIResult</code> validation, <code>calculateQuotationTotals</code> margin calc, approval threshold branch, quote card [C3]; Agent Bridge approval threshold and Quote Preview [C7]; NDP-5241 quote-card persistence (precedent) [C22].</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>Tools in N-03: <code>quote.createDraft</code>, <code>order.validate</code>, <code>price.get</code>.</dd>
+        <dt>Work items</dt><dd><ul><li>Adapt Flagship nodes to MyCTO quote (end customer = micro-SMB).</li><li>Margin threshold → Sales manager Human Task.</li><li>Produce offer hash for the owner gate.</li></ul></dd>
+        <dt>Isolation design</dt><dd>Creates drafts only; cannot release orders.</dd>
+        <dt>Observability</dt><dd>Quote ID, totals, margin %, threshold result, offer hash.</dd>
+        <dt>Effort</dt><dd>M · 32–56h · Med.</dd>
+        <dt>Dependencies</dt><dd>Integration (commerce adapter), Channels (Sales manager queue).</dd>
+        <dt>Problems</dt><dd>Customers negotiating displayed price (noted in brief) not handled in MVP.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c-ful"><summary><h4>Fulfilment Tracking</h4><span class="chip extend">Extend</span><span class="note">S · 16–32h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Step 6: tracks shipment and provisioning; writes shipment to the Q2C record; API failure → supervised manual fulfilment.</dd>
+        <dt>Azure → CIS</dt><dd>Data Box icon → event-driven workflow on order and tracking services.</dd>
+        <dt>Existing coverage</dt><dd><code>GET /api/tracking/trackInfo</code>, <code>POST /api/tracking/actualDeliveryDate</code> [K3]; order-service status [K4]; PartnerFirst Order Tracking chatbot (precedent) [C26].</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>Tools in N-03: <code>order.status</code>, <code>tracking.trackInfo</code>; consumes <code>mycto.order.shipped</code> (N-02).</dd>
+        <dt>Work items</dt><dd><ul><li>Event consumer + fallback poll.</li><li>Slip detection → proactive owner notice.</li><li>Trigger provisioning step (Graph) via orchestrator.</li></ul></dd>
+        <dt>Isolation design</dt><dd>Read-only order/tracking tools for the case's order numbers only.</dd>
+        <dt>Observability</dt><dd>Shipment events with tracking number, carrier, ETA deltas.</dd>
+        <dt>Effort</dt><dd>S · 16–32h · Med.</dd>
+        <dt>Dependencies</dt><dd>Integration, Context Engine (Q2C record), External (vendors).</dd>
+        <dt>Problems</dt><dd>Vendor drop-ship status coverage unknown.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c-bill"><summary><h4>Billing &amp; Settlement</h4><span class="chip extend">Extend</span><span class="chip gap">Gap: no-gate remittance</span><span class="note">M · 40–64h · Low</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Step 7: invoice → payment matched (Maria); invoice vs approval (Sam). Chart: handles unmatched remittance without a human gate.</dd>
+        <dt>Azure → CIS</dt><dd>Cost Management icon → workflow on invoice and payment services + new matching API.</dd>
+        <dt>Existing coverage</dt><dd>invoice-service [K6]; payment-service paged remittance query only [K5]; finops-ai tenant (precedent) [C1]. No matching API found (P-09).</dd>
+        <dt>Feasibility</dt><dd>Partial. Invoice-vs-approval check is feasible; remittance matching needs N-04; auto-handling without a gate is not feasible under the ground rules (D-09).</dd>
+        <dt>Build type</dt><dd>Extend + New API (N-04)</dd>
+        <dt>New APIs/MCPs</dt><dd>N-04 <code>remittance-match</code>; tools <code>invoice.get</code>, <code>remittance.query</code>.</dd>
+        <dt>Work items</dt><dd><ul><li>Invoice vs approved offer hash comparison.</li><li>Match proposal flow; exact match auto-apply; else AR Human Task.</li><li>Settlement write-back to Q2C record.</li></ul></dd>
+        <dt>Isolation design</dt><dd>Read invoice/remittance for the case only; apply requires exact-match rule or gate token.</dd>
+        <dt>Observability</dt><dd>Every proposal and apply logged with rule and confidence; daily unmatched count alert.</dd>
+        <dt>Effort</dt><dd>M · 40–64h · Low. Excludes building N-04 itself.</dd>
+        <dt>Dependencies</dt><dd>FinOps owner for N-04, Context Engine (Q2C record), Governance (audit).</dd>
+        <dt>Problems</dt><dd>P-08, P-09; payment method open.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c-exc"><summary><h4>Exception Resolution agent</h4><span class="chip extend">Extend</span><span class="note">M · 40–64h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Classifies exceptions, retries, escalates to the gate authority with full context, resumes on clearance.</dd>
+        <dt>Azure → CIS</dt><dd>Help and Support icon → AI Workflow classifier + Human Task escalation to the Ops Console.</dd>
+        <dt>Existing coverage</dt><dd>CIS AI Troubleshooting Agent (routing + super/sub patterns, Teams bot) [C2][C24]; human-task-service create/complete [C15]; alert-center RCA agent in devops-ai tenant [C1].</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>Uses N-01 (read case), N-02 (<code>mycto.exception.cleared</code>).</dd>
+        <dt>Work items</dt><dd><ul><li>Exception taxonomy: credit, margin, API failure, shipment slip, payment mismatch.</li><li>Classifier Agent Node + routing table to gate authority.</li><li>Retry only whitelisted idempotent steps.</li><li>Escalation payload builder (case history + evidence).</li></ul></dd>
+        <dt>Isolation design</dt><dd>Read own case; create human task; request retry through orchestrator. No business write tools.</dd>
+        <dt>Observability</dt><dd>Exception class, retry count, time to clearance; escalation linked to caseId.</dd>
+        <dt>Effort</dt><dd>M · 40–64h · Med.</dd>
+        <dt>Dependencies</dt><dd>Channels (Ops Console), Governance.</dd>
+        <dt>Problems</dt><dd>Gate authority roster per exception type not defined.</dd>
+      </dl>
+    </details>
+    </div>
+
+    <!-- ---------- security ---------- -->
+    <div id="r1-sec" class="sub">
+      <h3>Security: what must be built (AI Core)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Requirement</th><th>CIS mechanism</th><th>Build item</th><th class="num">Hours</th></tr></thead>
+        <tbody>
+          <tr><td>Per-tenant data isolation</td><td>MCP <code>parameterHandler</code> injects custNo from token [C9]; AI Gateway cross-customer custom rule [C10]</td><td>Configure parameterHandler on every N-03 tool; enable cross-customer rule in Enforce; negative tests per agent</td><td class="num">8–12</td></tr>
+          <tr><td>Least-privilege tools</td><td>Skills bind tool subsets; Agent Node picks MCP tools per node [C5][C8]</td><td>Per-agent allow-list (table on each card); CI check that no agent template binds write tools except Transact</td><td class="num">6–10</td></tr>
+          <tr><td>No agent-to-agent calls</td><td>Agents invoked only by orchestrator sub-flows</td><td>No "invoke agent" tool in any Skill; review gate in Agent Builder deployment [C8]</td><td class="num">2–4</td></tr>
+          <tr><td>Scoped context slices</td><td>Workflow variables passed into Agent Node</td><td>Slice contract with Context Assembler (R2); agents have no store tools</td><td class="num">counted in R2</td></tr>
+          <tr><td>Separate identities</td><td>AI Gateway client + MCP client per agent (D-06)</td><td>Request 11 client pairs; rotate keys; secrets in CIS vault (R5)</td><td class="num">6–10</td></tr>
+          <tr><td>Human gates on spend/change</td><td>Human Task + N-01 gate token bound to offer hash</td><td>Gate enforcement tests: changed offer, replayed token, expired token</td><td class="num">6–8</td></tr>
+          <tr><td></td><td></td><td>Subtotal</td><td class="num">28–44</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- ---------- observability ---------- -->
+    <div class="sub">
+      <h3>Traceability / observability (AI Core)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Concern</th><th>Design</th><th>Where it lands in CIS</th></tr></thead>
+        <tbody>
+          <tr><td>Correlation</td><td><code>caseId</code> created by N-01 at first intent; carried in every event, workflow variable, MCP call header and AI Gateway request metadata. Workflow <code>traceId</code> stored on each case transition.</td><td>N-01 case record; log-service <code>/api/traces/{traceId}</code> assembles workflow, HTTP and event-flow spans from Elasticsearch [C19]</td></tr>
+          <tr><td>Agent runs</td><td>Agent Builder Activity Logs record Request ID, template, instance, user, model, tool name, input/output per event [C8].</td><td>Agent Builder Dashboard</td></tr>
+          <tr><td>LLM calls</td><td>Per-agent client logs; guardrail detection events.</td><td>AI Gateway logs (<code>ai_gateway_log_mcp</code>) [C9]; Guardrail dashboard + email alerts [C10]</td></tr>
+          <tr><td>Metrics</td><td>Cases by state, gate wait time, retries, escalations, LLM tokens per agent, tool error rate.</td><td>Grafana / VictoriaMetrics [C20]</td></tr>
+          <tr><td>Alerts</td><td>Workflow/schedule/event failure mail to pod group; guardrail threshold alerts; stuck-case alert (state age &gt; SLA).</td><td>Dev Studio alert mail [C18]; Alert Center MCP [C9]</td></tr>
+          <tr><td>Audit / replay</td><td>Each orchestrator transition writes {caseId, step, actor (agent ID or human), inputs hash, outputs hash, model + version, prompt template version, gate decision}. A reviewer replays a decision by reading the case timeline and opening the linked Request ID and traceId.</td><td>Audit store built in Governance (R5)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Build items: correlation-ID propagation and audit event emission 16–24h; Grafana dashboard + alert rules 12–20h (28–44h). Offline evaluation harness (golden conversations per agent, rerun on every template version) 16–24h. Together with security: 72–112h.</p>
+    </div>
+
+    <!-- ---------- citations ---------- -->
+    <div class="sub">
+      <h3>Citations (AI Core)</h3>
+      <ol class="cites">
+        <li id="C1">[C1] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=756381063">P1 AgentForge</a>: tenants, MCP/AI Gateway client IDs, models, PartnerFirst-Commerce and finops-ai tenants</li>
+        <li id="C2">[C2] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=745661028">Multiple AI Agents Development Patterns</a></li>
+        <li id="C3">[C3] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=751958097">01 AI Workflow</a> (agent_bridge_flagship)</li>
+        <li id="C4">[C4] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=578527336">AI Workflow</a>: Agent Node models, sync/async</li>
+        <li id="C5">[C5] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=743016566">Agent Node</a>: Function Call vs MCP Tools, Max Tool Calls</li>
+        <li id="C6">[C6] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=807562234">05.11.23 How to Trigger Agent Forge in Workflow</a></li>
+        <li id="C7">[C7] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=750785401">Agent Bridge</a></li>
+        <li id="C8">[C8] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=750805268">02 Agent Builder</a>: tenants, Skills, deployment approval, Activity Logs</li>
+        <li id="C9">[C9] <a href="https://confluence.synnex.com/spaces/ID/pages/633813454/MCP+Framework">MCP Framework</a>: gateway endpoints, parameterHandler, tool registration, MCP server lists</li>
+        <li id="C10">[C10] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=812790048">0000 AI Gateway Guardrails Introduction</a></li>
+        <li id="C11">[C11] <a href="https://confluence.synnex.com/spaces/ID/pages/761909889/000+How+to+Apply+LLM+API+Key">000 How to Apply LLM API Key</a></li>
+        <li id="C12">[C12] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=457175562">000 AI Architecture</a></li>
+        <li id="C13">[C13] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=275269131">09 Workflow Human task User Guide</a></li>
+        <li id="C14">[C14] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=505363122">07 Human Task Workflow Governance</a></li>
+        <li id="C15">[C15] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=254286935">Workflow Human Task Transfer</a> (search excerpt: human-task-service create, bpm-service complete)</li>
+        <li id="C16">[C16] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=286359922">06.0 Event Triggers Workflow and Aggregate Service</a> (search excerpt)</li>
+        <li id="C17">[C17] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=562313140">22.01 Configuration of event in dev-studio</a> (search excerpt)</li>
+        <li id="C18">[C18] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=651749749">00.008 Governance Workflow/Schedule/Event Alert Mail</a> (search excerpt)</li>
+        <li id="C19">[C19] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=734227791">Log Service KB</a>: <code>/api/traces/{traceId}</code></li>
+        <li id="C20">[C20] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=704621238">MCP No.10004 Grafana</a> (search excerpt: VictoriaMetrics observability stack)</li>
+        <li id="C21">[C21] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=807563290">NDP-8333: Production Deployment Statement</a> (precedent only)</li>
+        <li id="C22">[C22] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=782639356">NDP-5241: Production Deployment Statement</a> (precedent only)</li>
+        <li id="C23">[C23] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=532952125">00 Dev Studio Deployment Workflow</a> (search excerpt)</li>
+        <li id="C24">[C24] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=705275538">CIS AI Troubleshooting Agent</a> (search excerpt)</li>
+        <li id="C25">[C25] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=793518043">Auto Triage: Dev Studio Deployment</a> (search excerpt)</li>
+        <li id="C26">[C26] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=635995892">AI ChatBot - Order Tracking</a> (precedent, search excerpt)</li>
+        <li id="K1">[K1] CIS API KB · customer-service · <code>GET /api/customers/{custNos}/creditInfo</code>, <code>POST /api/customers/creditInfo/queryForm</code></li>
+        <li id="K2">[K2] CIS API KB · credit-cc, credit-form, credit-service (resolved as candidates; APIs not listed this run)</li>
+        <li id="K3">[K3] CIS API KB · tracking-service · <code>GET /api/tracking/trackInfo</code>, <code>POST /api/tracking/actualDeliveryDate</code></li>
+        <li id="K4">[K4] CIS API KB · order-service, sales-order, order-highway <code>POST /api/order/batchOrderCreation</code></li>
+        <li id="K5">[K5] CIS API KB · payment-service · <code>POST /api/order/payment/page/remittance/queryForm</code> (only remittance API returned)</li>
+        <li id="K6">[K6] CIS API KB · invoice-service (resolved; batch generate APIs)</li>
+        <li id="K7">[K7] CIS API KB search "agent orchestration case state machine workflow instance correlation id": no matching service. Not found in Atlassian/KB.</li>
+      </ol>
+    </div>
+  </div>
+</details>
+<!-- ===== END REGION 1 ===== -->
+
+<!-- ===== REGION 2..6 placeholders: replaced by later runs ===== -->
+<details class="region" id="r2"><summary><h3>2 · Context Engine</h3><span class="note">Next run</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
+<details class="region" id="r3"><summary><h3>3 · Integration</h3><span class="note">Not started</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
+<details class="region" id="r4"><summary><h3>4 · Channels</h3><span class="note">Not started</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
+<details class="region" id="r5"><summary><h3>5 · Governance</h3><span class="note">Not started</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
+<details class="region" id="r6"><summary><h3>6 · External</h3><span class="note">Not started</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
+</section>
+
+<!-- ===================== 6. CROSS-REGION DEPENDENCIES ===================== -->
+<section id="deps">
+  <span class="eyebrow">Cross-region dependencies</span>
+  <h2>What AI Core needs from other regions</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>From</th><th>To</th><th>Dependency</th><th>Chart connector</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>AI Core · Orchestrator, all agents</td><td>Context Engine</td><td>Context Assembler slice contract per agent; tenant profile and inventory; long-context memory for router</td><td>Orchestrator ⇢ Context Assembler; Context Assembler ⇢ AI Core</td><td>Open (R2)</td></tr>
+      <tr><td>AI Core · Fulfilment, Billing</td><td>Context Engine</td><td>Q2C record writes: shipment (6), settlement (7), verify &amp; write back (8)</td><td>6 · shipment; 7 · settlement</td><td>Open (R2)</td></tr>
+      <tr><td>AI Core · Journey agents</td><td>Integration</td><td>MS Graph / Entra / Intune connector tools (read inventory, provision)</td><td>1/6 · provision</td><td>Open (R3)</td></tr>
+      <tr><td>AI Core · Quote &amp; Order</td><td>Integration</td><td>TD SYNNEX commerce adapter; N-03 MCP tool registration</td><td>5 · quote &amp; order</td><td>Open (R3)</td></tr>
+      <tr><td>AI Core · Router</td><td>Channels</td><td>Teams app messages; web portal requests and transcript upload</td><td>messages; 2 · requests, transcript</td><td>Open (R4)</td></tr>
+      <tr><td>AI Core · Orchestrator</td><td>Channels</td><td>Email / push approval request and decision callback into N-01 gate</td><td>4 · approval request ⇄ decision</td><td>Open (R4)</td></tr>
+      <tr><td>AI Core · Exception agent</td><td>Channels</td><td>Ops / Specialist Console exception queue</td><td>escalate case + context</td><td>Open (R4)</td></tr>
+      <tr><td>AI Core · all</td><td>Governance</td><td>Audit log store, consent records, secrets vault, guardrail policy ownership, tenant isolation review</td><td>Governance row</td><td>Open (R5)</td></tr>
+      <tr><td>AI Core · Billing</td><td>FinOps (owner TBD)</td><td>N-04 remittance-match API</td><td>–</td><td>Open (P-09)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var cards=function(){return document.querySelectorAll('details.card, details.region');};
+  document.getElementById('expand-all').addEventListener('click',function(){cards().forEach(function(d){d.open=true;});});
+  document.getElementById('collapse-all').addEventListener('click',function(){document.querySelectorAll('details.card').forEach(function(d){d.open=false;});});
+})();
+</script>

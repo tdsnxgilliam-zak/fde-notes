@@ -82,15 +82,15 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
 <header>
   <span class="eyebrow">FDE project 1 · Micro-SMB capture via MyCTO</span>
   <h1>MyCTO CIS Build Assessment</h1>
-  <p>How feasible each component of the aspirational MyCTO architecture is to build in the current CIS ecosystem with Dev Studio, and how much work it takes. One region is assessed per run; this page grows with each one.</p>
+  <p>How feasible each component of the aspirational MyCTO architecture is to build in the current CIS ecosystem with Dev Studio, and how much work it takes. All six regions are assessed (Channels and External together in run 5).</p>
   <dl class="meta">
-    <div><dt>Regions completed</dt><dd><span id="regions-done">3</span> / 6</dd></div>
-    <div><dt>Last updated</dt><dd>2026-12-01 · Run 3 (Integration)</dd></div>
+    <div><dt>Regions completed</dt><dd><span id="regions-done">6</span> / 6</dd></div>
+    <div><dt>Last updated</dt><dd>2026-12-01 · Run 5 (Channels + External)</dd></div>
     <div><dt>Source chart</dt><dd><a href="https://lucid.app/lucidchart/042d477d-7b02-4a31-b08b-3d137e2e63ee/edit">Lucid, page 1 "MVP Architecture"</a></dd></div>
     <div><dt>CIS build drawing</dt><dd><a href="https://lucid.app/lucidchart/042d477d-7b02-4a31-b08b-3d137e2e63ee/edit">Same doc, page "1.1 - MVP in CIS"</a></dd></div>
   </dl>
-  <div class="progress" aria-label="3 of 6 regions completed"><span class="done"></span><span class="done"></span><span class="done"></span><span></span><span></span><span></span></div>
-  <p class="note">Sources, in priority order: Atlassian Confluence (primary), CIS API KB MCP and the "TD Synnex Partner API and MCP Capabilities" PDF (gap checks only, PDF read from run 3 [X1]). Jira could not be read in runs 1–3 (see P-01). The <code>res/</code> inventory folder is still empty (P-02). Azure items in the chart are treated as capability needs and mapped to CIS equivalents. The Lucid page 2 drawing is suspended (all items deleted on 2026-12-01, free-plan limit); this page is the record.</p>
+  <div class="progress" aria-label="6 of 6 regions completed"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span></div>
+  <p class="note">Sources, in priority order: Atlassian Confluence (primary), CIS API KB MCP and the "TD Synnex Partner API and MCP Capabilities" PDF (gap checks only, PDF read from run 3 [X1]). Jira could not be read in any run (see P-01). The <code>res/</code> inventory folder is still empty (P-02). Azure items in the chart are treated as capability needs and mapped to CIS equivalents. The Lucid page 2 drawing is suspended (all items deleted on 2026-12-01, free-plan limit); this page is the record.</p>
   <div class="legend">
     <span class="chip reuse">Reuse</span><span class="chip extend">Extend</span><span class="chip new">New</span><span class="chip gap">Gap / not feasible as drawn</span>
     <span class="note">Same colours as the Lucid page.</span>
@@ -107,13 +107,13 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
       <tr><td>1</td><td><a href="#r1">AI Core</a></td><td class="num">13</td><td class="num">2</td><td class="num">11</td><td class="num">0</td><td class="num">4</td><td class="num">504–808</td><td>Yes. 4 components Partial (identity, signals, remittance matching).</td></tr>
       <tr><td>2</td><td><a href="#r2">Context Engine</a></td><td class="num">5</td><td class="num">1</td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="num">260–406</td><td>Yes. Tenant profile is Partial (tenant key P-03, Graph feed). Memory erasure has no CIS API yet (P-16).</td></tr>
       <tr><td>3</td><td><a href="#r3">Integration</a></td><td class="num">4</td><td class="num">0</td><td class="num">3</td><td class="num">0</td><td class="num">2</td><td class="num">332–532</td><td>Partial. Users, licences, seats, quote and order paths exist (Digital Bridge / Stellr, acpop-service). Gaps: commercial account for micro-SMB (P-21), Intune devices (P-23). Future connectors deferred (1 Gap).</td></tr>
-      <tr class="pending"><td>4</td><td>Channels</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Not started</td></tr>
-      <tr class="pending"><td>5</td><td>Governance</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Not started</td></tr>
-      <tr class="pending"><td>6</td><td>External</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Not started</td></tr>
+      <tr><td>4</td><td><a href="#r4">Channels</a></td><td class="num">5</td><td class="num">0</td><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">286–440</td><td>Yes for email, portal and Ops Console. Partial: Teams distribution into micro-SMB tenants (P-38); no native push (P-41). Live meeting agent deferred (1 Gap).</td></tr>
+      <tr><td>5</td><td><a href="#r5">Governance</a></td><td class="num">8</td><td class="num">1</td><td class="num">5</td><td class="num">2</td><td class="num">2</td><td class="num">328–498</td><td>Yes for mechanisms (Vault, GSSO, guardrails, Decision Rules, Alert Center). Partial: owner identity (P-30), gate thresholds (P-33), groundedness check to build (P-35). Consent registry and decision audit are new builds.</td></tr>
+      <tr><td>6</td><td><a href="#r6">External</a></td><td class="num">4</td><td class="num">0</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">138–218</td><td>Partial. Contracts exist for GDAP, payment, tax, tracking. Open business decisions: account model (P-21), payment method (P-43), vendor resale rights (P-44). On-site dispatch is manual (1 Gap).</td></tr>
     </tbody>
-    <tfoot><tr><td></td><td>Total (completed regions)</td><td class="num">22</td><td class="num">3</td><td class="num">17</td><td class="num">1</td><td class="num">8</td><td class="num">1,096–1,746</td><td></td></tr></tfoot>
+    <tfoot><tr><td></td><td>Total (completed regions)</td><td class="num">39</td><td class="num">4</td><td class="num">28</td><td class="num">4</td><td class="num">11</td><td class="num">1,848–2,902</td><td></td></tr></tfoot>
   </table></div>
-  <p class="note">AI Core hours = 432–696h for the 13 components plus 72–112h of region-wide security, observability and evaluation work. Context Engine hours = 216–336h for the 5 components plus 44–70h of region-wide security and observability work. Integration hours = 252–404h for the 4 chart components, plus 40–64h to build N-03 (contract from AI Core), plus 40–64h of region-wide security and observability work. Integration's Reuse/Extend/New columns add to 3 because Future connectors is a deferred Gap; later connectors (about 40–80h each) are not counted. The N-01 <code>q2c</code> extension is counted under Q2C record, not as a new API. Lead times for platform approvals (LLM key, AgentForge/Agent Builder tenant, MCP client IDs) are calendar time and are not counted in hours.</p>
+  <p class="note">AI Core hours = 432–696h for the 13 components plus 72–112h of region-wide security, observability and evaluation work. Context Engine hours = 216–336h for the 5 components plus 44–70h of region-wide security and observability work. Integration hours = 252–404h for the 4 chart components, plus 40–64h to build N-03 (contract from AI Core), plus 40–64h of region-wide security and observability work. Integration's Reuse/Extend/New columns add to 3 because Future connectors is a deferred Gap; later connectors (about 40–80h each) are not counted. Governance hours = 284–432h for the 8 components plus 44–66h of programme-level security (threat model, pen test, recertification, sign-off) and governance observability. Channels hours = 254–390h for the 5 components plus 32–50h of security and observability. External hours = 116–182h for the 4 contracts plus 22–36h of security and observability; External covers contracts and adapters only, and the adapter plumbing itself is counted in Integration (N-07, N-08). Channels and External each have one deferred or manual Gap, so their Reuse/Extend/New columns add to one less than the component count. Governance also holds the consolidated security register for all regions; per-region security hours stay in their regions. The N-01 <code>q2c</code> and N-06 <code>myctoTenantMember</code> extensions are not counted as new APIs. Lead times for platform approvals (LLM key, AgentForge/Agent Builder tenant, MCP client IDs) are calendar time and are not counted in hours.</p>
 </section>
 
 <!-- ===================== 3. DECISION LOG ===================== -->
@@ -145,6 +145,25 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
       <tr><td>D-20</td><td>2026-12-01</td><td>Integration</td><td>Commerce adapter OPEN tag → <b>two rails behind one facade (N-08)</b>. Hardware and bundle quote/order go through <b>acpop-service CPO</b> (<code>/api/cpo/create/flow</code>, then <code>/api/cpo/{cpoId}/poToSo</code>), which is the CIS quote ("Webquote where available"). M365 seat changes go through <b>Stellr subscriptions</b> (create, changeSeats, renew). Partner API order-status and invoice calls cover read-back. The commercial account MyCTO transacts under stays open (P-21).</td><td><code>create/flow</code> is idempotent under a CREATE_PO lock and can auto-convert to an order [K13]. Stellr exposes changeSeats and async operation status [C44]. Partner API covers SubmitPO, order status and invoices [X1]. The rail decision is sequenced after demand and digital experience by the venture team (business case brief).</td></tr>
       <tr><td>D-21</td><td>2026-12-01</td><td>Integration</td><td>Supervised manual fulfilment = a <b>Human Task work item on an AMIS queue</b> with a reconciliation step before the case resumes. The Ops Console screen itself is built in Channels (R4).</td><td>The work is real human work, not a parked pause, so it fits Human Task guidance [C13][C14]. AMIS pages and queue columns are configurable in Dev Studio [C48][C49].</td></tr>
       <tr><td>D-22</td><td>2026-12-01</td><td>Integration</td><td>Future connectors (Google Workspace, QuickBooks / Gusto, RMM, security tools) are <b>out of MVP scope</b>. Only the adapter interface is defined now; later connectors follow the Connector Bridge pattern.</td><td>The chart marks them "(Future)". CIS has a documented 5-phase connector method that names QuickBooks [C47] and a running Connector Bridge for ConnectWise, Autotask, ServiceNow and HubSpot [C46].</td></tr>
+      <tr><td>D-23</td><td>2026-12-01</td><td>Governance</td><td>Entra ID → <b>three identity planes</b>. Owners sign in through login-portal / GSSO external accounts bound to a tenantRef in N-06 (<code>myctoTenantMember</code>). Staff use GSSO → Entra AD with SPY roles. Agents and services use per-agent AI Gateway / MCP clients and per-service keys. No separate customer identity provider for MVP.</td><td>login-portal already provides OAuth2 / OIDC with token rotation and revocation, and GSSO is the CIS account store for external users [C55][C54]. CIS services already authenticate this way [C53]. A second identity provider would duplicate account recovery, MFA and audit. Account type for micro-SMB owners still open (P-30).</td></tr>
+      <tr><td>D-24</td><td>2026-12-01</td><td>Governance</td><td>Consent → <b>new N-09 consent registry</b> (CRUD Service, BACK-END) with a deny-by-default check called by the orchestrator, the Assembler and memory ingest. GDAP status is mirrored from N-07; Stellr stays the source of truth.</td><td>No consent store exists in CIS [K17]. The chart requires "Meeting consent verified first; else nothing ingested" (page 3). One registry lets one revocation stop every use of the data.</td></tr>
+      <tr><td>D-25</td><td>2026-12-01</td><td>Governance</td><td>Key Vault → <b>CIS Vault</b>: one <code>mycto</code> vault per environment, one vault detail per identity, two named owners, expiry mail to the pod list. No secret values in p1helper or Dev Studio scripts.</td><td>CIS Vault is built on Azure Key Vault and HashiCorp, with owner isolation, expiry reminders and an SDK [C56][C57]. The AI Gateway already reads credentials from it [C62][C31].</td></tr>
+      <tr><td>D-26</td><td>2026-12-01</td><td>Governance</td><td>Policy &amp; approvals → <b>Dev Studio Decision Rules</b> for gate routing and thresholds (SPY title lookup), Human Task for the human step, N-01 token for the binding. Each gate record stores ruleKey and version. <b>Auto-approve is out of MVP</b>, with no code path. Exact-match remittance posting (D-09) is the only non-human money step and needs sponsor sign-off.</td><td>The Decision Rule component supports cumulative threshold tiers and SPY approver lookup [C58][C34]. The chart marks auto-approve "Future". Storing the rule version makes each approval replayable.</td></tr>
+      <tr><td>D-27</td><td>2026-12-01</td><td>Governance</td><td>Audit log → <b>new N-10 append-only audit service</b> on a Dev Studio MongoDB component, with a hash chain per case. Existing logs (log-service traces, Data_Change, Agent Builder Activity Logs, AI Gateway logs) are <b>linked by ID, not copied</b>. Payload snapshots are redacted at end of retention; hashes are kept.</td><td>Each existing log covers one layer [C19][C59][C8][C9]; none gives a single ordered, tamper-evident case timeline. Linking avoids a second copy of prompts and personal data. Redacting while keeping hashes balances erasure against audit (P-32).</td></tr>
+      <tr><td>D-28</td><td>2026-12-01</td><td>Governance</td><td>AI guardrails → <b>AI Gateway Guardrails</b>: Prompt Shield ENFORCE on the router and any agent that reads customer text; other agents AUDIT in UAT and ENFORCE before PROD. "Verified facts vs assumptions" → <b>deterministic claims validator in the orchestrator</b> (each fact must cite its slice source; prices must match N-08), not an LLM judge.</td><td>Guardrail modes are per bot, client and model [C62]. No groundedness guardrail exists in CIS [K19]. A deterministic check keeps the decision outside the model, as D-08 does for money.</td></tr>
+      <tr><td>D-29</td><td>2026-12-01</td><td>All</td><td>Security is consolidated in a <b>single register in R5</b>. Per-region security hours stay where they were counted; R5 adds only programme items (threat model, pen test, recertification, release sign-off). MyCTO AI Gateway clients must run with AAD log enforcement enabled.</td><td>The brief makes Governance the consolidation point. AI Gateway log enforcement is off by default and TestAs sessions can otherwise view prompts [C62] (P-37).</td></tr>
+      <tr><td>D-30</td><td>2026-12-01</td><td>Channels</td><td>All customer channels share <b>one backend, N-11 <code>mycto-channel-bff</code></b> (Aggregate Service, External scope, behind login-portal). The Teams bot, portal and email landing pages reach the router and orchestrator only through it; tenantRef comes from the session.</td><td>One place to enforce tenant scope, consent and step-up for every channel. Aggregate Service supports an External access scope [C32]. Stops the portal calling AgentForge threads directly through ext-common-component [C68][C70].</td></tr>
+      <tr><td>D-31</td><td>2026-12-01</td><td>Channels</td><td>Teams app = <b>a MyCTO multi-tenant Teams bot</b> on the AgentForge Teams Bot integration, with approval cards through Notification Center action buttons. The Digital Bridge Teams app is precedent only.</td><td>AgentForge and Notification Center already support Teams [C68][C67][K20]. Digital Bridge serves resellers with a different identity model and is installed by custom upload [C46][C69] (P-38).</td></tr>
+      <tr><td>D-32</td><td>2026-12-01</td><td>Channels</td><td>Web portal = <b>a new external P1 app</b> on the EC domain using login-portal, WbChat and exempt-login pages. Owner approvals are made on the portal; email and Teams link to it.</td><td>LEAP agentic renewals proves the emailed-link → public offer-page pattern on P1 [C71][C72]. One approval page keeps the offer hash and audit in one place.</td></tr>
+      <tr><td>D-33</td><td>2026-12-01</td><td>Channels</td><td>Email approval links are <b>exempt-login tokens bound to gate ID + offerHash</b>, single use and short-lived. The token allows viewing only; Approve or Decline needs a signed-in owner or an emailed verification code. Test environments redirect all mail to a capture inbox.</td><td>Exempt-login and verification-code proxy login exist [C72][C73][C74]. A spend decision should not rest on possession of a forwarded email. Email override is LEAP's mandatory safeguard [C71].</td></tr>
+      <tr><td>D-34</td><td>2026-12-01</td><td>Channels</td><td>"Mobile push" in MVP = <b>Teams mobile notifications and email</b>. No native MyCTO mobile app.</td><td>Notification Center's MOBILE channel targets the TD SYNNEX Raptor app [C67]. A native app is a separate product (P-41).</td></tr>
+      <tr><td>D-35</td><td>2026-12-01</td><td>Channels</td><td>Live meeting agent is <b>out of MVP</b>. Consented async transcript upload covers hiring-intent capture.</td><td>The chart marks it "(Future)". Only a personal prototype exists [C75].</td></tr>
+      <tr><td>D-36</td><td>2026-12-01</td><td>Channels</td><td>Ops / Specialist Console = <b>AMIS pages and Human Task queues on MyCIS</b>, reading N-05 ops slices and the N-10 timeline; actions go through the orchestrator.</td><td>AMIS and Human Task are the CIS internal work-queue tools [C48][C49][C13]; staff already sign in through GSSO → Entra AD [C54].</td></tr>
+      <tr><td>D-37</td><td>2026-12-01</td><td>External</td><td>Customer-tenant contract = <b>a fixed GDAP role template</b> (no Global Administrator; device and report roles only when their routes exist), a CSP relationship via Stellr, a throttling contract and an offboarding step. Two synthetic tenants for testing.</td><td>Stellr exposes customer roles and GDAP assignment [C76][C77][C44]. Least privilege in the customer tenant answers the chart's "no unrestricted admin" (D-28).</td></tr>
+      <tr><td>D-38</td><td>2026-12-01</td><td>External</td><td>Proposed payment rail: <b>card on file through credit-cc and FirstData tokenisation</b>, authorised at owner approval and captured at shipment or activation; hosted capture so MyCTO is outside card-data scope. Net terms only when credit approves. Needs venture sign-off (P-43).</td><td>CIS already tokenises, bills and refunds cards for end customers [K24][C83]. Authorising at approval binds money to the approved offer; capturing at shipment matches the "invoice → payment matched" step.</td></tr>
+      <tr><td>D-39</td><td>2026-12-01</td><td>External</td><td>Tax on offers comes from <b>tax-service through the quote</b>; no separate tax engine.</td><td>tax-service and the P1 TAX API already compute sales-order tax with Avalara rates [K23][C79]. The approval page must show exact tax (page 3).</td></tr>
+      <tr><td>D-40</td><td>2026-12-01</td><td>External</td><td>Vendor resale rights enforced by a <b>catalog allow-list decision rule</b> until a vendor-authorisation API exists; the MVP bundle uses only SKUs confirmed for direct sale.</td><td>No resale-rights API or list was found [K25]. A rule keeps the check deterministic and versioned (D-26).</td></tr>
+      <tr><td>D-41</td><td>2026-12-01</td><td>External</td><td>On-site work = <b>manual dispatch request</b> from the Ops Console to TD SYNNEX Services; the partner network is out of MVP.</td><td>No dispatch API or US on-site catalogue was found [C82]. The partner is OPEN on the chart.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -156,7 +175,7 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
   <div class="tbl"><table>
     <thead><tr><th>ID</th><th>Region</th><th>Problem / question</th><th>Impact</th><th>Owner</th></tr></thead>
     <tbody>
-      <tr><td>P-01</td><td>All</td><td>Jira MCP failed with "Invalid header-based Jira token or configuration" in runs 1, 2 and 3 (2026-12-01). No Jira keys could be checked for existing builds. Confluence pages cite DBRIDGE-*, LAER-* and NDO-* keys that could not be opened.</td><td>Possible missed in-flight work; citations are Confluence + KB (+ PDF from run 3) only.</td><td>User (re-auth Jira MCP)</td></tr>
+      <tr><td>P-01</td><td>All</td><td>Jira MCP failed with "Invalid header-based Jira token or configuration" in runs 1–5 (last checked 2026-12-01). No Jira keys could be checked for existing builds. Confluence pages cite DBRIDGE-*, LAER-* and NDO-* keys that could not be opened.</td><td>Possible missed in-flight work; citations are Confluence + KB (+ PDF from run 3) only.</td><td>User (re-auth Jira MCP)</td></tr>
       <tr><td>P-02</td><td>All</td><td><code>data-reqs/res/</code> ecosystem inventory is still empty (checked run 3). From run 3 the brief points at the "TD Synnex Partner API and MCP Capabilities" PDF instead, which was read [X1].</td><td>Gap checks used CIS API KB + PDF.</td><td>User</td></tr>
       <tr><td>P-03</td><td>AI Core</td><td>How is a micro-SMB end customer identified in CIS? The MCP tenant scoping uses <code>custNo</code>/<code>systemNo</code> from the token [C9]; an end-user on the direct-commerce rail may not have a CIS customer number.</td><td>Blocks tenant isolation design, credit checks and onboarding.</td><td>Venture team (demand side) + CIS customer master</td></tr>
       <tr><td>P-04</td><td>AI Core</td><td>Can AI Gateway and MCP Gateway issue client IDs per agent rather than per tenant?</td><td>Without it, agents in the tenant share one identity (violates isolation rule).</td><td>AI / MCP Gateway team (contacts on P1 AgentForge page)</td></tr>
@@ -167,9 +186,9 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
       <tr><td>P-09</td><td>AI Core</td><td>No remittance-matching API found in KB; payment-service exposes only a paged remittance query [K5].</td><td>Billing &amp; Settlement needs a new API (N-04).</td><td>FinOps (finops-ai tenant is in Dev [C1])</td></tr>
       <tr><td>P-10</td><td>AI Core</td><td>Source of the "hiring intent" signal for Proactive Monitor is undefined. Unused-seat signals can come from Graph; hiring intent cannot.</td><td>Maria journey trigger may need to be conversational only for MVP.</td><td>Pod</td></tr>
       <tr><td>P-11</td><td>AI Core</td><td>Agent Builder supports Test only after deploy, and only in DEV/UAT [C8].</td><td>Slow iteration; offline eval harness added to estimate.</td><td>Pod</td></tr>
-      <tr><td>P-12</td><td>AI Core</td><td>Conversation memory pattern uses Redis with 12h default retention [C3]. Retention and residency for consented transcript uploads are not defined.</td><td>Privacy / residency. R2 put long-term memory in a regional Knowledge Service index (D-13); retention policy still open and erasure is blocked by P-16. Final owner: Governance (R5).</td><td>Governance</td></tr>
+      <tr><td>P-12</td><td>AI Core</td><td>Conversation memory pattern uses Redis with 12h default retention [C3]. Retention and residency for consented transcript uploads are not defined.</td><td>Privacy / residency. R2 put long-term memory in a regional Knowledge Service index (D-13); retention policy still open and erasure is blocked by P-16. R5 proposes per-class retention with redaction (D-27) but the periods are still open (P-32).</td><td>Governance + Legal</td></tr>
       <tr><td>P-13</td><td>AI Core</td><td>Live eligibility check is marked OPEN on the chart.</td><td>Eligibility &amp; Credit estimate assumes a stub rule set.</td><td>Venture team</td></tr>
-      <tr><td>P-14</td><td>Context Engine</td><td>CIS stores isolate data per company / region namespace (Mongo <code>${db}_${company}</code> [C28], knowledge index <code>ak_${knowledgeId}_${companyName}</code> [C27]), not per customer. Per-tenant isolation has to be built in the application layer (Assembler, N-06, N-01).</td><td>A bug in tenant-filter injection exposes another customer's data. Needs negative tests and a security review.</td><td>Pod (design) + Governance review (R5)</td></tr>
+      <tr><td>P-14</td><td>Context Engine</td><td>CIS stores isolate data per company / region namespace (Mongo <code>${db}_${company}</code> [C28], knowledge index <code>ak_${knowledgeId}_${companyName}</code> [C27]), not per customer. Per-tenant isolation has to be built in the application layer (Assembler, N-06, N-01).</td><td>A bug in tenant-filter injection exposes another customer's data. R5 adds one shared <code>tenantGuard</code>, an end-to-end cross-tenant suite and a pen test.</td><td>Pod (design) + Governance review (R5)</td></tr>
       <tr><td>P-15</td><td>Context Engine</td><td>Knowledge Base Node "currently queries UAT knowledge data" through AI Gateway [C29]. PROD retrieval path not confirmed.</td><td>Retrieval and memory reads may not work against PROD data.</td><td>AI Gateway / Knowledge Service team</td></tr>
       <tr><td>P-16</td><td>Context Engine</td><td>No delete or purge API for Knowledge Service documents: the Knowledge Services page lists save, retrieval, vectorize and index only [C27], and the KB has no knowledge-service entries [K12].</td><td>Cannot honour retention limits or erasure requests for <code>mycto_memory</code>. Blocks PROD use of long-term memory for personal data.</td><td>Knowledge Service team + Governance</td></tr>
       <tr><td>P-17</td><td>Context Engine</td><td>Refresh cadence and source of truth for the M365 inventory (Graph sync) are undefined.</td><td>Stale inventory gives wrong seat counts and wrong recommendations (Sam journey). R3 proposes a nightly N-07 sync plus a sync after every change and before every recommendation (max age 24h). Source of truth = Stellr / Graph; N-06 is a cache. Needs confirmation.</td><td>Pod</td></tr>
@@ -185,6 +204,24 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
       <tr><td>P-27</td><td>Integration</td><td>The chart's "zero-touch enrolment" is an assumption. The only TD SYNNEX device enrolment found is a DACH service (Autopilot Harvest / Harvest &amp; Match / White Glove, Apple ADE) booked by service SKU on a sales order, released by the C&amp;I team, with no production tracking during processing [C41]. No US or API equivalent was found [K14].</td><td>Maria's laptops ship without enrolment, or enrolment is a manual service step. MVP treats it as manual (fallback queue).</td><td>Venture team + C&amp;I / SCM</td></tr>
       <tr><td>P-28</td><td>Integration</td><td>Quote writes on the MCP path are not reliable: <code>update_quote</code> echoed input without saving in UAT (BUG-QT-02) [C45], and <code>create_quote</code> is not in the published 53-tool list [C44].</td><td>N-08 creates quotes server-side with acpop-service <code>create/flow</code> [K13], not through MCP.</td><td>Pod</td></tr>
       <tr><td>P-29</td><td>Integration</td><td>Who works the manual fulfilment queue (order desk, cloud ops, C&amp;I), and to what SLA?</td><td>Fallback tasks age with no owner. Links to the gate-authority roster open in AI Core (Exception agent).</td><td>Venture team + operations leads</td></tr>
+      <tr><td>P-30</td><td>Governance</td><td>How does a micro-SMB owner get a CIS identity? GSSO / login-portal accounts are EC user accounts tied to reseller customer accounts [C54]; no end-customer account type was found. Teams SSO (R4) must map to the same binding.</td><td>Blocks sign-in, owner approval and the tenantRef claim. Linked to P-03 and P-21.</td><td>Venture team + IT Service API team (login-portal / GSSO)</td></tr>
+      <tr><td>P-31</td><td>Governance</td><td>Consent purposes, terms text and lawful basis (tenant access, transcript ingest, proactive monitoring, contact) are not defined. No CIS consent store exists [K17].</td><td>N-09 can be built, but its purposes and terms need legal sign-off before PROD.</td><td>Legal / Privacy + Pod</td></tr>
+      <tr><td>P-32</td><td>Governance</td><td>Audit retention versus erasure: how long to keep audit events and slice snapshots, and what to do when a customer asks for erasure (P-16).</td><td>Sets N-10 retention classes and the redaction job.</td><td>Legal + Finance + Governance</td></tr>
+      <tr><td>P-33</td><td>Governance</td><td>Gate thresholds and roster: credit policy, margin floor, refund / credit-memo threshold, signing authority, on-site partner (chart "Jake: OPEN").</td><td>Decision rules can't be finished without them.</td><td>Venture team + Finance + Sales management</td></tr>
+      <tr><td>P-34</td><td>Governance</td><td>Security-incident route: chart says "TD SYNNEX Services 24x7". No CIS runbook for this was found. The only 24x7 SOC found is a DACH subcontractor [C65].</td><td>No defined hand-off for a cross-tenant leak or compromised credential.</td><td>Security / TD SYNNEX Services</td></tr>
+      <tr><td>P-35</td><td>Governance</td><td>CIS guardrails cover injection and harm, plus custom rules, but not groundedness [K19]. The claims validator must be built and can only check structured claims.</td><td>Free text may still state a guess confidently. Mitigated by showing unsourced claims as assumptions and by red-team tests.</td><td>Pod + AI Gateway team</td></tr>
+      <tr><td>P-36</td><td>Governance</td><td>The Vault SDK is documented for Java and Python [C56]. Whether Dev Studio Aggregate scripts (N-05, N-07, N-08) can read vault details directly is not documented.</td><td>May need a small Java service or a platform-provided secret binding for the aggregate adapters.</td><td>API Service team (apiservice)</td></tr>
+      <tr><td>P-37</td><td>Governance</td><td>AI Gateway log AAD enforcement is off by default; TestAs sessions can view prompt and response logs unless enabled [C62].</td><td>Customer conversations visible to impersonated sessions.</td><td>AI Gateway team</td></tr>
+      <tr><td>P-38</td><td>Channels</td><td>How does a MyCTO Teams app get into a micro-SMB's tenant? TD SYNNEX Teams apps are installed by uploading a custom package [C69], and no store-publishing process was found [K21]. Small tenants may block custom apps or the owner may not be an admin.</td><td>Teams may be unavailable for some customers; the portal and email must work alone.</td><td>Pod + Digital Bridge team (Teams app experience)</td></tr>
+      <tr><td>P-39</td><td>Channels</td><td>Mapping a Teams user (customer tenant ID, Entra user) to the login-portal identity and tenantRef binding. Linked to P-30.</td><td>Without it the bot can't tell who is allowed to approve.</td><td>IT Service API team + Pod</td></tr>
+      <tr><td>P-40</td><td>Channels</td><td>Spend-approval emails to small businesses are a phishing target. Sender domain, DMARC and wording for external customers are not defined.</td><td>Trust and fraud risk on the approval step.</td><td>Security + Notification Center owners</td></tr>
+      <tr><td>P-41</td><td>Channels</td><td>No native mobile push for MyCTO: Notification Center MOBILE targets the TD SYNNEX Raptor app [C67].</td><td>"Mobile push" becomes Teams mobile and email for MVP.</td><td>Venture team (product scope)</td></tr>
+      <tr><td>P-42</td><td>Channels</td><td>No documented standard for a new external customer-facing app on P1. LEAP went live as a non-P1 exception [C71].</td><td>Architecture approval needed before the portal build starts.</td><td>CIS architecture + Pod</td></tr>
+      <tr><td>P-43</td><td>External</td><td>Payment method is OPEN on the chart: card on file, invoice / net terms, or both; who is merchant of record; PCI ownership.</td><td>Blocks the payment adapter and the approval page's terms.</td><td>Venture team + Finance + Credit</td></tr>
+      <tr><td>P-44</td><td>External</td><td>Vendor resale rights: which Dell, Lenovo, Apple and Microsoft products may TD SYNNEX sell directly to an end customer? No API or list found [K25].</td><td>Decides the MVP bundle catalog.</td><td>Vendor management + Venture team</td></tr>
+      <tr><td>P-45</td><td>External</td><td>Drop-ship (vendor-direct) orders may only report "Completed / shipped" with no delivery confirmation [C81].</td><td>Fulfilment Tracking and "verify &amp; report" may stall on vendor-direct lines.</td><td>Pod + Operations</td></tr>
+      <tr><td>P-46</td><td>External</td><td>On-site work: no dispatch API or US on-site catalogue found; local partner (Jake) OPEN; contracts, insurance and SLAs undefined.</td><td>On-site steps stay manual.</td><td>Venture team + TD SYNNEX Services</td></tr>
+      <tr><td>P-47</td><td>External</td><td>New micro-SMB tenants need a CSP relationship and a Stellr customer record under an account that is still undecided (P-21).</td><td>Licence purchases blocked until the account model is set.</td><td>Venture team + Stellr owners</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -763,7 +800,7 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
 </details>
 <!-- ===== END REGION 2 ===== -->
 <!-- ===== REGION 3: INTEGRATION ===== -->
-<details class="region" id="r3" open>
+<details class="region" id="r3">
   <summary><h3>3 · Integration</h3><span class="note">4 components + N-03 build · 332–532h · run 3 · 2026-12-01</span></summary>
   <div class="region-body">
     <p>Scope taken from page 1 of the chart: everything inside the "Integration" container (Microsoft Graph / Entra / Intune connector "authorized tenant scopes", TD SYNNEX commerce adapter "catalog, quote, order [CIS / Webquote where available]" tagged OPEN, Supervised manual fulfilment fallback "worked via Ops Console", Future connectors "(Future)") and the 6 connectors that touch it: Journey agents → Graph connector ("1/6 · provision"), Graph connector → Customer M365 tenant ("Graph API (scoped)"), Quote &amp; Order Validation → commerce adapter ("5 · quote &amp; order"), commerce adapter → TD SYNNEX commerce &amp; billing ("5/7 · order &amp; invoice"), commerce adapter → Vendors ("6 · fulfil &amp; ship"), commerce adapter → manual fallback ("API failure / mismatch"). The external systems themselves are assessed in R6. This run also builds N-03, whose contract came from AI Core.</p>
@@ -978,9 +1015,712 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
   </div>
 </details>
 <!-- ===== END REGION 3 ===== -->
-<details class="region" id="r4"><summary><h3>4 · Channels</h3><span class="note">Not started</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
-<details class="region" id="r5"><summary><h3>5 · Governance</h3><span class="note">Not started</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
-<details class="region" id="r6"><summary><h3>6 · External</h3><span class="note">Not started</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
+<!-- ===== REGION 4: CHANNELS ===== -->
+<details class="region" id="r4" open>
+  <summary><h3>4 · Channels</h3><span class="note">5 components · 286–440h · run 5 · 2026-12-01</span></summary>
+  <div class="region-body">
+    <p>Scope taken from page 1 of the chart: the 5 shapes inside the "Experience Channels" container (Microsoft Teams app "chat &amp; approvals", Web portal "chat, approvals, status, reports, transcript upload (consented, async)", Email / mobile push "owner approval requests", Live meeting agent "(Future)", Ops / Specialist Console "internal web app: exception queue + full context"). Eight connectors touch it. From People: "chat &amp; requests" (operator), "1 · sign up, consent" (owner), "work exceptions" (TD SYNNEX Ops). To People: "4 · approve / decline". To AI Core: "messages" and "2 · requests, transcript". From AI Core: "4 · approval request ⇄ decision" and "escalate case + context". Plus the Ops Console → "Partner network (on-site dispatch)". Page 3–4 journey cards add detail: the email → web portal approval, "email + secure form" for starter details, and the portal views for Sam.</p>
+    <p><b>Main finding:</b> every channel has a CIS building block. Notification Center sends email, Teams and web notifications, with Teams action buttons. AgentForge has a Teams bot and a web-chat component. The LEAP agentic-renewals project already sends emailed links to a public offer page with no login. AMIS and Human Task cover the Ops Console. The new work is a customer-facing portal for micro-SMB owners, and getting a Teams app into tenants TD SYNNEX doesn't control (P-38). One backend in front of all channels (N-11) keeps tenant scope server-side.</p>
+
+    <div class="tbl"><table>
+      <thead><tr><th>Component</th><th>CIS equivalent</th><th>Build</th><th>Feasible</th><th>Size</th><th class="num">Hours</th><th>Conf.</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#c4-teams">Microsoft Teams app</a></td><td>AgentForge Teams Bot integration + Notification Center TEAMS action buttons, MyCTO multi-tenant bot</td><td><span class="chip extend">Extend</span></td><td>Partial</td><td>L</td><td class="num">68–104</td><td>Med–Low</td></tr>
+        <tr><td><a href="#c4-web">Web portal</a></td><td>New external app on the EC domain: login-portal, WbChat + ext-common-component, exempt-login offer pages, file-service</td><td><span class="chip new">New</span></td><td>Yes</td><td>L</td><td class="num">96–148</td><td>Med–Low</td></tr>
+        <tr><td><a href="#c4-mail">Email / mobile push</a></td><td>Notification Center (MAIL, TEAMS, WEBAPP) + mail-service + exempt-login links; native push deferred</td><td><span class="chip extend">Extend</span></td><td>Partial</td><td>M</td><td class="num">36–56</td><td>Med</td></tr>
+        <tr><td><a href="#c4-live">Live meeting agent</a> <span class="note">(Future)</span></td><td>Deferred; consented async transcript upload covers MVP</td><td><span class="chip gap">Gap (deferred)</span></td><td>No (MVP)</td><td>XS</td><td class="num">2–4</td><td>High</td></tr>
+        <tr><td><a href="#c4-ops">Ops / Specialist Console</a></td><td>AMIS pages + Human Task queues on MyCIS; N-05 ops slice + N-10 timeline</td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>M</td><td class="num">52–78</td><td>Med</td></tr>
+        <tr><td colspan="5"><a href="#r4-sec">Region-wide: security and observability</a></td><td class="num">32–50</td><td>Med</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5">Channels total</td><td class="num">286–440</td><td></td></tr></tfoot>
+    </table></div>
+
+    <h4>Azure term → CIS mapping (this region)</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Chart term</th><th>Capability need</th><th>CIS equivalent</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Teams icon / Azure Bot Service</td><td>Chat and approval cards inside Teams</td><td>AgentForge Teams Bot integration; Notification Center TEAMS channel with action-button callbacks; Digital Bridge Teams app as precedent</td><td>[C68][C67][K20][C46][C69]</td></tr>
+        <tr><td>App Service (web portal)</td><td>Customer-facing web app</td><td>New P1 app on the EC domain. Sign-in via login-portal / GSSO; chat via WbChat + ext-common-component; tokenised public pages via exempt-login</td><td>[C68][C70][C55][C71][C73]</td></tr>
+        <tr><td>Communication Services / Notification Hubs</td><td>Email and push</td><td>Notification Center (MAIL, WEBAPP, MOBILE, TEAMS) and mail-service. MOBILE targets the TD SYNNEX Raptor app, so native push for MyCTO is a <b>gap</b> (deferred)</td><td>[C67][K20][C72]</td></tr>
+        <tr><td>Live meeting agent</td><td>Real-time meeting participant</td><td>Deferred. Precedent only: Teams media-bot prototype</td><td>[C75]</td></tr>
+        <tr><td>Ops / Specialist Console</td><td>Internal exception work queue with context</td><td>AMIS pages, queue columns, Human Task inbox (MyCIS, Entra SSO)</td><td>[C48][C49][C13][C46]</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>New APIs / MCPs introduced in this region</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>Name</th><th>Purpose</th><th>Inputs → outputs</th><th>Caller</th><th>Auth</th><th>Built in</th></tr></thead>
+      <tbody>
+        <tr><td>N-11</td><td><code>mycto-channel-bff</code> (Aggregate Service, External access scope, behind login-portal) <span class="chip new">New</span></td><td>One backend for the Teams bot, web portal and email links. Every customer action reaches the router or orchestrator only through it.</td><td><code>POST /chat</code> {text, attachmentRef?} → {replyRef}; <code>GET /cases</code>, <code>GET /cases/{id}/status</code>; <code>GET /gates/{id}/offer</code> → {items, tax, terms, total, offerHash}; <code>POST /gates/{id}/decision</code> {decision, offerHash, stepUpProof} → {state}; <code>POST /uploads</code> {purpose: transcript | starter_details, fileId} → {accepted, consentId}; <code>POST /consents</code> {purpose, scope, termsVersion}</td><td>Teams bot, web portal, email landing pages</td><td>Session from login-portal (owner / member binding, D-23) or exempt-login token for read-only offer views; tenantRef from session, never the body; per-channel client keys</td><td>Channels</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="cards">
+
+    <details class="card" id="c4-teams" open><summary><h4>Microsoft Teams app</h4><span class="chip extend">Extend</span><span class="note">L · 68–104h · Med–Low</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Chat and approvals inside Teams for the operator (Sam) and the owner. Carries "messages" to the MyCTO agent and returns approval requests.</dd>
+        <dt>Azure → CIS</dt><dd>Teams app / Bot Service → MyCTO Teams bot on the AgentForge Teams Bot integration, with approval cards sent through Notification Center (D-31).</dd>
+        <dt>Existing coverage</dt><dd>AgentForge offers four integration routes, including a Teams Bot [C68]. Notification Center supports a TEAMS channel [C67], and action-button callbacks are stored via <code>PUT /api/channelType/{channelType}/actionalButton</code> [K20]. Digital Bridge already ships a TD SYNNEX Teams app and bot (digital-bridge-bot) [C46]. It is installed by uploading a custom app package [C69].</dd>
+        <dt>Feasibility</dt><dd>Partial. The bot plumbing exists. Distributing the app into micro-SMB tenants TD SYNNEX doesn't administer has no documented process (P-38). Mapping a Teams user to a MyCTO tenant is new (P-39).</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>Uses N-11.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Multi-tenant bot registration, app manifest, SSO to login-portal and binding to N-06 <code>myctoTenantMember</code> (16–24h).</li>
+          <li>Message handler: customer tenant ID + user → tenantRef via N-06; text and attachments forwarded to the router through N-11 (16–24h).</li>
+          <li>Adaptive cards for approvals, bound to gate ID + offerHash; decision posted through N-11 and recorded with the Notification Center button callback (12–20h).</li>
+          <li>Distribution: Teams store submission or an admin-install guide for the owner's tenant (16–24h).</li>
+          <li>Tests: two synthetic tenants, card tampering, stale cards (8–12h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>The bot has no business tools. It forwards to N-11 with the caller's tenant binding. A card is valid only for its gate, offer hash and approver role. A user in an unbound tenant gets onboarding only.</dd>
+        <dt>Observability</dt><dd>Message received / reply sent with caseId and traceId; card shown, clicked and decided; bot errors per tenant; Notification Center trace IDs.</dd>
+        <dt>Effort</dt><dd>L · 68–104h · Med–Low. Assumes AgentForge's Teams Bot integration can be reused for a separate MyCTO bot identity, and the store review is calendar time.</dd>
+        <dt>Dependencies</dt><dd>Governance (identity binding D-23, consent N-09); AI Core (router); External (customer tenant admin, P-38).</dd>
+        <dt>Problems</dt><dd>P-38, P-39.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c4-web"><summary><h4>Web portal</h4><span class="chip new">New</span><span class="note">L · 96–148h · Med–Low</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Sign-up and consent, chat, the approval page ("exact items, tax, terms" → Approve / Decline), status, reports, the secure form for new starters, and consented async transcript upload.</dd>
+        <dt>Azure → CIS</dt><dd>App Service web app → new P1 external app on the EC domain, with login-portal sign-in, WbChat and ext-common-component for chat, and exempt-login tokens for emailed pages (D-32).</dd>
+        <dt>Existing coverage</dt><dd>WbChat builds web chat into P1 apps, and ext-common-component exposes AgentForge threads on the external EC domain [C68][C70]. login-portal / GSSO for sign-in [C55][C54]. LEAP agentic renewals is a working precedent of a customer-facing AI app on P1: it emails a link to a public offer page (<code>/external/choose/*</code>, exempt login), and the recipient selects, declines or requests changes [C71][C72][C73]. file-service stores uploads [K11].</dd>
+        <dt>Feasibility</dt><dd>Yes. All parts exist. The app is new, and LEAP was built as a non-P1 exception, so the standard for a new external customer app needs architecture approval (P-42).</dd>
+        <dt>Build type</dt><dd>New</dd>
+        <dt>New APIs/MCPs</dt><dd>N-11 <code>mycto-channel-bff</code>.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Portal shell on the EC domain, login-portal sign-in, tenant binding, sign-up with consent capture into N-09 (16–24h).</li>
+          <li>Chat: WbChat through N-11 to the router, not straight to AgentForge threads, so tenantRef stays server-side (12–20h).</li>
+          <li>Recommendation and approval pages: items, tax, terms, total, offer hash; Approve / Decline / Adjust; Sam's sign-off list (20–32h).</li>
+          <li>Status and reports: case status, Q2C stages, verified results and savings (from N-05 slices) (16–24h).</li>
+          <li>Transcript upload: N-09 consent check, then file-service, then async memory ingest (R2) (12–16h).</li>
+          <li>Secure starter-details form: tokenised link, field validation, personal-data handling (8–12h).</li>
+          <li>Accessibility, error states, end-to-end tests (12–20h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>The browser never sees another tenant's IDs. All reads go through N-11, which uses N-05 customer slices. Exempt-login tokens open one gate's read-only view. Approving needs a signed-in owner or a verification code (D-33).</dd>
+        <dt>Observability</dt><dd>Page and API errors; approval funnel (sent → opened → decided); upload accepted / rejected by consent; caseId on every request; decisions written to N-10.</dd>
+        <dt>Effort</dt><dd>L · 96–148h · Med–Low. Assumes one language, desktop and mobile web, and no payment form (payment capture is in R6).</dd>
+        <dt>Dependencies</dt><dd>Governance (N-09, identity, N-10); Context Engine (N-05, memory ingest); External (tax and payment display, R6).</dd>
+        <dt>Problems</dt><dd>P-42, P-24, P-31.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c4-mail"><summary><h4>Email / mobile push</h4><span class="chip extend">Extend</span><span class="note">M · 36–56h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Owner approval requests ("1 decision: equip 3 new hires · reason · total [Approve] [Decline]"), status, invoice and report notices.</dd>
+        <dt>Azure → CIS</dt><dd>Communication Services / Notification Hubs → Notification Center (MAIL, TEAMS, WEBAPP) and mail-service. Mobile push → Teams mobile notifications for MVP (D-34).</dd>
+        <dt>Existing coverage</dt><dd>Notification Center sends to WebApp, Email, Mobile and Teams after a topic request, with delivery tracing and a retention period per topic [C67]. Its API takes <code>topicId</code>, <code>channelTypes</code> and <code>recipients</code> / <code>custNos</code>, and returns a MAIL trace [K20]. Exempt-login URL generation and token parsing are on the gateway [C72][C73]. An exempt proxy login with a verification-code email exists [C74]. LEAP redirects all email to a capture inbox in test [C71]. The MOBILE channel targets the TD SYNNEX Raptor app [C67].</dd>
+        <dt>Feasibility</dt><dd>Partial. Email and Teams: yes. Native push to a micro-SMB phone: no MyCTO app (P-41).</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>None. Uses N-11 landing pages.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Notification topic for MyCTO (MAIL, TEAMS, WEBAPP), sender domain and retention (2–4h).</li>
+          <li>Templates: approval request, sign-off request, status, invoice check, verify-and-report (12–16h).</li>
+          <li>One-time approval link: exempt-login token bound to gate ID + offerHash, single use, short expiry; step-up by login or emailed code (12–20h).</li>
+          <li>Delivery trace into N-10; reminder and escalation when a gate request isn't opened in time (6–10h).</li>
+          <li>Email override / capture inbox in DEV and UAT (LEAP pattern) (4–6h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>Emails carry no prices or personal data beyond the summary line. Details open on the portal. Tokens hold only the gate ID, never the tenantRef in clear.</dd>
+        <dt>Observability</dt><dd>Notification IDs, MAIL trace (sent, opened, clicked) [K20]; link use and expiry; time from request to decision per gate.</dd>
+        <dt>Effort</dt><dd>M · 36–56h · Med.</dd>
+        <dt>Dependencies</dt><dd>Governance (gate roster D-26, step-up identity); AI Core (N-01 gates).</dd>
+        <dt>Problems</dt><dd>P-40, P-41.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c4-live"><summary><h4>Live meeting agent <span class="note">(Future)</span></h4><span class="chip gap">Gap (deferred)</span><span class="note">XS · 2–4h · High</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>An agent that joins the owner's meetings live. The chart marks it "(Future)".</dd>
+        <dt>Azure → CIS</dt><dd>Out of MVP (D-35). The consented async transcript upload in the portal covers Maria's "hiring intent" capture.</dd>
+        <dt>Existing coverage</dt><dd>A personal-space prototype documents Teams media bots, Entra app registration and real-time translation [C75] (precedent only). No CIS service found.</dd>
+        <dt>Feasibility</dt><dd>No for MVP.</dd>
+        <dt>Build type</dt><dd>Gap (deferred)</dd>
+        <dt>New APIs/MCPs</dt><dd>None</dd>
+        <dt>Work items</dt><dd><ul><li>Record the boundary: a future meeting agent produces the same transcript upload (purpose <code>transcript_ingest</code>, consent ref) as the portal (2–4h).</li></ul></dd>
+        <dt>Isolation design</dt><dd>When built, it needs its own identity and the same N-09 meeting consent before any audio is processed.</dd>
+        <dt>Observability</dt><dd>None for MVP.</dd>
+        <dt>Effort</dt><dd>XS · 2–4h · High.</dd>
+        <dt>Dependencies</dt><dd>Governance (consent).</dd>
+        <dt>Problems</dt><dd>None for MVP.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c4-ops"><summary><h4>Ops / Specialist Console</h4><span class="chip extend">Extend</span><span class="note">M · 52–78h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Internal web app for TD SYNNEX Ops and specialists: exception queue with full context, manual fulfilment, gate decisions for credit / margin / refund, on-site dispatch.</dd>
+        <dt>Azure → CIS</dt><dd>Internal web app → AMIS pages and Human Task queues on MyCIS (D-36).</dd>
+        <dt>Existing coverage</dt><dd>AMIS page creation [C48] and configurable queue columns [C49]; Human Task inbox [C13]; the Digital Bridge Connector Console is an AMIS precedent [C46]. MyCIS staff sign in through GSSO → Entra AD [C54].</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>None. Reads an <code>ops</code> slice from N-05 and the N-10 timeline.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Exception and manual-fulfilment queue page: filters, SLA, claim (12–16h).</li>
+          <li>Case view: N-05 ops slice, N-10 timeline and replay, Q2C references (16–24h).</li>
+          <li>Actions through the orchestrator: complete manual fulfilment (R3), resolve exception, decide credit / margin / refund gates (R5 roster) (12–20h).</li>
+          <li>On-site dispatch request form to TD SYNNEX Services (R6 contract) (8–12h).</li>
+          <li>SPY roles per action; every view and action written to N-10 (4–6h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>Staff see one case at a time through <code>tenantGuard</code>. Bulk export is off. Actions go through the orchestrator, never straight to stores.</dd>
+        <dt>Observability</dt><dd>Queue age, claim time, SLA breaches, actions per operator, audited views.</dd>
+        <dt>Effort</dt><dd>M · 52–78h · Med.</dd>
+        <dt>Dependencies</dt><dd>AI Core (Exception agent, N-01); Integration (fallback D-21); Governance (N-10, roster); External (dispatch).</dd>
+        <dt>Problems</dt><dd>P-29, P-46.</dd>
+      </dl>
+    </details>
+
+    </div>
+
+    <div id="r4-sec" class="sub">
+      <h3>Security: what must be built (Channels)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Requirement</th><th>CIS mechanism</th><th>Build item</th><th class="num">Hours</th></tr></thead>
+        <tbody>
+          <tr><td>Per-tenant isolation at the edge</td><td>login-portal session; N-11 resolves tenantRef server-side</td><td>Teams tenant / user → tenantRef mapping tests; cross-tenant card and link replay tests</td><td class="num">4–8</td></tr>
+          <tr><td>Token-bound links</td><td>Exempt-login tokens [C72][C73]; verification-code proxy login [C74]</td><td>Single use, expiry, bound to gate + offerHash; step-up for Approve; replay and forwarding tests</td><td class="num">4–6</td></tr>
+          <tr><td>Web protections</td><td>CSRF and SPY filter on <code>/public/api</code> and pages [C53]</td><td>Input validation, CSRF, rate limiting on public endpoints</td><td class="num">4–6</td></tr>
+          <tr><td>Uploads</td><td>file-service [K11]</td><td>Type and size limits, malware scan before ingest, consent check first</td><td class="num">4–6</td></tr>
+          <tr><td>Phishing resistance</td><td>Notification Center sender settings [C67]</td><td>Fixed sender domain, no credential prompts in email, owner education text</td><td class="num">4–6</td></tr>
+          <tr><td></td><td></td><td>Subtotal</td><td class="num">20–32</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub">
+      <h3>Traceability / observability (Channels)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Concern</th><th>Design</th><th>Where it lands in CIS</th></tr></thead>
+        <tbody>
+          <tr><td>Correlation</td><td>N-11 adds caseId and traceId to every channel request; Teams activity ID and notification ID stored against the case.</td><td>log-service <code>/api/traces/{traceId}</code> [C19]; N-10</td></tr>
+          <tr><td>Delivery and engagement</td><td>Sent, opened, clicked per notification; card clicks; link use and expiry.</td><td>Notification Center trace [K20][C67]</td></tr>
+          <tr><td>Audit / replay</td><td>Each decision records channel, user, step-up method, offerHash shown and offerHash decided.</td><td>N-10</td></tr>
+          <tr><td>Metrics</td><td>Request → decision time per gate; abandonment; portal and bot error rates; upload rejections; queue age in the console.</td><td>Grafana / VictoriaMetrics [C20]</td></tr>
+          <tr><td>Alerts</td><td>Bot unavailable; mail bounces over threshold; approval link failures; console SLA breaches.</td><td>Alert Center [C60]</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Build items: channel events and correlation 6–10h; dashboards and alerts 6–8h (12–18h). With security: 32–50h.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Citations (Channels)</h3>
+      <ol class="cites">
+        <li id="C67">[C67] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=670732827">41 Notification Center</a>: WebApp, Email, Mobile (Raptor), Teams; topic request; SDK; retention per topic</li>
+        <li id="C68">[C68] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=807554103">006 AgentForge Integrate with P1 Service/App</a>: SDK, internal / external common component, WbChat UI component, Teams Bot</li>
+        <li id="C69">[C69] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=592535679">Digital Bridge Teams AdOn</a>: install by uploading a custom app package</li>
+        <li id="C70">[C70] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=807551687">NDP-8271: Production Deployment Statement</a> (search excerpt): ext-common-component agent thread endpoints</li>
+        <li id="C71">[C71] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=756376149">NDP-7016 Production Deployment Statement</a>: LEAP agentic renewals; emailed offer, public <code>/external/choose/*</code> page via exempt login, email override, agents on Hold, no payment processing (precedent)</li>
+        <li id="C72">[C72] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=761889014">agenticrenewals-apis</a>: send-mail API, exempt-login URL generation and token parsing</li>
+        <li id="C73">[C73] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=626141112">for-exempt-login</a> (search excerpt): exemption login URL</li>
+        <li id="C74">[C74] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=785810675">NDP-7508: Production Deployment Statement</a> (search excerpt): exempt proxy login with verification-code mail</li>
+        <li id="C75">[C75] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=756416328">Voice Bots</a> (personal space, search excerpt): Teams media bot prototype (precedent only)</li>
+        <li id="K20">[K20] CIS API KB · notification-center · <code>POST /api/notification</code> (topicId, channelTypes, recipients / custNos), <code>PUT /api/channelType/{channelType}/actionalButton</code> (Teams action-button callbacks), <code>POST /api/channelType/MAIL/notificationTrace</code></li>
+        <li id="K21">[K21] Atlassian search "AppSource" / "Teams admin center": no TD SYNNEX process for publishing a Teams app to customer tenants. Not found in Atlassian/KB.</li>
+      </ol>
+    </div>
+  </div>
+</details>
+<!-- ===== END REGION 4 ===== -->
+<!-- ===== REGION 5: GOVERNANCE ===== -->
+<details class="region" id="r5">
+  <summary><h3>5 · Governance</h3><span class="note">8 components · 328–498h · run 4 · 2026-12-01</span></summary>
+  <div class="region-body">
+    <p>Scope taken from page 1 of the chart: the 8 tiles inside the "Platform Controls &amp; Governance - applies to every layer" container (Entra ID "identity &amp; SSO", Consent &amp; least privilege "explicit, scoped access", Tenant isolation "per-customer data &amp; creds", Azure Key Vault "secrets, scoped credentials", Policy &amp; approvals "owner approves every spend; auto-approve = Future", Audit log "every agent action &amp; decision", Azure Monitor / App Insights "observability &amp; incidents", AI guardrails "verified facts vs assumptions; no unrestricted admin"). The container has no connectors; it applies to every layer. The "Mandatory human gates" box next to it is assessed under Policy &amp; approvals, because it is the gate roster that tile enforces. The Orchestrator's "writes audit log" note (AI Core) is the audit log's main caller. This run also brings together the security items from regions 1–3 (<a href="#r5-reg">security register</a>).</p>
+    <p><b>Main finding:</b> CIS already has the platform controls: CIS Vault for secrets, login-portal / GSSO for identity, AI Gateway guardrails with per-client modes, log-service traces and change capture, and Alert Center. Two things don't exist and must be built: a <b>consent registry</b> (none found in Atlassian or the KB) and an <b>append-only decision audit</b> that ties the existing logs to each case. The hard questions are business ones: how a micro-SMB owner gets an identity (P-30), consent purposes and lawful basis (P-31), audit retention versus erasure (P-32), and the gate thresholds and approvers (P-33).</p>
+
+    <div class="tbl"><table>
+      <thead><tr><th>Component</th><th>CIS equivalent</th><th>Build</th><th>Feasible</th><th>Size</th><th class="num">Hours</th><th>Conf.</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#c5-id">Entra ID: identity &amp; SSO</a></td><td>login-portal OAuth2 / OIDC + GSSO (external users), Entra AD via GSSO (staff), AI Gateway / MCP client IDs + service keys (agents)</td><td><span class="chip extend">Extend</span></td><td>Partial</td><td>M</td><td class="num">34–54</td><td>Med–Low</td></tr>
+        <tr><td><a href="#c5-con">Consent &amp; least privilege</a></td><td>New consent registry N-09 (CRUD Service) + GDAP state + least-privilege access matrix</td><td><span class="chip new">New</span></td><td>Yes</td><td>M</td><td class="num">48–72</td><td>Med</td></tr>
+        <tr><td><a href="#c5-ten">Tenant isolation</a></td><td>Shared <code>tenantGuard</code> contract across N-01, N-05–N-10 + end-to-end cross-tenant suite</td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>M</td><td class="num">28–42</td><td>Med</td></tr>
+        <tr><td><a href="#c5-kv">Azure Key Vault</a></td><td>CIS Vault (vault-service + Vault SDK)</td><td><span class="chip reuse">Reuse</span></td><td>Yes</td><td>S</td><td class="num">12–20</td><td>Med–High</td></tr>
+        <tr><td><a href="#c5-pol">Policy &amp; approvals</a> <span class="note">+ Mandatory human gates</span></td><td>Dev Studio Decision Rules (SPY approver lookup) + Human Task + N-01 gates</td><td><span class="chip extend">Extend</span></td><td>Partial</td><td>M</td><td class="num">40–60</td><td>Med</td></tr>
+        <tr><td><a href="#c5-aud">Audit log</a></td><td>New append-only audit service N-10 (MongoDB component) linking log-service, Agent Builder and AI Gateway records</td><td><span class="chip new">New</span></td><td>Yes</td><td>M</td><td class="num">56–80</td><td>Med–Low</td></tr>
+        <tr><td><a href="#c5-mon">Azure Monitor / App Insights</a></td><td>log-service traces + Grafana / VictoriaMetrics + Alert Center + Ops Center</td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>M</td><td class="num">26–42</td><td>Med</td></tr>
+        <tr><td><a href="#c5-gr">AI guardrails</a></td><td>AI Gateway Guardrails (Prompt Shield, Text Analyze, custom rules) + new claims validator in the orchestrator</td><td><span class="chip extend">Extend</span></td><td>Partial</td><td>M</td><td class="num">40–62</td><td>Med</td></tr>
+        <tr><td colspan="5"><a href="#r5-sec">Region-wide: security consolidation and observability</a></td><td class="num">44–66</td><td>Med</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5">Governance total</td><td class="num">328–498</td><td></td></tr></tfoot>
+    </table></div>
+
+    <h4>Azure term → CIS mapping (this region)</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Chart term</th><th>Capability need</th><th>CIS equivalent</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Entra ID (Entra ID Protection icon)</td><td>Sign-in and SSO for owners, staff and services</td><td>login-portal OAuth2 / OIDC gateway with refresh-token rotation and revocation; GSSO (PingOne) for external accounts; internal users sent to Entra AD by GSSO; services and agents use Dev Studio inbound API keys and AI Gateway / MCP client IDs</td><td>[C53][C54][C55][C9]</td></tr>
+        <tr><td>Entra Identity Roles &amp; Administrators (Consent &amp; least privilege)</td><td>Explicit consent records and scoped access</td><td>Roles: SPY roles, Agent Builder Skills, AI Gateway Admin / Client Owner / Agent Owner roles. Consent records: <b>gap</b> (N-09). M365 tenant consent: GDAP (Stellr)</td><td>[C53][C8][C62][C44][K17]</td></tr>
+        <tr><td>Tenant Properties (Tenant isolation)</td><td>Keep each customer's data and credentials apart</td><td>No native per-customer isolation (P-14). Built in the application layer: tenantRef from token, parameterHandler, Assembler filter, adapter account resolution</td><td>[C9][C27][C28][C31]</td></tr>
+        <tr><td>Azure Key Vault</td><td>Secrets and scoped credentials</td><td>CIS Vault: vault-service, owner-isolated vault details, Vault SDK (Java / Python), expiry reminder mail</td><td>[C56][C57][K18]</td></tr>
+        <tr><td>Policy (Azure Policy icon)</td><td>Approval rules and gate routing</td><td>Dev Studio Decision Rule component with SPY title lookup; Human Task; N-01 gate tokens</td><td>[C34][C58][C13]</td></tr>
+        <tr><td>Audit log</td><td>Record of every agent action and decision</td><td>Parts exist: log-service traces, Data_Change capture, Agent Builder Activity Logs, AI Gateway logs. Per-case decision audit: <b>gap</b> (N-10)</td><td>[C19][C59][K16][C8][C9]</td></tr>
+        <tr><td>Azure Monitor / App Insights</td><td>Metrics, traces, alerts, incidents</td><td>log-service traces; Grafana / VictoriaMetrics; Alert Center (SDK, REST, mail collector); Ops Center; Dev Studio alert mail</td><td>[C19][C20][C60][C61][C66][C18]</td></tr>
+        <tr><td>Content Safety (AI guardrails)</td><td>Prompt-injection and harm filtering; grounded answers</td><td>AI Gateway Guardrails (Azure Content Safety Prompt Shield and Text Analyze behind the gateway; DISABLED / AUDIT / ENFORCE per bot, client or model) and custom rules. Groundedness check: <b>gap</b></td><td>[C62][C63][C10][K19]</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>New APIs / MCPs introduced in this region</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>Name</th><th>Purpose</th><th>Inputs → outputs</th><th>Caller</th><th>Auth</th><th>Built in</th></tr></thead>
+      <tbody>
+        <tr><td>N-09</td><td><code>mycto-consent-registry</code> (CRUD Service, BACK-END) <span class="chip new">New</span></td><td>One record per consent: who agreed to what, for which purpose and scope, until when; plus a deny-by-default check.</td><td>Generated CRUD [C30] on <code>myctoConsent</code> {consentId, tenantRef, subjectRef, purpose: tenant_access | transcript_ingest | proactive_monitoring | contact, scope[], termsVersion, grantedBy, grantedAt, expiresAt, revokedAt, evidenceRef, sourceSystem}; check endpoint (Aggregate, Internal) <code>mycto_consent_check</code> {caseId, purpose, scope} → {allowed, consentId, expiresAt}</td><td>Orchestrator (write: grant from Channels, revoke, GDAP mirror from N-07); Orchestrator, Assembler N-05 and memory ingest (check)</td><td>Separate write and check service keys; tenantRef from the case, never the body; not registered in MCP Gateway</td><td>Governance</td></tr>
+        <tr><td>N-10</td><td><code>mycto-audit</code> (append-only audit service) <span class="chip new">New</span></td><td>One tamper-evident timeline per case that links to the existing platform logs.</td><td><code>POST /audit/events</code> {eventId, caseId, traceId, tenantRef, actorType: agent | human | service, actorId, action, inputsHash, outputsHash, payloadRef?, model, promptVersion, ruleKey, ruleVersion, gateId?, links{agentRequestId, aiGatewayRequestId, downstreamIds[]}} → {seq, hash, prevHash}; <code>GET /audit/cases/{caseId}/timeline</code>; <code>GET /audit/events/{eventId}</code>; <code>POST /audit/verify</code> {caseId} → {intact, brokenAt?}</td><td>Write: Orchestrator, N-05, N-07, N-08, N-09 (one key each). Read: Ops Console reviewers and auditors (SPY role)</td><td>Write-only service keys per caller; read through SPY role <code>mycto.audit.read</code>; no update or delete endpoint</td><td>Governance</td></tr>
+        <tr><td>N-06 ext</td><td><code>mycto-tenant-profile</code> · <code>/api/myctoTenantMember</code> <span class="chip extend">Extend</span></td><td>Bind a signed-in person to a tenant and a role.</td><td>{tenantRef, loginId (login-portal / GSSO subject), role: owner | approver | member, status, verifiedAt}</td><td>Orchestrator (write at onboarding); login-portal claims mapping (read)</td><td>As N-06</td><td>Governance (on N-06 from Context Engine)</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="cards">
+
+    <details class="card" id="c5-id" open><summary><h4>Entra ID: identity &amp; SSO</h4><span class="chip extend">Extend</span><span class="note">M · 34–54h · Med–Low</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Sign-in and single sign-on for everyone and everything that touches MyCTO: owners, staff, services and agents.</dd>
+        <dt>Azure → CIS</dt><dd>Entra ID → three identity planes (D-23). <b>Owners</b>: login-portal OAuth2 / OIDC accounts federated to GSSO. <b>Staff</b>: GSSO, which sends internal users to Entra AD, with SPY roles for approvers and operators. <b>Agents and services</b>: one AI Gateway client and one MCP client per agent (D-06), plus Dev Studio inbound API keys per service.</dd>
+        <dt>Existing coverage</dt><dd>CIS security model: stateless <code>/api</code> services on OAuth JWT; <code>/public/api</code> and pages on OAuth SSO plus the SPY filter [C53]. GSSO manages user accounts and passwords for ECX, Digital Bridge, Connector Bridge and other apps. Internal users go to Entra AD, and compliant devices skip MFA [C54]. login-portal has stateful refresh-token rotation, reuse detection and RFC 7009 revocation. An MCP OAuth2 flow for external users is in coding [C55]. GSSO publishes audit events (password, MFA and access events) [C64][C55].</dd>
+        <dt>Feasibility</dt><dd>Partial. GSSO test scenarios cover reseller login accounts and EC user accounts tied to one or many customer accounts [C54]. No end-customer (micro-SMB owner) account type was found (P-30, linked to P-03 and P-21).</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>N-06 ext <code>myctoTenantMember</code> (owner / approver / member binding).</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Owner identity: login-portal client registration for MyCTO, GSSO account creation path, binding of login subject to tenantRef in N-06, tenantRef claim on tokens (14–22h).</li>
+          <li>Staff roles in SPY: <code>mycto.approver.*</code>, <code>mycto.ops</code>, <code>mycto.audit.read</code>, <code>mycto.admin</code> (6–10h).</li>
+          <li>Agent and service identity register: 11 agent client pairs, service keys for N-01 and N-05 to N-10, owner and rotation date for each, all stored in CIS Vault (8–12h).</li>
+          <li>Token lifecycle: revoke refresh tokens on offboarding, role change or consent revocation (6–10h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>Every token carries one tenantRef, and a person in two tenants gets two bindings, never a merged scope. Agents never use a human token. Services never share keys. TestAs sessions are blocked from MyCTO log views (P-37).</dd>
+        <dt>Observability</dt><dd>Sign-in, refresh-reuse and revocation events (login-portal, GSSO audit events) linked to tenantRef; binding changes written to N-10.</dd>
+        <dt>Effort</dt><dd>M · 34–54h · Med–Low. Assumes GSSO can create external accounts for non-reseller users. If it can't, a separate identity path is needed and this grows to L.</dd>
+        <dt>Dependencies</dt><dd>Channels (Teams SSO and web portal login map to the same binding); Context Engine (N-06); AI Core (D-06 client IDs, P-04).</dd>
+        <dt>Problems</dt><dd>P-30, P-04, P-37.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c5-con"><summary><h4>Consent &amp; least privilege</h4><span class="chip new">New</span><span class="note">M · 48–72h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Explicit, scoped access: nothing is read or changed without a recorded consent, and every identity has only the access its job needs. Chart page 3: "Meeting consent verified first; else nothing ingested".</dd>
+        <dt>Azure → CIS</dt><dd>Entra roles and admin consent → N-09 consent registry (D-24), GDAP for the M365 tenant, SPY roles and Skills allow-lists for access.</dd>
+        <dt>Existing coverage</dt><dd>No consent registry in CIS: the KB has no consent API [K17], and Atlassian only has EMEA marketing permissions in SAP CRM, which don't apply here. Tenant consent: GDAP create, list and terminate via Stellr [C44]. Access controls: SPY roles [C53], Skills bind tool subsets [C8], AI Gateway Admin / Client Owner / Agent Owner roles with per-agent data scoping [C62].</dd>
+        <dt>Feasibility</dt><dd>Yes. The CRUD and Aggregate patterns are standard. Consent purposes and terms need legal input (P-31).</dd>
+        <dt>Build type</dt><dd>New</dd>
+        <dt>New APIs/MCPs</dt><dd>N-09 <code>mycto-consent-registry</code>.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>N-09 data model and CRUD Service, BACK-END API type (12–18h).</li>
+          <li>Deny-by-default check used by the orchestrator before each step, by N-05 before building a slice, and by memory ingest before a transcript is stored (12–18h).</li>
+          <li>Revocation flow: stop ingestion, terminate GDAP via N-07, start the R2 erase-by-tenantRef job, write to N-10 (10–14h).</li>
+          <li>Mirror GDAP status from N-07 into N-09. Stellr stays the source of truth (4–6h).</li>
+          <li>Least-privilege access matrix (agent → tools, slices, keys; service → keys) generated from configuration. One CI check replaces the separate R1–R3 checks (10–16h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>Only the orchestrator writes consents. Channels capture the owner's action and send it through the orchestrator. A consent belongs to one tenantRef. The check returns only allowed / denied, never other tenants' records.</dd>
+        <dt>Observability</dt><dd>Every grant, revoke, expiry and denied check goes to N-10. Metrics: denials per purpose, GDAP expiries due, consents near expiry.</dd>
+        <dt>Effort</dt><dd>M · 48–72h · Med. Assumes 4 purposes and that the consent UI is counted in R4.</dd>
+        <dt>Dependencies</dt><dd>Channels ("1 · sign up, consent", transcript upload, revoke UI); Integration (N-07 GDAP); Context Engine (N-05, memory, erasure job).</dd>
+        <dt>Problems</dt><dd>P-31, P-16, P-24.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c5-ten"><summary><h4>Tenant isolation</h4><span class="chip extend">Extend</span><span class="note">M · 28–42h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Per-customer data and credentials: no customer's data, context or credentials reach another customer.</dd>
+        <dt>Azure → CIS</dt><dd>Tenant Properties → application-layer <code>tenantGuard</code>. CIS isolates by company and region, not by customer (P-14).</dd>
+        <dt>Existing coverage</dt><dd>MCP parameterHandler injects custNo from the token [C9]. The AI Gateway customer-data-access rule is precedent [C31]. AI Gateway log queries are owner-isolated, and cross-tenant queries returned empty in 12 test scenarios [C62]. Regions 1–3 each built their own filter (parameterHandler, Assembler filter, adapter account resolution).</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>None. One shared contract.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li><code>tenantGuard</code> contract: tenantRef taken only from the token or case, checked against every resource. One shared aggregate-script include and one Java filter used by N-01 and N-05 to N-10 (12–16h).</li>
+          <li>End-to-end cross-tenant suite: two synthetic tenants through every journey, API, log view and Ops Console screen (12–20h). Per-API negative tests stay in their regions.</li>
+          <li>Isolation evidence pack for the security review (4–6h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>Per-customer credentials: none for MVP. Stellr calls run under the reseller token with a customerNo parameter, and no customer secrets are held (D-19). If a per-customer secret is ever needed, it gets its own vault detail keyed by tenantRef.</dd>
+        <dt>Observability</dt><dd>Every guard denial is logged with caller and tenantRef. Any denial in PROD raises an alert (R2) and a security incident (<a href="#c5-mon">Monitor</a>).</dd>
+        <dt>Effort</dt><dd>M · 28–42h · Med. Assumes per-API negative tests are already counted in R1–R3.</dd>
+        <dt>Dependencies</dt><dd>All regions; Channels (Ops Console views must apply the guard).</dd>
+        <dt>Problems</dt><dd>P-14, P-20.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c5-kv"><summary><h4>Azure Key Vault</h4><span class="chip reuse">Reuse</span><span class="note">S · 12–20h · Med–High</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Stores secrets and scoped credentials.</dd>
+        <dt>Azure → CIS</dt><dd>Azure Key Vault → CIS Vault (D-25).</dd>
+        <dt>Existing coverage</dt><dd>CIS Vault is based on Azure Key Vault and hosted on-premises in Kubernetes. It has an admin tool, a key management tool, P1 Vault Services APIs over HashiCorp Vault, and a Vault SDK that encrypts transfer. Vaults are requested from apiservice; each vault detail has owners and an expiry date, and reminder mail goes out before expiry. Code reads secrets through a Dev Studio inbound API and the Java or Python SDK. "test-as" login is not allowed [C56][C57]. The AI Gateway reads Vault metadata for its credential-expiry dashboard [C62], and outbound-ai-proxy takes provider credentials from Vault [C31]. Not documented in the KB [K18].</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Reuse</dd>
+        <dt>New APIs/MCPs</dt><dd>None</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Request a <code>mycto</code> vault per environment, with two named owners and the SPY role <code>p1.amis.vault_management</code> (2–3h).</li>
+          <li>Secret inventory and key names <code>mycto_&lt;service&gt;_&lt;credential&gt;</code>: Stellr read and write clients, Partner API client, Graph client token, AI Gateway and MCP client secrets, service keys (2–4h).</li>
+          <li>Vault SDK in the Java services. A pattern is still needed for Aggregate scripts (N-05, N-07, N-08) (4–8h, P-36).</li>
+          <li>Rotation runbook, expiry mail to the pod list, one rotation drill in UAT (4–5h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>One vault detail per identity, so no shared credential. Vault details are visible only to their owners [C57]. No secret values in p1helper ConfigMaps or Dev Studio scripts.</dd>
+        <dt>Observability</dt><dd>Vault request IDs logged for every read [C56]; expiry reminders; rotations recorded in N-10.</dd>
+        <dt>Effort</dt><dd>S · 12–20h · Med–High.</dd>
+        <dt>Dependencies</dt><dd>Integration (N-07, N-08 credentials); AI Core (client secrets).</dd>
+        <dt>Problems</dt><dd>P-36.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c5-pol"><summary><h4>Policy &amp; approvals <span class="note">+ Mandatory human gates</span></h4><span class="chip extend">Extend</span><span class="note">M · 40–60h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>"Owner approves every spend; auto-approve = Future". Routes each exception to the right human (chart "Mandatory human gates" box).</dd>
+        <dt>Azure → CIS</dt><dd>Azure Policy icon → Dev Studio Decision Rules for routing and thresholds; Human Task for the human step; N-01 gate tokens bound to the offer hash (D-26).</dd>
+        <dt>Existing coverage</dt><dd>Decision Rule is a Dev Studio component type [C34]. Rules hold decision tables with cumulative tiers and resolve approvers from SPY by title, as in the budget-approver example [C58]. Human Task [C13], governance [C14]. N-01 gates and tokens (R1).</dd>
+        <dt>Feasibility</dt><dd>Partial. The mechanism exists. The thresholds and approver roster don't (P-33).</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>None. Decision rules <code>mycto.gate.rule.route</code>, <code>mycto.margin.rule.threshold</code>, <code>mycto.refund.rule.threshold</code>.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Gate catalogue: the 7 chart gates, with trigger, approver role, SLA and timeout behaviour (8–12h).</li>
+          <li>Three decision rules with SPY approver lookup (16–24h).</li>
+          <li>Each gate record stores ruleKey and rule version, so a replay shows which policy applied (4–6h).</li>
+          <li>Policy change control: rule changes go through Dev Studio deployment approval by two named approvers [C23] (4–6h).</li>
+          <li>Boundary tests for every threshold (8–12h).</li>
+        </ul>
+        <div class="tbl"><table>
+          <thead><tr><th>Gate (chart)</th><th>Approver</th><th>CIS mechanism</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Owner approves every spend</td><td>Tenant owner (N-06 member role)</td><td>N-01 gate token + offerHash; Channels approval</td><td>Defined (R1)</td></tr>
+            <tr><td>Credit / account outside policy</td><td>Credit team</td><td>Eligibility &amp; Credit rule → Human Task</td><td>Policy open (P-13, P-33)</td></tr>
+            <tr><td>Margin / price exception</td><td>Sales manager</td><td><code>mycto.margin.rule.threshold</code> → Human Task</td><td>Threshold open (P-33)</td></tr>
+            <tr><td>Order API failure / shipment mismatch</td><td>Manual fulfilment queue</td><td>R3 fallback (D-21)</td><td>Queue owner open (P-29)</td></tr>
+            <tr><td>Refund / credit memo over threshold</td><td>Signing authority</td><td><code>mycto.refund.rule.threshold</code> → Human Task</td><td>Threshold and roster open (P-33)</td></tr>
+            <tr><td>On-site work</td><td>TD SYNNEX Services partners</td><td>Exception agent → Human Task</td><td>Partner open (chart "Jake: OPEN")</td></tr>
+            <tr><td>Security incident</td><td>TD SYNNEX Services 24x7</td><td>Alert Center → incident hand-off (<a href="#c5-mon">Monitor</a>)</td><td>Runbook not found (P-34)</td></tr>
+          </tbody>
+        </table></div></dd>
+        <dt>Isolation design</dt><dd>Approvers see only the case slice for their gate. A gate token binds one case, one offer hash and one approver role. Auto-approve has no code path in the MVP. The only non-human money step is exact-match remittance posting (D-09), which needs sponsor sign-off (P-08).</dd>
+        <dt>Observability</dt><dd>Every gate opened, decided or timed out goes to N-10 with ruleKey and version. Metrics: gate wait time per type, timeouts, overrides.</dd>
+        <dt>Effort</dt><dd>M · 40–60h · Med. Assumes the business gives the thresholds and roster. The approval screens are R4.</dd>
+        <dt>Dependencies</dt><dd>AI Core (N-01, Exception agent); Channels (approval UI); Venture team and Finance (thresholds).</dd>
+        <dt>Problems</dt><dd>P-08, P-33, P-34, P-29.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c5-aud"><summary><h4>Audit log</h4><span class="chip new">New</span><span class="note">M · 56–80h · Med–Low</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Records every agent action and decision, so a human can replay why something happened.</dd>
+        <dt>Azure → CIS</dt><dd>Audit log → N-10 <code>mycto-audit</code> (D-27). Existing platform logs are linked by ID, not copied.</dd>
+        <dt>Existing coverage</dt><dd>log-service traces assemble workflow, HTTP and event spans [C19]. Data Capture records before and after snapshots of entity changes into <code>LOG.data_capture_change_log</code> [C59][K16]. CRUD Service writes an audit log automatically [C30]. Agent Builder Activity Logs hold the Request ID, tool, input and output [C8]. AI Gateway logs hold prompts and guardrail results [C9][C62]. None of these gives one ordered, tamper-evident timeline per case.</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>New</dd>
+        <dt>New APIs/MCPs</dt><dd>N-10 <code>mycto-audit</code>.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Schema and storage: a Dev Studio MongoDB component [C34], write-once collection, TTL by retention class (10–14h).</li>
+          <li>Ingest endpoint with a hash chain per case, idempotent on eventId (14–20h).</li>
+          <li>Shared emitter contract for the R1–R3 emitters. Their wiring is counted in those regions (6–8h).</li>
+          <li>Timeline and replay query that links traceId, Agent Builder Request ID, AI Gateway request and Data_Change rows (12–16h).</li>
+          <li>Retention and redaction job: payload snapshots redacted at end of retention, hashes kept (8–12h).</li>
+          <li>Nightly integrity check of every open case's chain (6–10h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>One write-only key per caller; no update or delete. Reads only through the SPY role, and every read is itself audited. Events carry tenantRef, and the timeline query applies <code>tenantGuard</code>. Slice snapshots (R2) hold personal data and follow the consent and retention class.</dd>
+        <dt>Observability</dt><dd>Ingest rate, lag, rejected events, chain-check failures (alert), redaction backlog.</dd>
+        <dt>Effort</dt><dd>M · 56–80h · Med–Low. Assumes MongoDB is acceptable for an append-only store. The replay screen is R4.</dd>
+        <dt>Dependencies</dt><dd>All regions (emitters); Channels (Ops Console replay view); Legal (retention, P-32).</dd>
+        <dt>Problems</dt><dd>P-32, P-12, P-16.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c5-mon"><summary><h4>Azure Monitor / App Insights</h4><span class="chip extend">Extend</span><span class="note">M · 26–42h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Observability and incident handling across the whole system.</dd>
+        <dt>Azure → CIS</dt><dd>Azure Monitor / App Insights → log-service traces, Grafana / VictoriaMetrics, Alert Center, Ops Center.</dd>
+        <dt>Existing coverage</dt><dd>Trace assembly [C19]. Grafana on VictoriaMetrics, used after Alert Center triage [C20]. Alert Center takes alerts by SDK, REST or mail collector [C60]; its MCP server queries alerts and call chains [C66]. Ops Center is the global operations tool with alert messages [C61]. Dev Studio workflow, schedule and event alert mail [C18]. Each region's dashboards and alerts are already counted in that region.</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>None</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>SLOs per journey and one MyCTO overview dashboard on top of the region dashboards (8–12h).</li>
+          <li>Alert Center integration: severity, de-duplication and routing for all MyCTO alerts (6–10h).</li>
+          <li>Incident runbooks for 7 failure classes (LLM outage, adapter outage, stuck cases, cross-tenant denial, guardrail spike, token reuse, secret expiry) and an on-call rota (8–12h).</li>
+          <li>Security-incident hand-off to TD SYNNEX Services 24x7 (4–8h, P-34).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>Dashboards show aggregates. Drill-down to tenant data goes through the Ops Console with <code>tenantGuard</code>. Prompts stay in AI Gateway logs behind AAD enforcement (P-37).</dd>
+        <dt>Observability</dt><dd>This is the observability layer itself. Incident timeline entries go to N-10 when an incident touches a case.</dd>
+        <dt>Effort</dt><dd>M · 26–42h · Med.</dd>
+        <dt>Dependencies</dt><dd>All regions; TD SYNNEX Services (security incidents).</dd>
+        <dt>Problems</dt><dd>P-34.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c5-gr"><summary><h4>AI guardrails</h4><span class="chip extend">Extend</span><span class="note">M · 40–62h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>"Verified facts vs assumptions; no unrestricted admin". Blocks unsafe input and stops agents presenting guesses as facts or taking admin powers.</dd>
+        <dt>Azure → CIS</dt><dd>Content Safety → AI Gateway Guardrails, plus a deterministic claims validator in the orchestrator (D-28).</dd>
+        <dt>Existing coverage</dt><dd>outbound-ai-proxy runs Prompt Shield (injection) and Text Analyze (harm) before the model call. Mode is DISABLED, AUDIT or ENFORCE per bot, client or model. ENFORCE returns HTTP 400 without exposing the policy, and results go to <code>prompt_shield_result</code> / <code>text_analyze_result</code> [C62]. Custom rules and detection events also exist [C63][C10]. No groundedness or fact-check guardrail was found [K19].</dd>
+        <dt>Feasibility</dt><dd>Partial. Input safety exists. "Verified facts vs assumptions" has to be built.</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>None. Structured output contract <code>claims[]</code> {text, kind: fact | assumption, sourceRef}.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Guardrail modes per client: Prompt Shield ENFORCE on the router and on any agent that reads customer text; AUDIT then ENFORCE for the others before PROD (4–6h).</li>
+          <li>Custom rules: cross-customer references, personal data in outputs, binding price or commitment language, requests for admin scope (8–12h).</li>
+          <li>Claims contract and validator: every fact must cite a source in its slice; prices and quantities must match the N-08 quote; anything unsourced is shown to the owner as an assumption (16–24h).</li>
+          <li>No unrestricted admin: GDAP role allow-list without Global Administrator; no admin tools in any Skill; CI check (4–8h).</li>
+          <li>Red-team set (injection via transcripts, email replies, tenant names) added to the R1 evaluation harness (8–12h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>Guardrail mode is set per agent client, so one agent's tuning can't weaken another. The validator runs in the orchestrator, outside the model's control.</dd>
+        <dt>Observability</dt><dd>Guardrail detections per client [C10]; validator rejections per agent; assumption rate per journey; red-team pass rate per template version.</dd>
+        <dt>Effort</dt><dd>M · 40–62h · Med.</dd>
+        <dt>Dependencies</dt><dd>AI Core (agent output schema, evaluation harness); Integration (N-08 quote for price checks; GDAP roles in N-07).</dd>
+        <dt>Problems</dt><dd>P-35, P-37.</dd>
+      </dl>
+    </details>
+
+    </div>
+
+    <!-- ---------- security ---------- -->
+    <div id="r5-sec" class="sub">
+      <h3>Security: what must be built (Governance)</h3>
+      <p class="note">The Governance cards above are security controls in their own right, and their hours sit in the component rows. This table adds only programme-level work that no single region owns.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Requirement</th><th>CIS mechanism</th><th>Build item</th><th class="num">Hours</th></tr></thead>
+        <tbody>
+          <tr><td>Threat model across all regions</td><td>None specific; NDP deployment statements carry risk tables [C62][C55]</td><td>STRIDE plus agent abuse cases (prompt injection, tool misuse, cross-tenant leakage, gate bypass) over the full architecture</td><td class="num">12–16</td></tr>
+          <tr><td>Independent testing</td><td>Not found in Atlassian/KB for MyCTO-type systems</td><td>External pen test support and a fix allowance before PROD</td><td class="num">12–20</td></tr>
+          <tr><td>Access recertification</td><td>SPY roles; vault owners; GDAP relationships</td><td>Quarterly review of identities, keys, SPY roles and GDAP roles, with removals logged to N-10</td><td class="num">4–6</td></tr>
+          <tr><td>Release sign-off</td><td>NDP production deployment statements with IT Leader and QC Leader approval [C55]</td><td>Security section in each MyCTO deployment statement, checked against the register below</td><td class="num">4–6</td></tr>
+          <tr><td></td><td></td><td>Subtotal</td><td class="num">32–48</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- ---------- consolidated register ---------- -->
+    <div id="r5-reg" class="sub">
+      <h3>Consolidated security register (regions 1–3 + 5)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Requirement</th><th>Built where</th><th>Hours counted in</th><th>Status / residual risk</th></tr></thead>
+        <tbody>
+          <tr><td>Per-tenant data isolation</td><td>R1 parameterHandler; R2 Assembler filter + CRUD restrictions; R3 adapter account resolution; R5 <code>tenantGuard</code> + end-to-end suite</td><td>R1 8–12 · R2 8–12 · R3 6–10 · R5 28–42</td><td>Designed. No native support (P-14); queryForm exposure (P-20).</td></tr>
+          <tr><td>Least-privilege tools</td><td>R1 Skill allow-lists; R2 BACK-END / Internal scope; R3 read-only N-03 + Internal adapters; R5 access matrix + single CI check</td><td>R1 6–10 · R2 4–6 · R3 6–10 · R5 (in Consent)</td><td>Designed.</td></tr>
+          <tr><td>No agent-to-agent calls</td><td>R1 no invoke-agent tool; R2 no store tools; R3 re-routed connectors (D-17)</td><td>R1 2–4 · R2 2–4</td><td>Designed. Chart owner to confirm re-routes (P-19, P-25).</td></tr>
+          <tr><td>Scoped context slices</td><td>R2 N-05 slice allow-list + approval; R5 consent check in N-05</td><td>R2 2–4 · R5 (in Consent)</td><td>Designed.</td></tr>
+          <tr><td>Separate identities</td><td>R1 client pair per agent; R2 split keys; R3 split downstream clients; R5 identity register + Vault</td><td>R1 6–10 · R2 2–4 · R3 4–6 · R5 (in Identity, Vault)</td><td>Blocked on per-agent client IDs (P-04).</td></tr>
+          <tr><td>Human gates on spend / change</td><td>R1 gate token + offerHash; R3 server-side re-check; R5 decision rules + roster</td><td>R1 6–8 · R3 (in write path) · R5 (in Policy)</td><td>Mechanism designed. Thresholds and roster open (P-33). Remittance exception (P-08).</td></tr>
+          <tr><td>Secrets</td><td>R5 CIS Vault</td><td>R5 12–20</td><td>Ready. Aggregate-script access unclear (P-36).</td></tr>
+          <tr><td>Consent</td><td>R3 GDAP lifecycle; R5 N-09</td><td>R3 4–8 · R5 48–72</td><td>New build. Purposes and lawful basis open (P-31).</td></tr>
+          <tr><td>Retention and erasure</td><td>R2 erase-by-tenantRef job; R5 audit redaction</td><td>R2 6–8 · R5 (in Audit)</td><td>Blocked: no Knowledge Service delete (P-16); retention periods open (P-12, P-32).</td></tr>
+          <tr><td>Egress control</td><td>R3 MyCTO OAP route prefix</td><td>R3 2–4</td><td>Designed.</td></tr>
+          <tr><td>Idempotency / replay safety</td><td>R3 idempotencyKey + token replay tests; R5 audit hash chain</td><td>R3 2–4 · R5 (in Audit)</td><td>Designed.</td></tr>
+          <tr><td>AI input / output safety</td><td>R1 AI Gateway guardrails + cross-customer rule; R5 modes, custom rules, claims validator, red team</td><td>R1 (in isolation row) · R5 40–62</td><td>Groundedness has to be built (P-35). Log access (P-37).</td></tr>
+          <tr><td>Audit trail</td><td>R1–R3 emitters; R5 N-10</td><td>R1 16–24 (obs) · R2 8–12 (obs) · R3 8–10 (obs) · R5 56–80</td><td>New build. Retention vs erasure (P-32).</td></tr>
+          <tr><td>Threat model, pen test, recertification, sign-off</td><td>R5 programme items</td><td>R5 32–48</td><td>Planned.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Dedicated security hours per region: R1 28–44, R2 24–38, R3 24–42, R5 32–48 programme items. On top of that, R5's 8 components (284–432h) are controls in their own right. No hours are double counted: rows that say "(in …)" point to hours counted once elsewhere.</p>
+    </div>
+
+    <!-- ---------- observability ---------- -->
+    <div class="sub">
+      <h3>Traceability / observability (Governance)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Concern</th><th>Design</th><th>Where it lands in CIS</th></tr></thead>
+        <tbody>
+          <tr><td>Correlation</td><td>caseId and traceId on every governance event (consent check, gate decision, audit write). Identity events carry tenantRef and login subject.</td><td>log-service <code>/api/traces/{traceId}</code> [C19]; N-10</td></tr>
+          <tr><td>Governance changes</td><td>Consent grant and revoke, decision-rule deploys (ruleKey and version), vault rotations, SPY role changes, guardrail mode changes, audit reads.</td><td>N-10; Data_Change [K16]; GSSO audit events [C64]</td></tr>
+          <tr><td>Audit / replay</td><td>A reviewer opens a case timeline in N-10. Each event links to the slice snapshot (R2), the Agent Builder Request ID [C8], the AI Gateway request and guardrail result [C62], the gate record with rule version, and downstream IDs (R3). <code>/audit/verify</code> proves the chain is intact.</td><td>N-10; Ops Console replay view (R4)</td></tr>
+          <tr><td>Metrics</td><td>Consent denials per purpose; gate wait and timeout per type; guardrail detections and validator rejections per agent; chain-check status; vault secrets near expiry; recertification overdue.</td><td>Grafana / VictoriaMetrics [C20]</td></tr>
+          <tr><td>Alerts</td><td>Any audit chain break; any cross-tenant denial in PROD; guardrail ENFORCE spike; refresh-token reuse detected [C55]; secret expiring within 14 days [C56]; gate timeout over SLA.</td><td>Alert Center [C60]; Dev Studio alert mail [C18]; Services 24x7 for security incidents (P-34)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Build items: governance events into N-10 6–8h; governance dashboard and alerts 6–10h (12–18h). With the security programme items: 44–66h.</p>
+    </div>
+
+    <!-- ---------- citations ---------- -->
+    <div class="sub">
+      <h3>Citations (Governance)</h3>
+      <ol class="cites">
+        <li id="C53">[C53] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=77240916">11 Security</a>: CIS service protection (<code>/api</code> OAuth JWT; <code>/public/api</code> and pages OAuth SSO + SPY filter), CSRF, security context propagation</li>
+        <li id="C54">[C54] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=626151696">021 GSSO</a>: P1 login portal switch to GSSO, account management in GSSO, internal users to Entra AD, test scenarios for reseller and EC user accounts</li>
+        <li id="C55">[C55] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=785811630">NDP-7993 Production Deployment Statement</a>: login-portal OAuth2 / OIDC, refresh-token rotation and reuse detection, RFC 7009 revocation, MCP OAuth2 external user, GSSO phase 2 and audit event sync</li>
+        <li id="C56">[C56] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=459027917">23 CIS Vault</a>: components, vault request process, owners, expiry reminders, inbound API, Java / Python SDK</li>
+        <li id="C57">[C57] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=487845825">448092 (vault-service guide)</a>: admin and owner roles; owners see only their own vault details</li>
+        <li id="C58">[C58] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=750799571">Decision Rule Generation With Skill</a>: decision tables with cumulative tiers, SPY title approver lookup, Dev Studio Decision Editor</li>
+        <li id="C59">[C59] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=77244573">19 Datacapture for Audit Data</a>: snx-base-datacapture, before / after snapshots, log-service Data_Change APIs</li>
+        <li id="C60">[C60] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=301614645">Alert center Work items</a> (search excerpt): Alert Center SDK, REST API, mail collector</li>
+        <li id="C61">[C61] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=286370305">12. Ops Center</a> (search excerpt): global IT operations tool, alert messages</li>
+        <li id="C62">[C62] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=764787175">NDP-6759: Production Deployment Statement</a>: AI Gateway guardrail preflight (Prompt Shield, Text Analyze, DISABLED / AUDIT / ENFORCE per bot, client, model), multi-tenant RBAC, AAD enforcement flag (default off), Vault credential-expiry dashboard</li>
+        <li id="C63">[C63] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=786980941">NDP-7776: Production Deployment Statement</a> (search excerpt): AI Gateway Guardrails custom rules, rule catalogue, detection events</li>
+        <li id="C64">[C64] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=793535250">gsso-audit-events</a> (search excerpt): GSSO password, MFA and user-access event types</li>
+        <li id="C65">[C65] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=745653738">Subcontractor: Secuinfra</a> (DACH, search excerpt): 24x7 SOC and incident response subcontractor. Only security-incident service found; not a CIS runbook.</li>
+        <li id="C66">[C66] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=745650911">MCP No.10011 alert-center</a> (search excerpt): Alert Center MCP tools</li>
+        <li id="K16">[K16] CIS API KB · log-service · <code>POST /api/changeLog</code>, <code>POST /api/changeLogs</code>, <code>POST /api/changeLog/queryForm</code>, <code>POST /api/dataCaptureLogs/queryFormByAppAndBizRefKey</code> (<code>LOG.data_capture_change_log</code>)</li>
+        <li id="K17">[K17] CIS API KB search "customer consent record privacy opt-in data processing agreement": no consent API. Not found in Atlassian/KB (Atlassian has EMEA marketing permissions in SAP CRM only, which doesn't apply here).</li>
+        <li id="K18">[K18] CIS API KB search "vault secret credential encrypt store retrieve": no vault-service docs (only config-service / file-service password fields). Documented in Confluence [C56][C57] only.</li>
+        <li id="K19">[K19] CIS API KB search "guardrails groundedness hallucination check AI response verification" and Atlassian search "groundedness": no groundedness or fact-check guardrail. Not found in Atlassian/KB.</li>
+      </ol>
+    </div>
+  </div>
+</details>
+<!-- ===== END REGION 5 ===== -->
+<!-- ===== REGION 6: EXTERNAL ===== -->
+<details class="region" id="r6" open>
+  <summary><h3>6 · External</h3><span class="note">4 components · 138–218h · run 5 · 2026-12-01</span></summary>
+  <div class="region-body">
+    <p>Scope taken from page 1 of the chart: the 4 shapes inside the "External Systems" container (Customer Microsoft 365 tenant "users, licences, Entra, Intune, devices", TD SYNNEX commerce &amp; billing "[direct-commerce rail; end-user accounts, credit, tax]", both tagged OPEN; Vendors &amp; distribution "Dell, Lenovo, Apple, Microsoft: ship &amp; provision [vendor resale rights]"; On-site &amp; partners "TD SYNNEX Services on-site; local partners (e.g. Jake) OPEN; via Ops Console"). Four connectors touch it: from Integration "Graph API (scoped)", "5/7 · order &amp; invoice" and "6 · fulfil &amp; ship", and from the Ops Console "Partner network (on-site dispatch)". Per the brief, this region covers only the <b>contracts and adapters</b> to these systems, not the systems themselves. The adapters' plumbing was counted in R3 (N-07, N-08); this run adds what each external party must agree to or provide, and the parts of the contract R3 didn't cover (payment, tax, account creation, vendor rights, dispatch).</p>
+    <p><b>Main finding:</b> CIS already runs most of the external contracts: Stellr GDAP with role lists, card tokenisation and billing (credit-cc, FirstData), sales-order tax, customer-master creation, and shipment tracking. Three things block MVP more than code does: who the micro-SMB buys from (P-21), how they pay (P-43), and which vendor products TD SYNNEX may sell straight to an end customer (P-44). On-site work has no system contract at all; it is a manual hand-off for MVP.</p>
+
+    <div class="tbl"><table>
+      <thead><tr><th>Component</th><th>CIS contract / adapter</th><th>Build</th><th>Feasible</th><th>Size</th><th class="num">Hours</th><th>Conf.</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#c6-m365">Customer Microsoft 365 tenant</a> <span class="note">[OPEN]</span></td><td>GDAP role template + CSP relationship via Stellr; Graph throttling contract (adapter N-07)</td><td><span class="chip extend">Extend</span></td><td>Partial</td><td>M</td><td class="num">28–42</td><td>Med</td></tr>
+        <tr><td><a href="#c6-com">TD SYNNEX commerce &amp; billing</a> <span class="note">[OPEN]</span></td><td>customer-service account, credit-cc + FirstData payment, tax-service, invoice-service (adapter N-08 + payment extension)</td><td><span class="chip extend">Extend</span></td><td>Partial</td><td>L</td><td class="num">60–96</td><td>Med–Low</td></tr>
+        <tr><td><a href="#c6-ven">Vendors &amp; distribution</a></td><td>Catalog allow-list (decision rule), tracking-service, Stellr for Microsoft</td><td><span class="chip extend">Extend</span></td><td>Partial</td><td>M</td><td class="num">22–34</td><td>Med–Low</td></tr>
+        <tr><td><a href="#c6-site">On-site &amp; partners</a> <span class="note">[OPEN]</span></td><td>Manual dispatch request to TD SYNNEX Services from the Ops Console; no API</td><td><span class="chip gap">Gap (manual)</span></td><td>No (API)</td><td>XS</td><td class="num">6–10</td><td>Med</td></tr>
+        <tr><td colspan="5"><a href="#r6-sec">Region-wide: security and observability</a></td><td class="num">22–36</td><td>Med</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5">External total</td><td class="num">138–218</td><td></td></tr></tfoot>
+    </table></div>
+
+    <h4>Azure term → CIS mapping (this region)</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Chart term</th><th>Capability need</th><th>CIS equivalent</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Microsoft 365 / Entra / Intune (customer tenant)</td><td>Delegated, scoped admin access to the customer's tenant</td><td>Stellr GDAP relationship and Microsoft roles per customer; Partner Center consent by a Global Administrator</td><td>[C76][C77][C44][C41]</td></tr>
+        <tr><td>Direct-commerce rail (end-user accounts, credit, tax)</td><td>Account, credit, tax and payment for an end customer</td><td>customer-service create customer and credit info; credit-cc and creditcard-firstdata-service (tokenise, bill, refund); tax-service sales-order tax; invoice-service</td><td>[K22][K1][K24][K23][C79][K6][C83]</td></tr>
+        <tr><td>Vendors (ship &amp; provision, resale rights)</td><td>Ship hardware, provision licences, sell only what is permitted</td><td>Orders and tracking in CIS; Microsoft via Stellr. Resale-rights list or API: <b>gap</b></td><td>[K3][K4][C44][K25]</td></tr>
+        <tr><td>On-site &amp; partners</td><td>Dispatch on-site work</td><td><b>Gap.</b> No dispatch API found; manual request to TD SYNNEX Services</td><td>[C82]</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>New APIs / MCPs introduced in this region</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>Name</th><th>Purpose</th><th>Inputs → outputs</th><th>Caller</th><th>Auth</th><th>Built in</th></tr></thead>
+      <tbody>
+        <tr><td>N-08 ext</td><td><code>mycto-commerce-adapter</code> · payment and tax operations <span class="chip extend">Extend</span></td><td>Show tax on the offer; authorise payment at approval; capture at shipment or activation; refund through the gate.</td><td><code>tax.quote</code> {caseId, cpoId, shipTo} → {taxLines, taxTotal}; <code>payment.methodToken</code> {caseId, hostedTokenRef} → {paymentRef}; <code>payment.authorize</code> {caseId, gateToken, amount, offerHash} → {authId}; <code>payment.capture</code> {caseId, orderNo} → {captureId}; <code>payment.refund</code> {caseId, gateToken, amount} → {refundId}</td><td>Workflow Orchestrator only</td><td>As N-08. The portal hands over only a hosted token reference; card numbers never pass through MyCTO</td><td>External (on N-08 from Integration)</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="cards">
+
+    <details class="card" id="c6-m365" open><summary><h4>Customer Microsoft 365 tenant <span class="note">[OPEN]</span></h4><span class="chip extend">Extend</span><span class="note">M · 28–42h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>The micro-SMB's own tenant: users, licences, Entra, Intune, devices. Reached by "Graph API (scoped)" from N-07.</dd>
+        <dt>Contract</dt><dd>The customer accepts a GDAP relationship with a fixed, least-privilege role set, and a CSP relationship so subscriptions can be bought (D-37). TD SYNNEX respects Graph throttling and ends access on offboarding.</dd>
+        <dt>Existing coverage</dt><dd>Stellr reseller API exposes Microsoft roles per customer and GDAP customer assignment [C76][C77]; GDAP create / list / terminate tools [C44]. Partner Center authorisation needs a Global Administrator in the customer tenant [C41]. Graph 429 / 504 throttling notes [C38].</dd>
+        <dt>Feasibility</dt><dd>Partial. Users and licences: yes. Devices and activity need extra roles and routes that don't exist yet (P-23, P-26). New tenants need a CSP relationship under an account that is still undecided (P-47, P-21).</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>None (adapter is N-07).</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>GDAP role template: the minimum Entra roles for users and licences, plus read roles for devices and reports only when P-23 / P-26 routes are built; no Global Administrator. Security sign-off (6–10h).</li>
+          <li>Tenant prerequisites and CSP relationship: customer record in Stellr under the chosen account, relationship invite, acceptance check (8–12h).</li>
+          <li>Throttling contract: backoff, retry budget, nightly sync window (4–6h).</li>
+          <li>Two synthetic test tenants for the R5 cross-tenant suite (6–8h).</li>
+          <li>Offboarding: terminate GDAP, end the relationship, confirm no residual access (4–6h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>One GDAP relationship per tenant, roles from the template only, expiry tracked in N-09. Access is under TD SYNNEX's partner identity, never stored customer credentials.</dd>
+        <dt>Observability</dt><dd>GDAP status and expiry per tenant; 429 counts; relationship changes into N-10.</dd>
+        <dt>Effort</dt><dd>M · 28–42h · Med.</dd>
+        <dt>Dependencies</dt><dd>Integration (N-07); Governance (consent N-09, role sign-off); Channels (onboarding guidance, P-24).</dd>
+        <dt>Problems</dt><dd>P-47, P-21, P-23, P-24, P-26.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c6-com"><summary><h4>TD SYNNEX commerce &amp; billing <span class="note">[OPEN]</span></h4><span class="chip extend">Extend</span><span class="note">L · 60–96h · Med–Low</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>The direct-commerce rail: end-user accounts, credit, tax, orders and invoices ("5/7 · order &amp; invoice"). Pages 3–4 add "pays via the payment rail (method OPEN)".</dd>
+        <dt>Contract</dt><dd>The micro-SMB gets a CIS account under the chosen model (P-21). Tax is shown on every offer. Payment is authorised when the owner approves and captured at shipment or activation (D-38, D-39). Invoices follow the normal CIS invoice flow.</dd>
+        <dt>Existing coverage</dt><dd>customer-service creates a customer master with credit, addresses and contacts [K22] and returns credit info [K1]. Digital Bridge can create end customers under a reseller (<code>PUT /api/reseller/{resellerNo}/eu</code>) [C78]. credit-cc bills and refunds stored cards; creditcard-firstdata-service tokenises cards [K24]. CIS keeps payment-gateway cards for US end customers [C83]. tax-service computes sales-order tax [K23], and the P1 TAX API uses Avalara rates [C79]. PCI DSS obligations are listed for the payment gateway [C80]. invoice-service [K6].</dd>
+        <dt>Feasibility</dt><dd>Partial. The services exist. The account model (P-21) and payment method (P-43) are business decisions still open.</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>N-08 ext: <code>tax.quote</code>, <code>payment.*</code>.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Account contract: create or link the micro-SMB in customer-service or as an end customer under a house reseller, per P-21; credit profile defaults (16–24h).</li>
+          <li>Payment adapter: hosted card tokenisation, authorise at approval, capture at ship or activation, refund through the R5 gate (24–40h).</li>
+          <li>Tax on the offer through tax-service, so the approval page shows exact tax (8–12h).</li>
+          <li>Invoice and payment-matched contract feeding Billing &amp; Settlement (N-04, R1) (8–12h).</li>
+          <li>PCI scope review: confirm hosted tokenisation keeps MyCTO out of card-data scope (4–8h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>Payment tokens are stored by account in credit-cc, never in MyCTO stores or slices. Authorise and refund need a gate token. The authorised amount must equal the approved offer total.</dd>
+        <dt>Observability</dt><dd>Auth, capture, refund and failure events into N-10 with gate ID; auth-to-capture age; tax-calc failures.</dd>
+        <dt>Effort</dt><dd>L · 60–96h · Med–Low. Assumes card on file is the MVP payment method and US tax only.</dd>
+        <dt>Dependencies</dt><dd>Integration (N-08); Governance (gate roster, PCI, audit); Channels (portal shows tax and hosts tokenisation); Venture team (P-21, P-43).</dd>
+        <dt>Problems</dt><dd>P-21, P-43, P-03.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c6-ven"><summary><h4>Vendors &amp; distribution</h4><span class="chip extend">Extend</span><span class="note">M · 22–34h · Med–Low</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Dell, Lenovo, Apple and Microsoft ship and provision ("6 · fulfil &amp; ship"), subject to vendor resale rights.</dd>
+        <dt>Contract</dt><dd>MyCTO sells only SKUs TD SYNNEX may sell to that end customer (D-40). Shipment status reaches the case through CIS order and tracking records. Microsoft licences come through Stellr (R3).</dd>
+        <dt>Existing coverage</dt><dd>tracking-service track info and delivery date [K3]; order-service [K4]; Stellr subscriptions for Microsoft [C44]. Vendor-direct (drop-ship) orders can show only "Completed / shipped" to the customer [C81]. No resale-rights API or list was found [K25].</dd>
+        <dt>Feasibility</dt><dd>Partial. Shipping and tracking: yes. Resale rights: unknown (P-44). Drop-ship visibility: limited (P-45).</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>None. Decision rule <code>mycto.catalog.rule.allowed</code>.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>MVP catalog allow-list: bundle SKUs per vendor, kept as a decision rule (8–12h).</li>
+          <li>Resale-rights check in Eligibility &amp; Credit using that rule until a vendor API exists (6–10h).</li>
+          <li>Shipment contract: what counts as shipped / delivered per vendor and fulfilment type, including drop-ship (8–12h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>No vendor sees tenant data beyond the ship-to on the order. Vendor portals are not accessed by agents.</dd>
+        <dt>Observability</dt><dd>Status age per order; drop-ship orders without delivery confirmation; blocked SKUs.</dd>
+        <dt>Effort</dt><dd>M · 22–34h · Med–Low. Assumes vendor rights are confirmed by the business, not coded per vendor programme.</dd>
+        <dt>Dependencies</dt><dd>AI Core (Eligibility, Fulfilment); Integration (N-08 <code>status.get</code>); Context Engine (offer corpus).</dd>
+        <dt>Problems</dt><dd>P-44, P-45, P-27.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c6-site"><summary><h4>On-site &amp; partners <span class="note">[OPEN]</span></h4><span class="chip gap">Gap (manual)</span><span class="note">XS · 6–10h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>On-site work by TD SYNNEX Services or local partners (e.g. Jake, OPEN), dispatched from the Ops Console.</dd>
+        <dt>Contract</dt><dd>MVP: a dispatch request (case, site, task, contact, window) sent from the Ops Console to TD SYNNEX Services; completion recorded by the operator (D-41). Partner network out of MVP.</dd>
+        <dt>Existing coverage</dt><dd>Only DACH Professional Services and an external Services Hub were found [C82]. No dispatch API or US on-site catalogue was found.</dd>
+        <dt>Feasibility</dt><dd>No API. Manual hand-off only.</dd>
+        <dt>Build type</dt><dd>Gap (manual)</dd>
+        <dt>New APIs/MCPs</dt><dd>None</dd>
+        <dt>Work items</dt><dd><ul><li>Dispatch request template, routing address, SLA and completion fields in the Ops Console task (6–10h).</li></ul></dd>
+        <dt>Isolation design</dt><dd>The request carries only what the visit needs (site, contact, task). No tenant credentials are shared.</dd>
+        <dt>Observability</dt><dd>Dispatch requested / completed in N-10; age of open dispatches.</dd>
+        <dt>Effort</dt><dd>XS · 6–10h · Med.</dd>
+        <dt>Dependencies</dt><dd>Channels (Ops Console); Governance (gate roster "On-site work"); Venture team (partners).</dd>
+        <dt>Problems</dt><dd>P-46.</dd>
+      </dl>
+    </details>
+
+    </div>
+
+    <div id="r6-sec" class="sub">
+      <h3>Security: what must be built (External)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Requirement</th><th>CIS mechanism</th><th>Build item</th><th class="num">Hours</th></tr></thead>
+        <tbody>
+          <tr><td>Least privilege in the customer tenant</td><td>Stellr GDAP roles [C76]</td><td>Role template review each quarter (with R5 recertification)</td><td class="num">2–4</td></tr>
+          <tr><td>Card data out of scope</td><td>FirstData tokenisation [K24]; PCI obligations [C80]</td><td>Hosted capture only; scope evidence for the PCI owner</td><td class="num">4–6</td></tr>
+          <tr><td>Data shared with third parties</td><td>None specific found</td><td>Technical annex for vendors and partners: what data leaves, why, retention</td><td class="num">4–6</td></tr>
+          <tr><td>Egress</td><td>Outbound API proxy routes [C38][C42]</td><td>Add tax, payment and Stellr routes to the MyCTO prefix inventory</td><td class="num">2–4</td></tr>
+          <tr><td></td><td></td><td>Subtotal</td><td class="num">12–20</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub">
+      <h3>Traceability / observability (External)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Concern</th><th>Design</th><th>Where it lands in CIS</th></tr></thead>
+        <tbody>
+          <tr><td>Correlation</td><td>Every external call logs caseId, traceId and the external reference (Stellr operationId, authId, captureId, tracking number, dispatch ID).</td><td>log-service [C19]; N-01 <code>q2c</code> references; N-10</td></tr>
+          <tr><td>External SLAs</td><td>Synthetic checks on Stellr, Partner API, tax, payment gateway and Graph.</td><td>Grafana / VictoriaMetrics [C20]; Alert Center [C60]</td></tr>
+          <tr><td>Audit / replay</td><td>Payment auth, capture and refund tie back to the gate and offer hash; GDAP changes tie back to consent.</td><td>N-10</td></tr>
+          <tr><td>Alerts</td><td>Payment auth failure spike; capture missing 48h after ship; GDAP expiring; tax-calc errors; drop-ship order with no delivery after SLA.</td><td>Alert Center [C60]; outbound alert mail [C42]</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Build items: external synthetic checks 6–10h; payment and GDAP events into N-10 4–6h (10–16h). With security: 22–36h.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Citations (External)</h3>
+      <ol class="cites">
+        <li id="C76">[C76] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=325798632">06- Stellr reseller API</a> (search excerpt): customer Microsoft roles endpoints</li>
+        <li id="C77">[C77] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=283016007">082 cloudsolv.stellr-vendor-process.flow.microsoftgdaprelationshipprocessor</a> (search excerpt): GDAP customer assignment</li>
+        <li id="C78">[C78] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=776417187">Digital Bridge MCP Tools Test Guide</a> (search excerpt): end-customer create / update under a reseller</li>
+        <li id="C79">[C79] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=776418007">NDP-6973 Production Deployment Statement</a> (search excerpt): P1 TAX API, Avalara tax rate</li>
+        <li id="C80">[C80] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=539424103">006 External Compliance Obligations</a> (search excerpt): PCI DSS for payment card data and payment gateway</li>
+        <li id="C81">[C81] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=812808111">Eurolog Integration</a> (PACE, search excerpt): vendor-direct orders show only "Completed / shipped"</li>
+        <li id="C82">[C82] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=810822590">Professional Services</a> (DACH, search excerpt): service specialists and external Services Hub</li>
+        <li id="C83">[C83] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=810817534">NDP-9126 Deployment Review Check List</a> (search excerpt): payment-gateway cards for a US end customer</li>
+        <li id="K22">[K22] CIS API KB · customer-service · <code>POST /api/customer</code> (create customer master with credit, addresses, contacts); login-service external accounts resolve reseller accounts by loginId</li>
+        <li id="K23">[K23] CIS API KB · tax-service · sales-order tax <code>getTaxRateAndTaxable</code> (US, CA and others)</li>
+        <li id="K24">[K24] CIS API KB · credit-cc (<code>POST /api/creditcard/processing/creditCustomer</code>, <code>POST /api/cron/creditcard/bill/orderNo/{orderNo}/orderType/{orderType}</code>) and creditcard-firstdata-service (<code>POST /api/token</code>, token deletion)</li>
+        <li id="K25">[K25] CIS API KB search "vendor authorization reseller authorized to sell brand restriction" and Atlassian search: no vendor resale-authorization API or list. Not found in Atlassian/KB.</li>
+      </ol>
+    </div>
+  </div>
+</details>
+<!-- ===== END REGION 6 ===== -->
 </section>
 
 <!-- ===================== 6. CROSS-REGION DEPENDENCIES ===================== -->
@@ -993,22 +1733,33 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
       <tr><td>AI Core · Orchestrator, all agents</td><td>Context Engine</td><td>Context Assembler slice contract per agent; tenant profile and inventory; long-context memory for router</td><td>Orchestrator ⇢ Context Assembler; Context Assembler ⇢ AI Core</td><td>Contract defined in R2 (N-05, D-15)</td></tr>
       <tr><td>AI Core · Fulfilment, Billing</td><td>Context Engine</td><td>Q2C record writes: shipment (6), settlement (7), verify &amp; write back (8)</td><td>6 · shipment; 7 · settlement</td><td>Contract defined in R2 (N-01 <code>q2c</code>, re-routed via orchestrator, D-14)</td></tr>
       <tr><td>Context Engine · Tenant profile</td><td>Integration</td><td>MS Graph inventory sync (users, licences, devices) feeding N-06 upserts; refresh cadence (P-17)</td><td>– (implied by Onboarding / Graph)</td><td>Defined in R3: N-07 inventory → N-06 upsert, nightly + after change + before recommendation; devices blocked by P-23</td></tr>
-      <tr><td>Context Engine · Q2C record</td><td>Integration / External</td><td>Vendor and commerce shipment and billing status reaching the orchestrator through adapters</td><td>6 · shipment; 7 · settlement</td><td>Integration side defined in R3 (N-08 <code>status.get</code> + N-02 events); External open (R6)</td></tr>
-      <tr><td>Context Engine · Memory</td><td>Channels</td><td>Web-portal transcript upload → file-service fileId → Knowledge Service vectorize into <code>mycto_memory</code></td><td>2 · requests, transcript</td><td>Open (R4)</td></tr>
-      <tr><td>Context Engine · all stores</td><td>Governance</td><td>Consent ID on profile; retention and erasure policy (P-12, P-16); audit store for slice-read events; security review of tenant-filter enforcement (P-14)</td><td>Governance row</td><td>Open (R5)</td></tr>
+      <tr><td>Context Engine · Q2C record</td><td>Integration / External</td><td>Vendor and commerce shipment and billing status reaching the orchestrator through adapters</td><td>6 · shipment; 7 · settlement</td><td>Defined: R3 N-08 <code>status.get</code> + N-02 events; R6 tracking and drop-ship contract (D-40, P-45)</td></tr>
+      <tr><td>Context Engine · Memory</td><td>Channels</td><td>Web-portal transcript upload → file-service fileId → Knowledge Service vectorize into <code>mycto_memory</code></td><td>2 · requests, transcript</td><td>Defined in R4: portal upload → N-09 consent → file-service → memory ingest</td></tr>
+      <tr><td>Context Engine · all stores</td><td>Governance</td><td>Consent ID on profile; retention and erasure policy (P-12, P-16); audit store for slice-read events; security review of tenant-filter enforcement (P-14)</td><td>Governance row</td><td>Defined in R5: N-09 consent check in N-05 (D-24), N-10 audit (D-27), <code>tenantGuard</code> + pen test. Retention periods open (P-32); erasure blocked (P-16)</td></tr>
       <tr><td>AI Core · Journey agents</td><td>Integration</td><td>MS Graph / Entra / Intune connector tools (read inventory, provision)</td><td>1/6 · provision</td><td>Defined in R3: N-07 called by the orchestrator, not agents (D-17); inventory reaches agents via N-05 slices (D-18)</td></tr>
       <tr><td>AI Core · Quote &amp; Order</td><td>Integration</td><td>TD SYNNEX commerce adapter; N-03 MCP tool registration</td><td>5 · quote &amp; order</td><td>Defined in R3: N-08 via the orchestrator (D-17, D-20); N-03 built read-only (D-18)</td></tr>
-      <tr><td>AI Core · Router</td><td>Channels</td><td>Teams app messages; web portal requests and transcript upload</td><td>messages; 2 · requests, transcript</td><td>Open (R4)</td></tr>
-      <tr><td>AI Core · Orchestrator</td><td>Channels</td><td>Email / push approval request and decision callback into N-01 gate</td><td>4 · approval request ⇄ decision</td><td>Open (R4)</td></tr>
-      <tr><td>AI Core · Exception agent</td><td>Channels</td><td>Ops / Specialist Console exception queue</td><td>escalate case + context</td><td>Open (R4)</td></tr>
-      <tr><td>AI Core · all</td><td>Governance</td><td>Audit log store, consent records, secrets vault, guardrail policy ownership, tenant isolation review</td><td>Governance row</td><td>Open (R5)</td></tr>
+      <tr><td>AI Core · Router</td><td>Channels</td><td>Teams app messages; web portal requests and transcript upload</td><td>messages; 2 · requests, transcript</td><td>Defined in R4: Teams bot and portal through N-11 (D-30–D-32)</td></tr>
+      <tr><td>AI Core · Orchestrator</td><td>Channels</td><td>Email / push approval request and decision callback into N-01 gate</td><td>4 · approval request ⇄ decision</td><td>Defined in R4: email / Teams → portal approval, token + step-up (D-33)</td></tr>
+      <tr><td>AI Core · Exception agent</td><td>Channels</td><td>Ops / Specialist Console exception queue</td><td>escalate case + context</td><td>Defined in R4: AMIS queue and case view (D-36)</td></tr>
+      <tr><td>AI Core · all</td><td>Governance</td><td>Audit log store, consent records, secrets vault, guardrail policy ownership, tenant isolation review</td><td>Governance row</td><td>Defined in R5: N-10 (D-27), N-09 (D-24), CIS Vault (D-25), guardrail modes + claims validator (D-28), decision rules (D-26). Per-agent client IDs still open (P-04)</td></tr>
       <tr><td>AI Core · Billing</td><td>FinOps (owner TBD)</td><td>N-04 remittance-match API</td><td>–</td><td>Open (P-09)</td></tr>
-      <tr><td>Integration · Manual fallback</td><td>Channels</td><td>Ops Console work-queue screen for manual fulfilment tasks (claim, complete with downstream reference)</td><td>API failure / mismatch; "worked via Ops Console"</td><td>Open (R4)</td></tr>
-      <tr><td>Integration · N-07</td><td>Channels</td><td>GDAP acceptance guidance for the owner during onboarding (who holds Global Admin)</td><td>–</td><td>Open (R4, P-24)</td></tr>
-      <tr><td>Integration · N-07, N-08</td><td>Governance</td><td>Vault for Stellr / Partner API OAuth clients and the Graph client token; GDAP consent record and expiry policy; egress allow-list; audit store for adapter writes</td><td>Governance row</td><td>Open (R5)</td></tr>
-      <tr><td>Integration · N-07</td><td>External</td><td>Customer M365 tenant: GDAP acceptance, Graph roles, throttling limits</td><td>Graph API (scoped)</td><td>Open (R6)</td></tr>
-      <tr><td>Integration · N-08</td><td>External</td><td>TD SYNNEX commerce &amp; billing (account model, credit, tax) and vendors (ship &amp; provision, drop-ship status)</td><td>5/7 · order &amp; invoice; 6 · fulfil &amp; ship</td><td>Open (R6, P-21)</td></tr>
+      <tr><td>Integration · Manual fallback</td><td>Channels</td><td>Ops Console work-queue screen for manual fulfilment tasks (claim, complete with downstream reference)</td><td>API failure / mismatch; "worked via Ops Console"</td><td>Defined in R4: Ops Console queue and completion action (D-36)</td></tr>
+      <tr><td>Integration · N-07</td><td>Channels</td><td>GDAP acceptance guidance for the owner during onboarding (who holds Global Admin)</td><td>–</td><td>Defined in R4: onboarding step in the portal; distribution friction remains (P-24)</td></tr>
+      <tr><td>Integration · N-07, N-08</td><td>Governance</td><td>Vault for Stellr / Partner API OAuth clients and the Graph client token; GDAP consent record and expiry policy; egress allow-list; audit store for adapter writes</td><td>Governance row</td><td>Defined in R5: CIS Vault (D-25; aggregate access P-36), GDAP mirrored in N-09, N-10 writes. Egress stays in R3</td></tr>
+      <tr><td>Integration · N-07</td><td>External</td><td>Customer M365 tenant: GDAP acceptance, Graph roles, throttling limits</td><td>Graph API (scoped)</td><td>Defined in R6: GDAP role template, CSP relationship, throttling, offboarding (D-37); P-47</td></tr>
+      <tr><td>Integration · N-08</td><td>External</td><td>TD SYNNEX commerce &amp; billing (account model, credit, tax) and vendors (ship &amp; provision, drop-ship status)</td><td>5/7 · order &amp; invoice; 6 · fulfil &amp; ship</td><td>Defined in R6: payment and tax (D-38, D-39), vendor allow-list (D-40); account model still P-21</td></tr>
       <tr><td>Integration · N-08</td><td>Venture team</td><td>Commerce rail decision: house reseller account vs direct-commerce account for micro-SMB</td><td>–</td><td>Open (P-21)</td></tr>
+      <tr><td>Governance · Identity</td><td>Channels</td><td>Teams SSO and web portal sign-in map to the N-06 <code>myctoTenantMember</code> binding and tenantRef claim</td><td>– (all Channels)</td><td>Defined in R4 via N-11 session binding; Teams mapping open (P-39)</td></tr>
+      <tr><td>Governance · N-09 consent</td><td>Channels</td><td>Consent capture at sign-up, meeting-transcript consent, revoke screen; all through the orchestrator</td><td>1 · sign up, consent; 2 · requests, transcript</td><td>Defined in R4: portal sign-up, upload and revoke through N-11</td></tr>
+      <tr><td>Governance · Policy</td><td>Channels</td><td>Approval screens for owner, credit, margin and refund gates (Email / push, Ops Console)</td><td>4 · approval request ⇄ decision</td><td>Defined in R4: portal approval page, Teams cards, Ops Console gate actions</td></tr>
+      <tr><td>Governance · N-10 audit</td><td>Channels</td><td>Ops Console case timeline and replay view (SPY role <code>mycto.audit.read</code>)</td><td>–</td><td>Defined in R4: Ops Console case view (D-36)</td></tr>
+      <tr><td>Governance · Guardrails</td><td>External</td><td>GDAP role allow-list without Global Administrator in the customer M365 tenant</td><td>Graph API (scoped)</td><td>Defined in R6: GDAP role template without Global Administrator (D-37)</td></tr>
+      <tr><td>Governance · Policy</td><td>Venture team / Finance</td><td>Gate thresholds and approver roster; remittance exception sign-off</td><td>–</td><td>Open (P-33, P-08)</td></tr>
+      <tr><td>Governance · Monitor</td><td>TD SYNNEX Services</td><td>24x7 security-incident hand-off</td><td>–</td><td>Open (P-34)</td></tr>
+      <tr><td>Channels · Teams app</td><td>External</td><td>Install and consent in the customer's tenant (store or admin upload)</td><td>–</td><td>Open (P-38)</td></tr>
+      <tr><td>Channels · Web portal</td><td>External</td><td>Tax on the offer and hosted card tokenisation</td><td>–</td><td>Defined in R6 (D-38, D-39); payment method open (P-43)</td></tr>
+      <tr><td>External · Payment</td><td>Governance</td><td>PCI scope evidence; payment events in N-10; refund gate</td><td>–</td><td>Defined in R6 / R5</td></tr>
+      <tr><td>External · On-site</td><td>Venture team / TD SYNNEX Services</td><td>Partner network, contracts and SLAs</td><td>Partner network (on-site dispatch)</td><td>Open (P-46)</td></tr>
     </tbody>
   </table></div>
 </section>

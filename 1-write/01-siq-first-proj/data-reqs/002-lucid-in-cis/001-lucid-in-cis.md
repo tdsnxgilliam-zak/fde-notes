@@ -29,14 +29,14 @@ The chart is the build diagram for the first FDE project: capturing MicroSMB thr
 | Target page for the CIS chart | Same doc, **page 2 "1.1 - MVP in CIS"** (currently empty) |
 | Chart summary | `../001-lucid-chart.md` |
 | Business context | `../../problem-definition/004-business-case-brief.md`, `../../intake/006-post-reyna-intake-planning.md` |
-| Ecosystem inventory (MCPs/APIs/etc.) | `../res/` (the user will add it; it may be redundant/noisy) |
+| Ecosystem inventory (MCPs/APIs/etc.) | `../../../../0-read/tech/api-mcp/TD Synnex Partner API and MCP Capabilities.pdf` (read it with the Read tool, `pages` param, max 20 pages per call; it may be redundant/noisy) |
 
 **Source priority (strict):**
 1. **Atlassian MCP** (Confluence + Jira) is the primary source for anything about the current CIS ecosystem, Dev Studio capabilities and existing builds. Search it first for every component.
-2. **CIS API KB MCP** (`gateway-cis-api-kb`) plus the doc in `../res/` are secondary. Use them **only to verify a gap** that Atlassian didn't resolve, i.e. to confirm whether something exists before you call it "new".
+2. **CIS API KB MCP** (`gateway-cis-api-kb`) plus the PDF above are secondary. Use them **only to verify a gap** that Atlassian didn't resolve, i.e. to confirm whether something exists before you call it "new".
 3. Other MCPs or docs only when 1 and 2 have nothing.
 
-If `../res/` is still empty, carry on with sources 1 and 2 and note that in the run's "Problems" section. Don't stop.
+If the PDF can't be read, carry on with sources 1 and 2 and note that in the run's "Problems" section. Don't stop.
 
 **Cite every ecosystem claim** (Confluence page title + link, Jira key, or KB API name). If nothing can be found, say "not found in Atlassian/KB" explicitly. Don't guess.
 
@@ -127,6 +127,8 @@ Every region section ends with **Security (what must be built)** and **Traceabil
 
 ## 9. Output B: Lucid page "1.1 - MVP in CIS"
 ---
+> **SUSPENDED 2026-12-01:** the Lucid free plan ran out of components, so the user had all 69 items on page 2 deleted (it is empty again). **Skip this section** in later runs: don't draw on Lucid, and do the artifact only. Tell the user the page is empty if it comes up. The artifact and run log are the record of the CIS build for regions 1–2.
+
 - Draw on **page 2 of the existing doc**. Don't edit page 1 and don't create a new document.
 - Mirror the shaded-region layout of page 1, but show the **CIS build**: label each component with its CIS equivalent and its effort size.
 - Color-code: **Reuse** (green), **Extend** (amber), **New** (red), **Gap / not feasible** (grey dashed).

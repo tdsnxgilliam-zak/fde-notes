@@ -60,7 +60,7 @@ Shaded regions, one per run:
 | # | Region | Status |
 |---|---|---|
 | 1 | AI Core (MyCTO router, Workflow Orchestrator, 9 journey agents, LLM) | ☑ |
-| 2 | Context Engine (tenant profile & inventory, long-context memory, retrieval index, Q2C record, Context Assembler) | ☐ |
+| 2 | Context Engine (tenant profile & inventory, long-context memory, retrieval index, Q2C record, Context Assembler) | ☑ |
 | 3 | Integration | ☐ (user decides) |
 | 4 | Channels | ☐ (user decides) |
 | 5 | Governance (this run also consolidates the security items from every earlier region) | ☐ (user decides) |
@@ -153,3 +153,4 @@ Every region section ends with **Security (what must be built)** and **Traceabil
 | Date | Region | Components | Hours (min–max) | Notes |
 |---|---|---|---|---|
 | 2026-11-30 | 1 · AI Core | 13 (2 Reuse · 11 Extend · 0 New) + 4 new APIs/MCPs | 504–808 (432–696 components + 72–112 security/observability/eval) | Jira MCP auth failed (P-01), so no Jira citations; `res/` was empty (P-02). Page 2: title, legend (x 80) and AI Core region scaled 1.35× (x 1260–3555, y 260–1610); place later regions relative to it (D-10). AI Core container id `NLuRhB.NhhQE`. |
+| 2026-12-01 | 2 · Context Engine | 5 (1 Reuse · 3 Extend · 1 New) + 2 new APIs (N-05 assembler, N-06 tenant profile) + N-01 `q2c` extension | 260–406 (216–336 components + 44–70 security/observability) | Jira still failing (P-01); `res/` still empty (P-02). Decisions D-11–D-16, problems P-14–P-20. Page 2: Context Engine container `5qIRgm2L4PlQ` at x 1258–3556, y 1869–2614 (below AI Core); nested isolation container `3rIRp2jG__y3`. Running total (2 regions): 764–1,214h. Artifact republished to same URL (version 3). |

@@ -84,13 +84,13 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
   <h1>MyCTO CIS Build Assessment</h1>
   <p>How feasible each component of the aspirational MyCTO architecture is to build in the current CIS ecosystem with Dev Studio, and how much work it takes. One region is assessed per run; this page grows with each one.</p>
   <dl class="meta">
-    <div><dt>Regions completed</dt><dd><span id="regions-done">1</span> / 6</dd></div>
-    <div><dt>Last updated</dt><dd>2026-11-30 · Run 1 (AI Core)</dd></div>
+    <div><dt>Regions completed</dt><dd><span id="regions-done">2</span> / 6</dd></div>
+    <div><dt>Last updated</dt><dd>2026-12-01 · Run 2 (Context Engine)</dd></div>
     <div><dt>Source chart</dt><dd><a href="https://lucid.app/lucidchart/042d477d-7b02-4a31-b08b-3d137e2e63ee/edit">Lucid, page 1 "MVP Architecture"</a></dd></div>
     <div><dt>CIS build drawing</dt><dd><a href="https://lucid.app/lucidchart/042d477d-7b02-4a31-b08b-3d137e2e63ee/edit">Same doc, page "1.1 - MVP in CIS"</a></dd></div>
   </dl>
-  <div class="progress" aria-label="1 of 6 regions completed"><span class="done"></span><span></span><span></span><span></span><span></span><span></span></div>
-  <p class="note">Sources, in priority order: Atlassian Confluence (primary), CIS API KB MCP (gap checks only). Jira could not be read this run (see P-01). The <code>res/</code> inventory folder was empty (P-02). Azure items in the chart are treated as capability needs and mapped to CIS equivalents.</p>
+  <div class="progress" aria-label="2 of 6 regions completed"><span class="done"></span><span class="done"></span><span></span><span></span><span></span><span></span></div>
+  <p class="note">Sources, in priority order: Atlassian Confluence (primary), CIS API KB MCP (gap checks only). Jira could not be read in runs 1 or 2 (see P-01). The <code>res/</code> inventory folder was still empty in run 2 (P-02). Azure items in the chart are treated as capability needs and mapped to CIS equivalents.</p>
   <div class="legend">
     <span class="chip reuse">Reuse</span><span class="chip extend">Extend</span><span class="chip new">New</span><span class="chip gap">Gap / not feasible as drawn</span>
     <span class="note">Same colours as the Lucid page.</span>
@@ -105,15 +105,15 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
     <thead><tr><th>#</th><th>Region</th><th class="num">Components</th><th class="num">Reuse</th><th class="num">Extend</th><th class="num">New</th><th class="num">New APIs / MCPs</th><th class="num">Hours (min–max)</th><th>Feasibility</th></tr></thead>
     <tbody>
       <tr><td>1</td><td><a href="#r1">AI Core</a></td><td class="num">13</td><td class="num">2</td><td class="num">11</td><td class="num">0</td><td class="num">4</td><td class="num">504–808</td><td>Yes. 4 components Partial (identity, signals, remittance matching).</td></tr>
-      <tr class="pending"><td>2</td><td>Context Engine</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Next run</td></tr>
-      <tr class="pending"><td>3</td><td>Integration</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Not started</td></tr>
+      <tr><td>2</td><td><a href="#r2">Context Engine</a></td><td class="num">5</td><td class="num">1</td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="num">260–406</td><td>Yes. Tenant profile is Partial (tenant key P-03, Graph feed). Memory erasure has no CIS API yet (P-16).</td></tr>
+      <tr class="pending"><td>3</td><td>Integration</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>User decides next</td></tr>
       <tr class="pending"><td>4</td><td>Channels</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Not started</td></tr>
       <tr class="pending"><td>5</td><td>Governance</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Not started</td></tr>
       <tr class="pending"><td>6</td><td>External</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td>Not started</td></tr>
     </tbody>
-    <tfoot><tr><td></td><td>Total (completed regions)</td><td class="num">13</td><td class="num">2</td><td class="num">11</td><td class="num">0</td><td class="num">4</td><td class="num">504–808</td><td></td></tr></tfoot>
+    <tfoot><tr><td></td><td>Total (completed regions)</td><td class="num">18</td><td class="num">3</td><td class="num">14</td><td class="num">1</td><td class="num">6</td><td class="num">764–1,214</td><td></td></tr></tfoot>
   </table></div>
-  <p class="note">AI Core hours = 432–696h for the 13 components plus 72–112h of region-wide security, observability and evaluation work. Lead times for platform approvals (LLM key, AgentForge/Agent Builder tenant, MCP client IDs) are calendar time and are not counted in hours.</p>
+  <p class="note">AI Core hours = 432–696h for the 13 components plus 72–112h of region-wide security, observability and evaluation work. Context Engine hours = 216–336h for the 5 components plus 44–70h of region-wide security and observability work. The N-01 <code>q2c</code> extension is counted under Q2C record, not as a new API. Lead times for platform approvals (LLM key, AgentForge/Agent Builder tenant, MCP client IDs) are calendar time and are not counted in hours.</p>
 </section>
 
 <!-- ===================== 3. DECISION LOG ===================== -->
@@ -133,6 +133,12 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
       <tr><td>D-08</td><td>2026-11-30</td><td>AI Core</td><td>Transact and Eligibility &amp; Credit run as <b>deterministic workflow steps</b>; the LLM only explains results.</td><td>Keeps the money path free of model judgement, same split as the Flagship Agent where the AI node "does not directly create CRM records" [C3].</td></tr>
       <tr><td>D-09</td><td>2026-11-30</td><td>AI Core</td><td>Proposed: unmatched remittance is <b>auto-posted only on exact match</b>; otherwise routed to an AR human queue. Needs owner sign-off.</td><td>The chart says Billing &amp; Settlement handles unmatched remittance with no human gate. That conflicts with the brief's rule that every step changing money keeps a human gate (P-08).</td></tr>
       <tr><td>D-10</td><td>2026-11-30</td><td>All</td><td>Lucid page "1.1 - MVP in CIS" keeps page 1's arrangement but scales each region 1.35× (AI Core spans x 1260–3555, y 260–1610). Later regions are placed relative to it rather than at page 1 coordinates.</td><td>CIS labels (equivalent, build type, size, hours) do not fit page 1's box sizes at a readable font size.</td></tr>
+      <tr><td>D-11</td><td>2026-12-01</td><td>Context Engine</td><td>Azure Database for PostgreSQL → <b>regional MySQL tables exposed through a Dev Studio CRUD Service</b> (API type BACK-END only) for the tenant profile and tech inventory.</td><td>CRUD Service generates REST APIs over MySQL tables and records an audit log of every change automatically [C30]. PostgreSQL does not appear in Atlassian as a CIS standard store; CIS documents MySQL, Sybase, MongoDB and ES [C30][C28][C34]. Relational shape (tenant → users → licences → devices) suits MySQL.</td></tr>
+      <tr><td>D-12</td><td>2026-12-01</td><td>Context Engine</td><td>Azure AI Search → <b>Knowledge Service (Elasticsearch kNN + fusion) + Workflow Knowledge Base Node</b>. Resolves the chart's OPEN tag: the MVP index holds <b>shared, non-tenant content only</b> (catalog and bundle guides, licence rules, policy).</td><td>Knowledge indexes are isolated per knowledgeId and company (<code>ak_${knowledgeId}_${companyName}</code>), not per customer, and retrieval filters are supplied by the caller [C27]. Keeping tenant data out of the shared index removes a cross-tenant leak path; tenant facts come from the profile store through the Assembler.</td></tr>
+      <tr><td>D-13</td><td>2026-12-01</td><td>Context Engine</td><td>Long-context memory = <b>two tiers</b>: Redis for the live conversation (Flagship pattern, 12h) and one new knowledgeId <code>mycto_memory</code> for transcripts and decisions, with <code>tenantRef</code> as a mandatory keyword field. Not one index per tenant.</td><td>Precedent: <code>sales_ai_assistant_chat_memory</code> index and sales-ai-service chat-history persistence in Knowledge Service [C35][K8]; Redis memory in the Flagship Agent [C3]. A per-tenant knowledgeId does not scale to micro-SMB volumes, so isolation is enforced by the Assembler injecting the tenant filter (P-14).</td></tr>
+      <tr><td>D-14</td><td>2026-12-01</td><td>Context Engine</td><td>Q2C transaction record = <b>a <code>q2c</code> sub-resource of N-01 mycto-case-service</b> holding references to CIS records (quote, order, tracking, invoice, remittance), not copies. Chart connectors "6 · shipment" and "7 · settlement" from Fulfilment and Billing are re-routed: the agents propose, the orchestrator writes.</td><td>CIS order, invoice, payment and tracking services are already systems of record [K3][K4][K5][K6][K10]. Agents writing stores directly breaks the isolation rule (agents talk only through the orchestrator) (P-19).</td></tr>
+      <tr><td>D-15</td><td>2026-12-01</td><td>Context Engine</td><td>Context Assembler (Azure Data Factory icon) → <b>Dev Studio Aggregate Service script</b> (aggrConfig engine, Internal access scope), exposed as N-05 and callable only by the orchestrator. The chart's "read / write stores" is narrowed to <b>read-only</b>.</td><td>Aggregate Service composes multiple APIs in a script and has engine and access-scope controls [C32][C33]. The AI Gateway's customer-data-access AGGREGATE rule already runs identity-aware checks on Aggregate Service (precedent only) [C31]. One reader and one writer make the audit trail simple.</td></tr>
+      <tr><td>D-16</td><td>2026-12-01</td><td>All</td><td>Lucid page 2: Context Engine region placed below AI Core at x 1258–3556, y 1869–2614 (container <code>5qIRgm2L4PlQ</code>), same 1.35× scale. New-API boxes sit at the top of the region so connectors from the AI Core edge run straight down.</td><td>Keeps the page-1 arrangement (Context Engine under AI Core) and avoids connectors crossing AI Core shapes.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -144,8 +150,8 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
   <div class="tbl"><table>
     <thead><tr><th>ID</th><th>Region</th><th>Problem / question</th><th>Impact</th><th>Owner</th></tr></thead>
     <tbody>
-      <tr><td>P-01</td><td>All</td><td>Jira MCP failed with "Invalid header-based Jira token or configuration". No Jira keys could be checked for existing builds.</td><td>Possible missed in-flight work; citations are Confluence + KB only.</td><td>User (re-auth Jira MCP)</td></tr>
-      <tr><td>P-02</td><td>All</td><td><code>data-reqs/res/</code> ecosystem inventory was empty this run.</td><td>Gap checks relied on CIS API KB only.</td><td>User</td></tr>
+      <tr><td>P-01</td><td>All</td><td>Jira MCP failed with "Invalid header-based Jira token or configuration" in run 1, and again in run 2 (2026-12-01). No Jira keys could be checked for existing builds.</td><td>Possible missed in-flight work; citations are Confluence + KB only.</td><td>User (re-auth Jira MCP)</td></tr>
+      <tr><td>P-02</td><td>All</td><td><code>data-reqs/res/</code> ecosystem inventory was empty in runs 1 and 2.</td><td>Gap checks relied on CIS API KB only.</td><td>User</td></tr>
       <tr><td>P-03</td><td>AI Core</td><td>How is a micro-SMB end customer identified in CIS? The MCP tenant scoping uses <code>custNo</code>/<code>systemNo</code> from the token [C9]; an end-user on the direct-commerce rail may not have a CIS customer number.</td><td>Blocks tenant isolation design, credit checks and onboarding.</td><td>Venture team (demand side) + CIS customer master</td></tr>
       <tr><td>P-04</td><td>AI Core</td><td>Can AI Gateway and MCP Gateway issue client IDs per agent rather than per tenant?</td><td>Without it, agents in the tenant share one identity (violates isolation rule).</td><td>AI / MCP Gateway team (contacts on P1 AgentForge page)</td></tr>
       <tr><td>P-05</td><td>AI Core</td><td>Which engine for each agent: AI Workflow Agent Node or AgentForge (DeerFlow)? Chart marks Compute as OPEN.</td><td>Affects runtime, memory model and estimates for Advisor and Exception agents.</td><td>Pod + platform team</td></tr>
@@ -155,8 +161,15 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
       <tr><td>P-09</td><td>AI Core</td><td>No remittance-matching API found in KB; payment-service exposes only a paged remittance query [K5].</td><td>Billing &amp; Settlement needs a new API (N-04).</td><td>FinOps (finops-ai tenant is in Dev [C1])</td></tr>
       <tr><td>P-10</td><td>AI Core</td><td>Source of the "hiring intent" signal for Proactive Monitor is undefined. Unused-seat signals can come from Graph; hiring intent cannot.</td><td>Maria journey trigger may need to be conversational only for MVP.</td><td>Pod</td></tr>
       <tr><td>P-11</td><td>AI Core</td><td>Agent Builder supports Test only after deploy, and only in DEV/UAT [C8].</td><td>Slow iteration; offline eval harness added to estimate.</td><td>Pod</td></tr>
-      <tr><td>P-12</td><td>AI Core</td><td>Conversation memory pattern uses Redis with 12h default retention [C3]. Retention and residency for consented transcript uploads are not defined.</td><td>Privacy / residency. Hand to Context Engine (R2) and Governance (R5).</td><td>Governance</td></tr>
+      <tr><td>P-12</td><td>AI Core</td><td>Conversation memory pattern uses Redis with 12h default retention [C3]. Retention and residency for consented transcript uploads are not defined.</td><td>Privacy / residency. R2 put long-term memory in a regional Knowledge Service index (D-13); retention policy still open and erasure is blocked by P-16. Final owner: Governance (R5).</td><td>Governance</td></tr>
       <tr><td>P-13</td><td>AI Core</td><td>Live eligibility check is marked OPEN on the chart.</td><td>Eligibility &amp; Credit estimate assumes a stub rule set.</td><td>Venture team</td></tr>
+      <tr><td>P-14</td><td>Context Engine</td><td>CIS stores isolate data per company / region namespace (Mongo <code>${db}_${company}</code> [C28], knowledge index <code>ak_${knowledgeId}_${companyName}</code> [C27]), not per customer. Per-tenant isolation has to be built in the application layer (Assembler, N-06, N-01).</td><td>A bug in tenant-filter injection exposes another customer's data. Needs negative tests and a security review.</td><td>Pod (design) + Governance review (R5)</td></tr>
+      <tr><td>P-15</td><td>Context Engine</td><td>Knowledge Base Node "currently queries UAT knowledge data" through AI Gateway [C29]. PROD retrieval path not confirmed.</td><td>Retrieval and memory reads may not work against PROD data.</td><td>AI Gateway / Knowledge Service team</td></tr>
+      <tr><td>P-16</td><td>Context Engine</td><td>No delete or purge API for Knowledge Service documents: the Knowledge Services page lists save, retrieval, vectorize and index only [C27], and the KB has no knowledge-service entries [K12].</td><td>Cannot honour retention limits or erasure requests for <code>mycto_memory</code>. Blocks PROD use of long-term memory for personal data.</td><td>Knowledge Service team + Governance</td></tr>
+      <tr><td>P-17</td><td>Context Engine</td><td>Refresh cadence and source of truth for the M365 inventory (Graph sync) are undefined.</td><td>Stale inventory gives wrong seat counts and wrong recommendations (Sam journey).</td><td>Pod + Integration (R3)</td></tr>
+      <tr><td>P-18</td><td>Context Engine</td><td>Embedding model for the new knowledgeIds: existing ones use <code>text-embedding-ada-002</code> or <code>gemini-embedding-001</code> [C27].</td><td>Retrieval quality and the cost of re-embedding later.</td><td>AI Gateway team</td></tr>
+      <tr><td>P-19</td><td>Context Engine</td><td>Chart draws Fulfilment and Billing writing straight to the Q2C record ("6 · shipment", "7 · settlement"). That conflicts with the rule that agents talk only through the orchestrator.</td><td>Re-routed through the orchestrator in D-14; the chart owner needs to confirm.</td><td>Pod</td></tr>
+      <tr><td>P-20</td><td>Context Engine</td><td>CRUD Service queryForm accepts filters on any column [C30]. Exposed beyond the Assembler and orchestrator, a caller could query other tenants' rows.</td><td>N-06 must be BACK-END only, service-key restricted and never registered as an MCP tool.</td><td>Pod + platform team</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -168,7 +181,7 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
   <div class="toolbar"><button type="button" id="expand-all">Expand all cards</button><button type="button" id="collapse-all">Collapse all cards</button></div>
 
 <!-- ===== REGION 1: AI CORE ===== -->
-<details class="region" id="r1" open>
+<details class="region" id="r1">
   <summary><h3>1 · AI Core</h3><span class="note">13 components · 504–808h · run 1 · 2026-11-30</span></summary>
   <div class="region-body">
     <p>Scope taken from page 1 of the chart: everything inside the "AI Core - Azure" container (MyCTO Agent, Workflow Orchestrator, Compute, Azure OpenAI, four journey agents, the four-agent Q2C pipeline, Exception Resolution agent) and the 12 connectors that touch it. The note "Unmatched remittance: handled by Billing &amp; Settlement agent (no human gate)" is assessed under Billing &amp; Settlement.</p>
@@ -519,8 +532,222 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
 <!-- ===== END REGION 1 ===== -->
 
 <!-- ===== REGION 2..6 placeholders: replaced by later runs ===== -->
-<details class="region" id="r2"><summary><h3>2 · Context Engine</h3><span class="note">Next run</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
-<details class="region" id="r3"><summary><h3>3 · Integration</h3><span class="note">Not started</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
+<!-- ===== REGION 2: CONTEXT ENGINE ===== -->
+<details class="region" id="r2" open>
+  <summary><h3>2 · Context Engine</h3><span class="note">5 components · 260–406h · run 2 · 2026-12-01</span></summary>
+  <div class="region-body">
+    <p>Scope taken from page 1 of the chart: everything inside the "Context Engine - data plane" container (Context Assembler / Injector, Tenant profile &amp; tech inventory, Long-context memory, Retrieval index [OPEN], Q2C transaction record) and the 5 connectors that touch it: Orchestrator ⇢ Assembler ("context in (scoped)"), Assembler ⇢ AI Core, Assembler ⇄ stores ("read / write stores"), Fulfilment ⇢ Q2C record ("6 · shipment"), Billing ⇢ Q2C record ("7 · settlement").</p>
+    <p><b>Main finding:</b> every store has a CIS home. The work is the per-tenant isolation layer: CIS isolates data by company or region, not by customer (P-14), so the Assembler is the one place that enforces it.</p>
+
+    <div class="tbl"><table>
+      <thead><tr><th>Component</th><th>CIS equivalent</th><th>Build</th><th>Feasible</th><th>Size</th><th class="num">Hours</th><th>Conf.</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#c2-asm">Context Assembler / Injector</a></td><td>Dev Studio Aggregate Service script, exposed as N-05</td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>L</td><td class="num">80–120</td><td>Med</td></tr>
+        <tr><td><a href="#c2-tp">Tenant profile &amp; tech inventory</a></td><td>Regional MySQL + Dev Studio CRUD Service (N-06)</td><td><span class="chip new">New</span></td><td>Partial</td><td>M</td><td class="num">48–72</td><td>Med</td></tr>
+        <tr><td><a href="#c2-mem">Long-context memory</a></td><td>Redis (live) + Knowledge Service knowledgeId <code>mycto_memory</code></td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>M</td><td class="num">40–64</td><td>Med</td></tr>
+        <tr><td><a href="#c2-ret">Retrieval index</a></td><td>Knowledge Service + Knowledge Base Node (shared corpus)</td><td><span class="chip reuse">Reuse</span></td><td>Yes</td><td>S</td><td class="num">16–32</td><td>Med</td></tr>
+        <tr><td><a href="#c2-q2c">Q2C transaction record</a></td><td>N-01 <code>q2c</code> sub-resource referencing CIS records</td><td><span class="chip extend">Extend</span></td><td>Yes</td><td>M</td><td class="num">32–48</td><td>Med</td></tr>
+        <tr><td colspan="5"><a href="#r2-sec">Region-wide: security and observability</a></td><td class="num">44–70</td><td>Med</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5">Context Engine total</td><td class="num">260–406</td><td></td></tr></tfoot>
+    </table></div>
+
+    <h4>Azure term → CIS mapping (this region)</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Chart term</th><th>Capability need</th><th>CIS equivalent</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Azure Data Factory (Assembler icon)</td><td>Compose data from several stores per request</td><td>Dev Studio Aggregate Service (aggrConfig engine, Internal scope)</td><td>[C32][C33][C34]</td></tr>
+        <tr><td>Azure Database for PostgreSQL</td><td>Relational tenant store with REST access</td><td>Regional MySQL + CRUD Service (BACK-END). PostgreSQL: not found in Atlassian as a CIS store.</td><td>[C30][C34]</td></tr>
+        <tr><td>Azure AI Search</td><td>Vector / hybrid retrieval</td><td>Knowledge Service (Elasticsearch kNN, reciprocal rank fusion) + Knowledge Base Node</td><td>[C27][C29][C37]</td></tr>
+        <tr><td>(none named) Long-context memory</td><td>Conversation, transcript and decision history</td><td>Redis agent memory + Knowledge Service memory index</td><td>[C3][C35][K8]</td></tr>
+        <tr><td>(none named) Q2C record</td><td>Lifecycle record across quote → settlement</td><td>N-01 sub-resource; CIS order / invoice / payment / tracking services remain systems of record</td><td>[K3][K4][K5][K6][K10]</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>New APIs / MCPs introduced in this region</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>ID</th><th>Name</th><th>Purpose</th><th>Inputs → outputs</th><th>Caller</th><th>Auth</th><th>Built in</th></tr></thead>
+      <tbody>
+        <tr><td>N-05</td><td><code>mycto-context-assembler</code> (Aggregate Service endpoint) <span class="chip new">New</span></td><td>Return the scoped context slice one agent may see for one case step.</td><td><code>POST /aggregate-service/api/aggregate/mycto_context_slice</code> {caseId, agentId, sliceId, query?} → {sliceId, tenantRef, fields{…}, memory[…], retrieval[…], q2c{…}, sliceHash, sources[]}</td><td>Workflow Orchestrator only</td><td>Orchestrator service key; tenantRef read from the N-01 case, never from the body</td><td>Context Engine</td></tr>
+        <tr><td>N-06</td><td><code>mycto-tenant-profile</code> (CRUD Service, BACK-END) <span class="chip new">New</span></td><td>Store and read tenant profile and M365 inventory.</td><td>Generated CRUD [C30]: <code>POST/PUT /api/myctoTenant</code>, <code>/api/myctoTenantUser</code>, <code>/api/myctoLicence</code>, <code>/api/myctoDevice</code>; <code>POST …/queryForm</code> (always with <code>tenantRef=eq.</code>)</td><td>Orchestrator (write, from Onboarding proposal and Graph sync); Assembler (read)</td><td>Two service keys (write / read); not registered in MCP Gateway (P-20)</td><td>Context Engine</td></tr>
+        <tr><td>N-01 ext</td><td><code>mycto-case-service</code> · <code>/cases/{id}/q2c</code> <span class="chip extend">Extend</span></td><td>Q2C lifecycle references per case.</td><td><code>PUT /cases/{id}/q2c/{stage}</code> {stage: eligibility | offer | order | shipment | settlement, refs{quoteId, orderNo, orderType, trackingNo, invoiceNo, remittanceId}, status, evidenceHash, idempotencyKey} → {stage, version}; <code>GET /cases/{id}/q2c</code></td><td>Orchestrator (write); Assembler and Ops Console (read)</td><td>As N-01; tenantRef from token</td><td>Context Engine (on N-01 from AI Core)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Data contracts, not APIs: knowledgeIds <code>mycto_memory</code> (fields tenantRef, caseId, conversationId, agentId, messageType, text, vector, entryDateTime, consentId, retentionClass) and <code>mycto_offer_corpus</code>, both applied through the Knowledge Service process [C27].</p>
+
+    <div class="cards">
+
+    <details class="card" id="c2-asm" open><summary><h4>Context Assembler / Injector</h4><span class="chip extend">Extend</span><span class="note">L · 80–120h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Builds a scoped context slice for each agent call, tenant-isolated ("scoped context per agent call"). The chart has it reading and writing all stores and feeding "context in (scoped)" back to AI Core.</dd>
+        <dt>Azure → CIS</dt><dd>Azure Data Factory → Dev Studio Aggregate Service script (aggrConfig engine, Internal access scope), exposed as N-05. Narrowed to <b>read-only</b>; the orchestrator does all writes (D-15).</dd>
+        <dt>Existing coverage</dt><dd>Aggregate Service is a PROD Dev Studio component type [C34][C33] with engine and access-scope controls [C32]. The AI Gateway forwards the original user identity to Aggregate Service under allow-listed headers and stops cross-customer requests before they reach the model (precedent only, NDP-8790) [C31]. Workflows already pass context to Agent Nodes as variables [C3]. KB gap check: no context-assembly or slice API exists [K7].</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Extend (new aggregate on existing service) + New API N-05</dd>
+        <dt>New APIs/MCPs</dt><dd>N-05 <code>mycto-context-assembler</code>.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Slice catalogue: one definition per agent (router + 9 journey agents) listing allowed stores and fields (16–24h).</li>
+          <li>Aggregate scripts per slice reading N-06, Knowledge Service (memory, retrieval) and N-01 <code>q2c</code> (32–48h).</li>
+          <li>Field minimisation and PII redaction (hash names/emails unless the slice needs them) (8–12h).</li>
+          <li>Token budget: truncation and recency/score ranking of memory and retrieval hits (8–12h).</li>
+          <li>Unit tests plus negative cross-tenant tests for every slice (16–24h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>Callable only with the orchestrator's service key. tenantRef comes from the case record (looked up by caseId), never from the request. agentId → sliceId allow-list is checked before any read. No write paths. Agents never see store identifiers, only the slice payload.</dd>
+        <dt>Observability</dt><dd>One audit event per call: {caseId, traceId, agentId, sliceId, tenantRef, stores read, fields returned, retrieval scores, sliceHash, size, latency}. Metrics: p95 latency, empty-slice rate, denied requests.</dd>
+        <dt>Effort</dt><dd>L · 80–120h · Med. Assumes ≤10 slice definitions, the shared aggregate-service engine is enough (no dedicated engine), and Internal access scope.</dd>
+        <dt>Dependencies</dt><dd>AI Core (orchestrator is the only caller, N-01 case lookup); Governance (audit store).</dd>
+        <dt>Problems</dt><dd>P-14, P-20.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c2-tp"><summary><h4>Tenant profile &amp; tech inventory</h4><span class="chip new">New</span><span class="note">M · 48–72h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Per-tenant business profile and M365 tech inventory (users, licences, devices), built at onboarding and refreshed from Graph.</dd>
+        <dt>Azure → CIS</dt><dd>Azure Database for PostgreSQL → regional MySQL tables + Dev Studio CRUD Service, API type BACK-END (D-11).</dd>
+        <dt>Existing coverage</dt><dd>CRUD Service generates REST APIs over MySQL/Sybase tables and records an audit log automatically, queryable through log-service Data_Change [C30]. CRUD Service, MongoDB and ES Schema are PROD component types [C34]. customer-service holds the CIS customer master and profiles, but no tech inventory [K9]. Gap check: no store of end-customer M365 inventory was found in Atlassian or the KB [K9].</dd>
+        <dt>Feasibility</dt><dd>Partial. The store is simple; the tenant key depends on P-03 and the data depends on the Graph connector (R3).</dd>
+        <dt>Build type</dt><dd>New</dd>
+        <dt>New APIs/MCPs</dt><dd>N-06 <code>mycto-tenant-profile</code>.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Data model: tenant, tenant_user, licence, device, consent reference, source, refreshedAt (8–12h).</li>
+          <li>DDL through DBA + CRUD Service config, BACK-END, change log on (8–12h).</li>
+          <li>Snapshot upsert and merge with soft delete (users and seats disappear) (12–16h).</li>
+          <li>Read-only Amis page for the Ops Console (8–12h).</li>
+          <li>Tests and retention rule (12–20h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>tenantRef in every table's key. Write key held by the orchestrator only, read key by the Assembler only. Never exposed as an MCP tool (P-20). Every queryForm must carry <code>tenantRef=eq.</code>, enforced in the Assembler.</dd>
+        <dt>Observability</dt><dd>CRUD data-change log on every write [C30]; inventory freshness (age of refreshedAt) metric; diff counts per sync.</dd>
+        <dt>Effort</dt><dd>M · 48–72h · Med. Assumes a regional MySQL schema can be granted; Graph field mapping is built in Integration (R3).</dd>
+        <dt>Dependencies</dt><dd>P-03 tenant key; Integration (Graph sync); Governance (consent record); AI Core Onboarding (proposal source).</dd>
+        <dt>Problems</dt><dd>P-03, P-14, P-17, P-20.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c2-mem"><summary><h4>Long-context memory</h4><span class="chip extend">Extend</span><span class="note">M · 40–64h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Keeps conversations, transcripts and decisions so MyCTO remembers the business across sessions.</dd>
+        <dt>Azure → CIS</dt><dd>No Azure service named on the chart. Two tiers (D-13): Redis agent memory for the live conversation [C3] + Knowledge Service knowledgeId <code>mycto_memory</code> for long-term history [C27]. Any AgentForge agent uses "Facts in current thread only" memory [C36] and is not the long-term store.</dd>
+        <dt>Existing coverage</dt><dd><code>sales_ai_assistant_chat_memory</code> index with agentName, user, conversationId, message and vector fields [C35]. sales-ai-service persists chat memory to Knowledge Service (<code>AgentProxyChatMemory#save2KnowledgeService</code>) and pages it back by conversationId [K8]. file-service holds uploaded files and Knowledge Service vectorizes them by fileId [C27][K11].</dd>
+        <dt>Feasibility</dt><dd>Yes. Erasure has no API yet (P-16).</dd>
+        <dt>Build type</dt><dd>Extend</dd>
+        <dt>New APIs/MCPs</dt><dd>None. New knowledgeId contract <code>mycto_memory</code>.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Apply knowledgeId and mapping in DEV/UAT/PROD (4–8h).</li>
+          <li>Write path from the orchestrator: turns, decisions, transcript chunks (file-service → vectorize → index) (12–20h).</li>
+          <li>Decision summary written at case close (LLM via AI Gateway) (8–12h).</li>
+          <li>Retention purge schedule (depends on P-16) (8–12h).</li>
+          <li>Memory queries used by the Assembler, plus tests (8–12h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>One index; tenantRef is a mandatory keyword. Every query is built by the Assembler with the tenant filter injected server-side. Agents never query memory. Redis keys are prefixed with tenantRef + conversationId.</dd>
+        <dt>Observability</dt><dd>Embedding and summary calls in AI Gateway logs [C9]; writes per case; purge job report.</dd>
+        <dt>Effort</dt><dd>M · 40–64h · Med. Assumes Knowledge Service accepts a new knowledgeId in the US namespace.</dd>
+        <dt>Dependencies</dt><dd>Channels (transcript upload); Governance (retention, consent); AI Core router (turn capture).</dd>
+        <dt>Problems</dt><dd>P-12, P-15, P-16, P-18.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c2-ret"><summary><h4>Retrieval index</h4><span class="chip reuse">Reuse</span><span class="note">S · 16–32h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>Searchable index for grounding recommendations. Marked OPEN on the chart.</dd>
+        <dt>Azure → CIS</dt><dd>Azure AI Search → Knowledge Service (Elasticsearch kNN with reciprocal rank fusion) + Workflow Knowledge Base Node (Top K ≤ 10, score threshold) (D-12).</dd>
+        <dt>Existing coverage</dt><dd>Knowledge Services API (save, advanced retrieval, vectorize, index) and 10 registered knowledgeIds, some in PROD [C27]; Knowledge Base Node for RAG workflows [C29]; RAG Service listed as PROD on the Knowledge Platform page [C37]; AI Knowledge Base Management is a PROD component type [C34].</dd>
+        <dt>Feasibility</dt><dd>Yes for a shared corpus. OPEN resolved as a proposal: no tenant data in this index.</dd>
+        <dt>Build type</dt><dd>Reuse (configuration and content)</dd>
+        <dt>New APIs/MCPs</dt><dd>None. knowledgeId <code>mycto_offer_corpus</code>.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Apply knowledgeId (2–4h).</li>
+          <li>Curate and ingest the corpus: bundle guides, licence rules, policy, FAQs (8–16h).</li>
+          <li>Evaluation set of 20 queries; tune Top K and threshold (4–8h).</li>
+          <li>Re-index schedule (2–4h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>Contains no tenant data, so there is no cross-tenant path. Read through the Assembler (or a KB Node inside an orchestrator sub-flow) only.</dd>
+        <dt>Observability</dt><dd>Retrieval hits and scores recorded in the slice audit event; AI Gateway request logs.</dd>
+        <dt>Effort</dt><dd>S · 16–32h · Med. Assumes content owners supply the source documents.</dd>
+        <dt>Dependencies</dt><dd>AI Core Advisor &amp; Configure (main consumer); External (vendor content rights).</dd>
+        <dt>Problems</dt><dd>P-15, P-18.</dd>
+      </dl>
+    </details>
+
+    <details class="card" id="c2-q2c"><summary><h4>Q2C transaction record</h4><span class="chip extend">Extend</span><span class="note">M · 32–48h · Med</span></summary>
+      <dl class="fields">
+        <dt>What it does</dt><dd>One record per transaction: eligibility › offer › order › shipment › settlement. The chart shows Fulfilment (6 · shipment) and Billing (7 · settlement) writing it.</dd>
+        <dt>Azure → CIS</dt><dd>No Azure service named → <code>q2c</code> sub-resource of N-01 holding references to CIS records, not copies (D-14).</dd>
+        <dt>Existing coverage</dt><dd>order-service current, history and archive aggregate queries [K10][K4]; invoice-service [K6]; payment-service remittance query [K5]; tracking-service [K3]. Gap check: no Q2C timeline or case API [K7][K10].</dd>
+        <dt>Feasibility</dt><dd>Yes</dd>
+        <dt>Build type</dt><dd>Extend (on N-01)</dd>
+        <dt>New APIs/MCPs</dt><dd>N-01 extension <code>/cases/{id}/q2c</code>.</dd>
+        <dt>Work items</dt><dd><ul>
+          <li>Stage schema with references, status and timestamps (8–12h).</li>
+          <li>Write endpoint with idempotency and stage-order validation (8–12h).</li>
+          <li>Live-status resolvers for step 8 "verify &amp; report" (order, tracking, invoice, payment) (12–16h).</li>
+          <li>Tests (4–8h).</li>
+        </ul></dd>
+        <dt>Isolation design</dt><dd>Fulfilment and Billing return proposals; the orchestrator writes. Reads go through the Assembler or the Ops Console only. tenantRef comes from the case.</dd>
+        <dt>Observability</dt><dd>Each stage write is an audit event carrying the source-system reference; stage dwell-time metrics; alert when the invoice differs from the approved offer hash.</dd>
+        <dt>Effort</dt><dd>M · 32–48h · Med. Assumes N-01 is built in AI Core.</dd>
+        <dt>Dependencies</dt><dd>AI Core (N-01, Fulfilment, Billing); Integration adapters; Governance (audit).</dd>
+        <dt>Problems</dt><dd>P-19.</dd>
+      </dl>
+    </details>
+    </div>
+
+    <div id="r2-sec" class="sub">
+      <h3>Security: what must be built (Context Engine)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Requirement</th><th>CIS mechanism</th><th>Build item</th><th class="num">Hours</th></tr></thead>
+        <tbody>
+          <tr><td>Per-tenant data isolation</td><td>None native: CIS isolates by company namespace [C27][C28]. Built here: tenantRef on every record, filter injected by the Assembler.</td><td>Shared tenant-filter helper for aggregate scripts; cross-tenant negative tests per slice and per store</td><td class="num">8–12</td></tr>
+          <tr><td>Least privilege</td><td>CRUD Service BACK-END API type [C30]; Aggregate Internal access scope [C32]</td><td>N-05, N-06 and N-01 <code>q2c</code> callable by service key only; none registered in MCP Gateway</td><td class="num">4–6</td></tr>
+          <tr><td>No direct agent store access</td><td>Agents get slices as workflow variables [C3]</td><td>CI check: no Skill or MCP tool targets knowledge-service, N-06 or <code>q2c</code></td><td class="num">2–4</td></tr>
+          <tr><td>Scoped context slices</td><td>N-05 slice allow-list</td><td>Allow-list review and approval step for each new slice</td><td class="num">2–4</td></tr>
+          <tr><td>Separate identities</td><td>Service keys; AI Gateway client per caller (D-06)</td><td>Separate keys for orchestrator (write) and Assembler (read); Assembler's own AI Gateway client for embedding calls</td><td class="num">2–4</td></tr>
+          <tr><td>Retention and erasure</td><td>CRUD delete; Redis TTL; Knowledge Service has no delete API (P-16)</td><td>Erase-by-tenantRef job across MySQL, Redis and <code>mycto_memory</code></td><td class="num">6–8</td></tr>
+          <tr><td></td><td></td><td>Subtotal</td><td class="num">24–38</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub">
+      <h3>Traceability / observability (Context Engine)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Concern</th><th>Design</th><th>Where it lands in CIS</th></tr></thead>
+        <tbody>
+          <tr><td>Correlation</td><td>caseId and workflow traceId passed in N-05 request headers; aggregate script logs under the same traceId.</td><td>log-service <code>/api/traces/{traceId}</code> [C19]</td></tr>
+          <tr><td>Slice audit / replay</td><td>One event per slice read {caseId, agentId, sliceId, tenantRef, stores, fields, retrieval scores, sliceHash}. The slice payload is kept with the event, so a reviewer sees exactly what the agent saw when it made a decision.</td><td>Audit store (Governance, R5)</td></tr>
+          <tr><td>Data changes</td><td>Every profile and inventory write is captured automatically; memory writes log docId + caseId; <code>q2c</code> writes are N-01 transitions.</td><td>CRUD Service change log via log-service Data_Change [C30]; N-01 audit events</td></tr>
+          <tr><td>LLM / embedding calls</td><td>Embedding and summary calls under the Assembler's own client.</td><td>AI Gateway logs [C9]</td></tr>
+          <tr><td>Metrics</td><td>Assembler p95 latency, slice size, empty-slice rate, cross-tenant denials (0 outside tests), inventory age, memory size per tenant, purge backlog.</td><td>Grafana / VictoriaMetrics [C20]</td></tr>
+          <tr><td>Alerts</td><td>Any cross-tenant denial in PROD; inventory older than SLA; purge job failure; aggregate script error rate.</td><td>Alert Center [C9]; Dev Studio alert mail [C18]</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Build items: slice audit event and payload snapshot 8–12h; dashboards and alerts 8–12h; freshness and purge monitors 4–8h (20–32h). With security: 44–70h.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Citations (Context Engine)</h3>
+      <ol class="cites">
+        <li id="C27">[C27] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=532946059">RAG Services / Knowledge Services</a>: knowledge API (save, advanced retrieval, vectorize, index), knowledge list, index naming, embedding models</li>
+        <li id="C28">[C28] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=554923079">039 Mongo Database</a>: regional database naming per company</li>
+        <li id="C29">[C29] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=743016557">Knowledge Base Node</a>: Top K, score threshold, "currently queries UAT knowledge data"</li>
+        <li id="C30">[C30] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=247743368">004 CRUD Service</a>: generated REST, MySQL/Sybase, automatic audit log, queryForm expressions, BACK-END API type</li>
+        <li id="C31">[C31] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=806195424">NDP-8790: Production Deployment Statement</a> (precedent only): identity-aware customer-data-access AGGREGATE rule</li>
+        <li id="C32">[C32] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=641398519">11 Aggregate Multi Engine</a>: aggregate engines, Internal/External/Multi access scope</li>
+        <li id="C33">[C33] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=457166818">10 Aggregate Service</a>: component creation</li>
+        <li id="C34">[C34] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=403713110">03 Component</a>: Dev Studio component types and status (Aggregate, CRUD, MongoDB, ES Schema, AI Knowledge Base Management)</li>
+        <li id="C35">[C35] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=559495138">knowledge No.10011 sales_ai_assistant_chat_memory</a>: memory index mapping (precedent)</li>
+        <li id="C36">[C36] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=793512798">005 Devops - AgentForge User Guide</a>: agent memory "Facts in current thread only"</li>
+        <li id="C37">[C37] <a href="https://confluence.synnex.com/pages/viewpage.action?pageId=782643914">Knowledge Platform</a>: Graph, RAG and KB service status</li>
+        <li id="K8">[K8] CIS API KB · sales-ai-service · <code>GET /public/api/chat/history/{conversationId}</code>: chat memory persisted in Knowledge Service (precedent)</li>
+        <li id="K9">[K9] CIS API KB · customer-service API list and search "Microsoft 365 tenant licence subscription seats inventory": customer master only, no tech-inventory store. Not found in Atlassian/KB.</li>
+        <li id="K10">[K10] CIS API KB · order-service · current / history / archive order aggregate queries; no Q2C timeline API</li>
+        <li id="K11">[K11] CIS API KB · file-service (resolved; fileId storage used by Knowledge Service vectorize)</li>
+        <li id="K12">[K12] CIS API KB · knowledge-service: no documented APIs in the KB; search for knowledge delete / purge found none. Not found in Atlassian/KB.</li>
+      </ol>
+    </div>
+  </div>
+</details>
+<!-- ===== END REGION 2 ===== -->
+<details class="region" id="r3"><summary><h3>3 · Integration</h3><span class="note">Not started · user picks the next region</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
 <details class="region" id="r4"><summary><h3>4 · Channels</h3><span class="note">Not started</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
 <details class="region" id="r5"><summary><h3>5 · Governance</h3><span class="note">Not started</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
 <details class="region" id="r6"><summary><h3>6 · External</h3><span class="note">Not started</span></summary><div class="region-body"><p class="note">Not assessed yet.</p></div></details>
@@ -529,12 +756,16 @@ button{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:6px;border:1
 <!-- ===================== 6. CROSS-REGION DEPENDENCIES ===================== -->
 <section id="deps">
   <span class="eyebrow">Cross-region dependencies</span>
-  <h2>What AI Core needs from other regions</h2>
+  <h2>Dependencies between regions</h2>
   <div class="tbl"><table>
     <thead><tr><th>From</th><th>To</th><th>Dependency</th><th>Chart connector</th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td>AI Core · Orchestrator, all agents</td><td>Context Engine</td><td>Context Assembler slice contract per agent; tenant profile and inventory; long-context memory for router</td><td>Orchestrator ⇢ Context Assembler; Context Assembler ⇢ AI Core</td><td>Open (R2)</td></tr>
-      <tr><td>AI Core · Fulfilment, Billing</td><td>Context Engine</td><td>Q2C record writes: shipment (6), settlement (7), verify &amp; write back (8)</td><td>6 · shipment; 7 · settlement</td><td>Open (R2)</td></tr>
+      <tr><td>AI Core · Orchestrator, all agents</td><td>Context Engine</td><td>Context Assembler slice contract per agent; tenant profile and inventory; long-context memory for router</td><td>Orchestrator ⇢ Context Assembler; Context Assembler ⇢ AI Core</td><td>Contract defined in R2 (N-05, D-15)</td></tr>
+      <tr><td>AI Core · Fulfilment, Billing</td><td>Context Engine</td><td>Q2C record writes: shipment (6), settlement (7), verify &amp; write back (8)</td><td>6 · shipment; 7 · settlement</td><td>Contract defined in R2 (N-01 <code>q2c</code>, re-routed via orchestrator, D-14)</td></tr>
+      <tr><td>Context Engine · Tenant profile</td><td>Integration</td><td>MS Graph inventory sync (users, licences, devices) feeding N-06 upserts; refresh cadence (P-17)</td><td>– (implied by Onboarding / Graph)</td><td>Open (R3)</td></tr>
+      <tr><td>Context Engine · Q2C record</td><td>Integration / External</td><td>Vendor and commerce shipment and billing status reaching the orchestrator through adapters</td><td>6 · shipment; 7 · settlement</td><td>Open (R3, R6)</td></tr>
+      <tr><td>Context Engine · Memory</td><td>Channels</td><td>Web-portal transcript upload → file-service fileId → Knowledge Service vectorize into <code>mycto_memory</code></td><td>2 · requests, transcript</td><td>Open (R4)</td></tr>
+      <tr><td>Context Engine · all stores</td><td>Governance</td><td>Consent ID on profile; retention and erasure policy (P-12, P-16); audit store for slice-read events; security review of tenant-filter enforcement (P-14)</td><td>Governance row</td><td>Open (R5)</td></tr>
       <tr><td>AI Core · Journey agents</td><td>Integration</td><td>MS Graph / Entra / Intune connector tools (read inventory, provision)</td><td>1/6 · provision</td><td>Open (R3)</td></tr>
       <tr><td>AI Core · Quote &amp; Order</td><td>Integration</td><td>TD SYNNEX commerce adapter; N-03 MCP tool registration</td><td>5 · quote &amp; order</td><td>Open (R3)</td></tr>
       <tr><td>AI Core · Router</td><td>Channels</td><td>Teams app messages; web portal requests and transcript upload</td><td>messages; 2 · requests, transcript</td><td>Open (R4)</td></tr>

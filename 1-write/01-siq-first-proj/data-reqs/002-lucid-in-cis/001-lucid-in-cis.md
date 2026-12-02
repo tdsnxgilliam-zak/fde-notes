@@ -23,13 +23,13 @@ The chart is the build diagram for the first FDE project: capturing MicroSMB thr
 ## 2. Inputs & sources
 ---
 
-| Input | Location |
-|---|---|
-| Aspirational chart (page 1, "Architecture") | https://lucid.app/lucidchart/042d477d-7b02-4a31-b08b-3d137e2e63ee/edit |
-| Target page for the CIS chart | Same doc, **page 2 "1.1 - MVP in CIS"** (currently empty) |
-| Chart summary | `../001-lucid-chart.md` |
-| Business context | `../../problem-definition/004-business-case-brief.md`, `../../intake/006-post-reyna-intake-planning.md` |
-| Ecosystem inventory (MCPs/APIs/etc.) | `../../../../0-read/tech/api-mcp/TD Synnex Partner API and MCP Capabilities.pdf` (read it with the Read tool, `pages` param, max 20 pages per call; it may be redundant/noisy) |
+| Input                                       | Location                                                                                                                                                                       |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Aspirational chart (page 1, "Architecture") | https://lucid.app/lucidchart/042d477d-7b02-4a31-b08b-3d137e2e63ee/edit                                                                                                         |
+| Target page for the CIS chart               | Same doc, **page 2 "1.1 - MVP in CIS"** (currently empty)                                                                                                                      |
+| Chart summary                               | `../001-lucid-chart.md`                                                                                                                                                        |
+| Business context                            | `../../problem-definition/004-business-case-brief.md`, `../../intake/006-post-reyna-intake-planning.md`                                                                        |
+| Ecosystem inventory (MCPs/APIs/etc.)        | `../../../../0-read/tech/api-mcp/TD Synnex Partner API and MCP Capabilities.pdf` (read it with the Read tool, `pages` param, max 20 pages per call; it may be redundant/noisy) |
 
 **Source priority (strict):**
 1. **Atlassian MCP** (Confluence + Jira) is the primary source for anything about the current CIS ecosystem, Dev Studio capabilities and existing builds. Search it first for every component.

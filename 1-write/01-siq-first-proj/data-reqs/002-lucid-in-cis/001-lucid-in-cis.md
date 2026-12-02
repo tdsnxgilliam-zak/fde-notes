@@ -57,14 +57,14 @@ If the PDF can't be read, carry on with sources 1 and 2 and note that in the run
 ---
 Shaded regions, one per run:
 
-| # | Region | Status |
-|---|---|---|
-| 1 | AI Core (MyCTO router, Workflow Orchestrator, 9 journey agents, LLM) | ☑ |
-| 2 | Context Engine (tenant profile & inventory, long-context memory, retrieval index, Q2C record, Context Assembler) | ☑ |
-| 3 | Integration | ☑ |
-| 4 | Channels | ☑ |
-| 5 | Governance (this run also consolidates the security items from every earlier region) | ☑ |
-| 6 | External (contracts/adapters to external systems only, not the external systems themselves) | ☑ |
+| #   | Region                                                                                                           | Status |
+| --- | ---------------------------------------------------------------------------------------------------------------- | ------ |
+| 1   | AI Core (MyCTO router, Workflow Orchestrator, 9 journey agents, LLM)                                             | ☑      |
+| 2   | Context Engine (tenant profile & inventory, long-context memory, retrieval index, Q2C record, Context Assembler) | ☑      |
+| 3   | Integration                                                                                                      | ☑      |
+| 4   | Channels                                                                                                         | ☑      |
+| 5   | Governance (this run also consolidates the security items from every earlier region)                             | ☑      |
+| 6   | External (contracts/adapters to external systems only, not the external systems themselves)                      | ☑      |
 
 Run 1 = **AI Core**. Run 2 = **Context Engine**. After that, the user names the next region. Tick the box when a region is done.
 

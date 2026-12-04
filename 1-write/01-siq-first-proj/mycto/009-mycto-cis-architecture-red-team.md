@@ -8,7 +8,7 @@ updated: 2026-12-04
 
 # MyCTO CIS build assessment · architecture red team
 
-The [build validation and ownership review](011-mycto-cis-build-validation-and-ownership.md) follows this evidence review with a component-by-component reuse decision, a platform responsibility matrix and a scoped pilot estimate.
+The build validation assigns each component and cross-region allowance to reusable CIS capability work or MyCTO-specific implementation. It estimates about **55% Architecture-led / 45% MyCTO-specific** for the full December 1 scope. [Capabilities to standardize across AI projects](011-mycto-cis-build-validation-and-ownership.md#capabilities-to-standardize-with-mycto), [Component hours and ownership](011-mycto-cis-build-validation-and-ownership.md#full-scope-ownership-allocation)
 
 **Review posture.** CIS has documented workflow, identity, commerce and AI primitives. The assessment supports a focused integration spike. Production feasibility for either complete journey depends on proving the buying account and owner identity, the customer boundary at the actual service identities, safe recovery after writes, and an acceptable pilot scope. Treat the 1,848–2,902h roll-up as a draft estimate for the December 1 scope.
 

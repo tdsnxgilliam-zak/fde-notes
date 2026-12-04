@@ -10,7 +10,9 @@ updated: 2026-12-04
 
 # MyCTO in CIS: deep red team of the design logic
 
-**Scope.** This note attacks the reasoning in [[001-mycto-cis-build-assessment|the CIS build assessment]] (artifact v6, 2026-12-01) and in [the brief that produced it](../data-reqs/002-lucid-in-cis/001-lucid-in-cis.md), with the [chart summary](../data-reqs/001-lucid-chart.md), [[002-mycto-cis-executive-summary|executive summary]] and [[003-mycto-venture-owner-review-2026-12-04|Dec 4 venture-owner review]] as context. It complements [[009-mycto-cis-architecture-red-team]]. That note lists the evidence each component owes. This one looks for places where the design contradicts itself, where a control fails to protect against the threat it names, and where a decision quietly depends on one that is still open.
+The build validation maps the findings below to reusable CIS standards and to MyCTO-specific implementation. Use it to see which architecture team owns each shared control and how the original build effort is allocated. [Finding-to-capability map](011-mycto-cis-build-validation-and-ownership.md#cross-check-against-the-design-logic-findings), [Component hours and ownership](011-mycto-cis-build-validation-and-ownership.md#full-scope-ownership-allocation)
+
+**Scope.** This note attacks the reasoning in [[001-mycto-cis-build-assessment|the CIS build assessment]] (artifact v6, 2026-12-01) and in [the brief that produced it](../data-reqs/002-lucid-in-cis/001-lucid-in-cis.md), with the [chart summary](../data-reqs/001-lucid-chart.md), [[002-mycto-cis-executive-summary|executive summary]] and [[003-mycto-venture-owner-review-2026-12-04|Dec 4 venture-owner review]] as context. It complements [[009-mycto-cis-architecture-red-team]]. That note lists the evidence each component owes. This one tests whether the assessment itself holds up on three axes: security, fraud and the logic of its decisions. It looks for places where the design contradicts itself, where a control fails to protect against the threat it names, and where a decision quietly depends on one that is still open. It also lists every new service the design needs, the teams each involves, and which services belong in a shared CIS foundation for other AI projects.
 
 **How to read it.** Each finding has an ID (RT-nn), a severity, the decisions or problems it touches (D-/P-/N- IDs from the assessment), the failure it allows, and the question to put to the architecture team. A finding marked *(verify)* rests on general platform knowledge (Microsoft, card processing, email security), not on a CIS source. Confirm it before you rely on it.
 
@@ -28,6 +30,121 @@ updated: 2026-12-04
 4. **Direct, card-funded laptop sales to self-signed-up businesses bring fraud, KYC and denied-party exposure. Distribution does not carry that exposure today, and the design has no control for it** (RT-07). None of the 47 problems or the security register mentions it.
 5. **After the known cuts, neither journey matches its drawing.** Sam's signal and sign-off lack an input, and NCE timing *(verify)* delays the savings to renewal. Maria's journey becomes a typed request feeding a quote-and-order flow. Review the architecture for the journeys that will actually ship (RT-11, RT-12).
 6. **The executive summary says the build is "held back by business decisions, not technology."** RT-01, -03, -05, -07, -13 and -14 are design gaps, not business decisions. That framing should change before the summary goes to anyone else.
+7. **Most of the build is a shared foundation, not a MyCTO feature.** Of the 32 components to extend or build, 21 (66%, about 75% of component hours) should be shared CIS services that other AI projects use: the case and approval engine, scoped context, memory with erasure, safe commerce writes, consent, audit, isolation, guardrails and fraud screening. Another 8 (25%) could be reused by commerce or Microsoft 365 projects. Only 3 (9%) are MyCTO-specific. The assessment scopes and estimates all of it as MyCTO work (RT-24).
+
+---
+
+## Foundational services and teams
+
+Most of the design is foundational architecture for customer-facing AI on CIS, not MyCTO product code. Of the 32 components the assessment marks Extend or New, 21 should be built once as shared CIS services, 8 could be reused by related projects, and 3 are MyCTO-specific.
+
+| Reuse class | Components | Share of components | Component hours | Share of hours |
+|---|---|---|---|---|
+| Should share: every customer-facing AI project needs it | 21 | 66% | 1,124–1,732h | 74–75% |
+| Could share: useful to commerce or M365 projects, shaped by MyCTO's domain | 8 | 25% | 266–426h | ~18% |
+| MyCTO-specific | 3 | 9% | 112–184h | ~8% |
+| **Extend or build, total** | **32** | **100%** | **1,502–2,342h** | |
+
+Together, 29 of 32 components (91%) could or should serve other projects. The hours are the assessment's own card estimates. The other 346–560h of the 1,848–2,902h total (Reuse cards, deferred gaps, N-03, region-wide security and observability) are outside this count, and most of that is platform work too.
+
+### RT-24 · High · The assessment scopes shared foundations as MyCTO work
+- Every card is estimated, owned and sequenced as MyCTO work. Built that way, the case engine, consent registry, audit, approval links and safe commerce writes become shadow platforms that the next AI project copies or works around.
+- Duplication is already happening. LEAP built its own emailed approval link and an external app outside the P1 standard. Digital Bridge exposes order writes over MCP, and 12 of its 53 tools had no working happy path in the Sept 2 UAT baseline. The Flagship agent has its own approval quote card and memory. sales-ai-service persists its own chat memory. AR has its own matching work (NDP-7491).
+- Making a service shared raises the bar. A flaw in a shared approval, isolation or memory service reaches every project that uses it, so RT-01, RT-03, RT-05 and RT-13 become platform findings, not MyCTO ones.
+- **Ask:** Name a platform owner for each Should-share service before the build starts. Split the estimate into platform hours, estimated by the owning team, and MyCTO hours. Give shared services versioned contracts, multi-project isolation and their own SLAs.
+
+### New services the design needs
+The assessment introduces 11 new services (N-01 to N-11). This review adds 7 more that its findings require. Of the 18, 16 should be shared and 2 could be shared.
+
+| Service | What it does | Reuse | Lead team | Also involved |
+|---|---|---|---|---|
+| N-01 `mycto-case-service`, extended with per-operation grants (RT-03) | Case state, approval gates, approved action plan, idempotency | Should share | Dev Studio Workflow / BPM platform | Security, Finance (gate policy), MyCTO pod |
+| N-02 event contracts | Resume long waits; integration-failed and manual-completed events | Should share | Dev Studio Events | N-07 and N-08 owners |
+| N-03 `mycto_mcp_server` | Read-only tools per agent | Could share, once customer-record tools move behind N-05 (RT-01) | MCP Gateway team | AI Gateway, Digital Bridge (tool precedent) |
+| N-04 `remittance-match` | Match cash to invoices | Should share; belongs with AR, extending NDP-7491 | Finance / AR, FinOps | MyCTO pod |
+| N-05 context assembler | Scoped, tenant-filtered context slices with provenance (RT-13) | Should share | AI platform (AI Gateway, Agent Builder) with Dev Studio Aggregate | Security, Privacy |
+| N-06 tenant profile and inventory | Customer M365 profile, users, licences, devices | Could share | MyCTO pod with DBA | Digital Bridge / Stellr |
+| N-07 M365 connector | GDAP lifecycle, inventory, verified tenant changes | Should share | API Service team (outbound routes), Digital Bridge / Stellr | Security (GDAP template), Microsoft partner programme |
+| N-08 commerce adapter | Idempotent quote and order across CPO and Stellr, read-back, unknown-outcome handling | Should share | acpop-service (CPO) owners, Digital Bridge / Stellr | Finance, Tax, Payments |
+| N-09 consent registry | Consent per purpose; revocation reaches every use | Should share | Legal / Privacy (policy), Dev Studio CRUD (build) | Security |
+| N-10 audit service | Tamper-evident timeline of agent decisions | Should share | log-service / observability platform | Security, Legal (retention) |
+| N-11 channel BFF | One authenticated backend for customer channels; standard for external AI apps (P-42) | Should share | CIS Architecture, IT Service API team (login-portal / GSSO) | Notification Center |
+| Risk and fraud screening (RT-07) | Address check, 3-D Secure, velocity, business verification, denied-party screening | Should share | Risk / Compliance (team to be named), Payments | Finance, Customer Master |
+| End-customer identity type (P-30, RT-05) | Owner and operator accounts independent of the customer's M365, with strong step-up | Should share | IT Service API team (login-portal / GSSO) | Security |
+| Approval link service (RT-05, RT-18) | Scanner-safe links; decisions only from authenticated sessions | Should share | Notification Center, login-portal | Security |
+| Payment adapter (D-38, RT-10) | Tokenize, authorize, void, capture, refund for end customers | Should share | Payments (credit-cc, FirstData) | Finance, Tax, PCI |
+| Claims validator and provenance (D-28, RT-13) | Checks agent facts against system-of-record sources | Should share | AI Gateway team | MyCTO pod |
+| Knowledge Service purge API (P-16) | Per-subject erasure across documents and vectors | Should share | Knowledge Service team | Legal / Privacy |
+| Graph outbound routes (P-23, P-26) | Devices, per-user activity, `subscribedSkus` | Should share | API Service team | Security (GDAP roles) |
+
+### Component reuse map
+Every component the assessment marks Extend or New, classified by whether other projects could or should use it.
+
+| Region | Component | Build | Hours | Reuse | Why, and who else needs it |
+|---|---|---|---|---|---|
+| AI Core | Workflow Orchestrator | Extend | 116–168 | Should share | Case, gate and grant engine is generic; only the two journey flows are MyCTO's |
+| AI Core | Transact | Extend | 16–24 | Should share | Gated, deterministic write step for any agent that commits money |
+| AI Core | Billing & Settlement | Extend | 40–64 | Should share | Matching belongs with AR (NDP-7491), not one product |
+| AI Core | Exception Resolution | Extend | 40–64 | Should share | Unknown-outcome reconciliation and human escalation for any agent |
+| AI Core | Onboarding & Discovery | Extend | 24–40 | Could share | M365 discovery and GDAP onboarding for any managed-services offer |
+| AI Core | Eligibility & Credit | Extend | 24–40 | Could share | Rail-dependent eligibility for direct end customers |
+| AI Core | Quote & Order Validation | Extend | 32–56 | Could share | Flagship and PartnerFirst run the same margin and completeness checks |
+| AI Core | Fulfilment Tracking | Extend | 16–32 | Could share | Order, shipment and drop-ship status; PartnerFirst tracking bot |
+| AI Core | MyCTO Agent (router) | Extend | 40–64 | MyCTO-specific | Intent taxonomy and prompts; the routing pattern already exists |
+| AI Core | Proactive Monitor | Extend | 32–56 | MyCTO-specific | Seat and hiring signals; the scheduler already exists |
+| AI Core | Advisor & Configure | Extend | 40–64 | MyCTO-specific | Bundle rules |
+| Context Engine | Context Assembler | Extend | 80–120 | Should share | Every agent needs scoped, tenant-filtered context |
+| Context Engine | Long-context memory | Extend | 40–64 | Should share | Tenant-scoped memory with retention and erasure; sales-ai-service built its own |
+| Context Engine | Tenant profile & inventory | New | 48–72 | Could share | M365 inventory for Digital Bridge and managed services |
+| Context Engine | Q2C record | Extend | 32–48 | Could share | Quote-to-cash lineage across rails for commerce agents |
+| Integration | Graph / Entra / Intune connector | Extend | 112–176 | Should share | GDAP lifecycle and verified M365 changes |
+| Integration | Commerce adapter | Extend | 96–156 | Should share | Safe order writes; Digital Bridge MCP writes failed in UAT |
+| Integration | Manual fulfilment fallback | Extend | 40–64 | Should share | Human takeover with reconciliation |
+| Channels | Web portal | New | 96–148 | Should share | Channel BFF and approval page as the standard for external AI apps; LEAP built a one-off |
+| Channels | Email / push | Extend | 36–56 | Should share | Secure approval links; LEAP uses the same pattern |
+| Channels | Ops / Specialist Console | Extend | 52–78 | Should share | Case timeline and replay for any agent |
+| Channels | Teams app | Extend | 68–104 | Could share | Customer-tenant Teams distribution, if any project needs it |
+| Governance | Identity & SSO | Extend | 34–54 | Should share | End-customer account type and step-up (P-30) |
+| Governance | Consent & least privilege | New | 48–72 | Should share | No consent store exists in CIS |
+| Governance | Tenant isolation | Extend | 28–42 | Should share | `tenantGuard` and the cross-tenant test suite |
+| Governance | Policy & approvals | Extend | 40–60 | Should share | Gate catalogue, thresholds, approver rules |
+| Governance | Audit log | New | 56–80 | Should share | No single agent-decision timeline exists |
+| Governance | Monitor / observability | Extend | 26–42 | Should share | Agent SLOs, runbooks, incident hand-off |
+| Governance | AI guardrails | Extend | 40–62 | Should share | Claims validator and provenance; no groundedness check exists |
+| External | Customer M365 tenant | Extend | 28–42 | Should share | Security-approved GDAP role template and offboarding |
+| External | Commerce & billing | Extend | 60–96 | Should share | Payment, fraud and tax for direct end customers |
+| External | Vendors & distribution | Extend | 22–34 | Could share | Resale-rights allow-list |
+
+### Teams involved
+About 25 teams and functions touch this build, roughly twice the 12 named on the assessment's cards. Team names follow the assessment's sources. Risk / Compliance and the Microsoft partner programme team were not named in any source and need owners.
+
+| Team | Owns or decides | Services and findings |
+|---|---|---|
+| Dev Studio platform (Workflow / BPM, Events, Aggregate, CRUD, DBA) | Case engine, events, aggregate endpoints, data stores | N-01, N-02, N-05, N-06, N-09 |
+| AI Gateway team | Model access, guardrails, claims validator, prompt-log access | N-05, validator, P-04, P-37 |
+| MCP Gateway team | Tool registration, per-agent clients | N-03, P-04 |
+| Agent Builder / AgentForge platform | Agent runtime and tenant | All agents, P-05 |
+| Knowledge Service team | Memory index, retrieval, purge API | Memory, P-15, P-16 |
+| API Service team | Graph outbound routes, Vault access from aggregates | N-07, P-23, P-26, P-36 |
+| Digital Bridge / Stellr owners | Microsoft tenant APIs, GDAP, subscriptions, tool reliability | N-07, N-08, P-22 |
+| acpop-service (CPO) owners | Quote creation and conversion | N-08 |
+| Customer Master (customer-service) | Account model and end-customer records | P-03, P-21, RT-01 |
+| IT Service API team (login-portal / GSSO) | End-customer identity, step-up, approval sessions | Identity, N-11, RT-05 |
+| Notification Center owners | Approval and status messages, sender identity | Email, P-40, RT-18 |
+| AMIS / Human Task owners | Internal work queues and console pages | Ops Console, manual fallback, RT-04 |
+| log-service, Alert Center, Ops Center | Traces, alerts, audit store | N-10, Monitor |
+| CIS Vault | Secrets per service | All adapters |
+| Payments (credit-cc, FirstData) | Tokenization, authorization, capture, refunds | Payment adapter, RT-10 |
+| Tax (tax-service) | Tax on offers | N-08 |
+| Finance: AR, Credit, FinOps | Gate thresholds, remittance, credit policy | N-04, policy, RT-08, RT-09 |
+| Risk / Compliance (to be named) | Fraud, KYC, denied-party screening | RT-07 |
+| Security | Threat model, GDAP role template, pen test, incident route | All |
+| Legal / Privacy | Consent purposes, retention, transcripts, LLM processing | N-09, N-10, memory, RT-16, RT-19 |
+| Vendor Management | Resale rights | Vendors, P-44 |
+| Microsoft partner programme (to be named) | CSP model, GDAP, Teams distribution | P-21, RT-17, RT-22 |
+| TD SYNNEX Services, C&I | 24x7 security incidents, on-site work, device enrollment | P-27, P-34, P-46 |
+| CIS Architecture | Platform ownership, external-app standard | N-11, P-42, RT-24 |
+| Venture team and MyCTO pod | Scope, journeys, the MyCTO-specific parts | RT-11, RT-12, RT-23 |
 
 ---
 
@@ -222,10 +339,10 @@ The design has one invariant: "authorised amount must equal the approved offer t
 
 ## F · The estimate and how it's framed
 
-- **E-1 · "Only 4 new" counts chart boxes, not build units.** The roll-up shows 4 New against 28 Extend. It also introduces **11 new APIs or services**: the case service, events, the MCP server, remittance matching, the assembler, the tenant profile, the M365 connector, the commerce adapter, consent, audit and the BFF. Those 11 are the system's load-bearing parts. The executive line "most of it extends platform pieces that already exist" understates the new build.
+- **E-1 · "Only 4 new" counts chart boxes, not build units.** The roll-up shows 4 New against 28 Extend. It also introduces **11 new APIs or services**: the case service, events, the MCP server, remittance matching, the assembler, the tenant profile, the M365 connector, the commerce adapter, consent, audit and the BFF. Those 11 are the system's load-bearing parts. The executive line "most of it extends platform pieces that already exist" understates the new build. Report the 18 new services (see Foundational services and teams) and split hours into platform and MyCTO.
 - **E-2 · Known exclusions.** N-04's own build ("Excludes building N-04 itself"). Fixes from the pen test beyond the 12–20h allowance. Platform approval lead times. Ops and AR staffing. Teams store or app registration (RT-17). Fraud and KYC (RT-07). Legal and privacy work. End-to-end integration and UAT cycles across regions. Project management. Run cost.
 - **E-3 · The ranges assume perfect correlation and no contingency.** Every card's minimum is summed with every other minimum, and the same for maximums. The critical-path components are the low-confidence ones: Orchestrator (Low–Med), Graph connector (Med–Low), commerce adapter (Med–Low) and Billing (Low). The range does not reflect that.
-- **E-4 · "Extend" hides cross-team dependency.** By count, the work depends on at least 12 owning teams: AI Gateway, MCP Gateway, Knowledge Service, Digital Bridge/Stellr, API Service (outbound routes), login-portal/GSSO, Notification Center, Dev Studio platform/DBA, credit-cc/FirstData, tax-service, Finance/AR and AMIS. Each needs capacity and approval, which the hours don't count. The figure of 1.2–1.8 engineer-years implies about 1,600 productive hours a year and no coordination time.
+- **E-4 · "Extend" hides cross-team dependency.** The work touches about 25 teams and functions (see Teams involved), roughly twice the 12 named on the cards. Each needs capacity and approval, which the hours don't count. The figure of 1.2–1.8 engineer-years implies about 1,600 productive hours a year and no coordination time.
 - **E-5 · Who produced the estimate.** A document-reading agent estimated every card. No owning team has validated the numbers, so the confidence labels are uncalibrated. Have the owning teams re-estimate the five largest cards.
 - **E-6 · Scope drift since the estimate.** The estimate is priced for the journeys as drawn. Since Dec 1: Teams may be dropped; Google is proposed for tier 1; HRIS is a new candidate; transcripts are in doubt. Bring two numbers: the cost of the reduced pilot (RT-11, RT-12) and the cost of the drawn MVP.
 
@@ -272,3 +389,4 @@ These parts of the design are sound and worth defending in review:
 | 10 | Teams in or out of the pilot? If in, who owns the multi-tenant app registration and store validation? | RT-17 | Venture + Digital Bridge |
 | 11 | Is transcript ingest legally viable at all, and is persistent personal memory deferred until erasure exists? | RT-19, RT-21, P-16 | Legal/Privacy |
 | 12 | What are the pilot and year-one volumes, and the target cost to serve per order? | RT-23, E-1–E-6 | Venture + Finance |
+| 13 | Which platform team owns each of the 21 Should-share components and 16 Should-share services, and do their estimates replace MyCTO's? | RT-24, E-1, E-4 | CIS Architecture + platform team leads |

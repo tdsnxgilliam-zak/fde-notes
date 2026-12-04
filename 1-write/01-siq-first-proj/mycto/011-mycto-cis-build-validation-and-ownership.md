@@ -12,6 +12,8 @@ updated: 2026-12-04
 
 The published **1,848–2,902h** adds up for the December 1 assessment. It combines a feature-rich scope, reuse of existing primitives, application deliverables, and platform dependencies that still lack delivery estimates. For a proposed narrower controlled pilot, the work breakdown below gives **688–1,112h of MyCTO implementation** and **112–208h of platform/service-owner validation**. These are low-confidence planning allowances based on the specified scope. Shared platform implementation, business decisions and calendar lead times need their own estimates. [Original build assessment](001-mycto-cis-build-assessment.md), [Six-region evidence review](009-mycto-cis-architecture-red-team.md)
 
+**Ownership recommendation for the full December 1 scope.** Allocate **about 55% to Architecture-led reusable capabilities and 45% to MyCTO-specific implementation**. This is a planning allocation of the original hours, with a component-level calculation and a standalone capability backlog below. Architecture should deliver the first supported version with MyCTO as its proving use case. Existing CIS service teams should own durable changes to their domain APIs. [Ownership calculation](#full-scope-ownership-allocation), [Capabilities to standardize with MyCTO](#capabilities-to-standardize-with-mycto)
+
 ## How to interpret reuse
 
 - **Configure** means the existing owned component provides the runtime capability. MyCTO still has to request access, supply configuration and verify it in the target environment.
@@ -132,6 +134,128 @@ Architecture is accountable for the cross-service design decisions and evidence 
 | N-09 consent | **Pod-owned new purpose and workflow records**, with a Privacy-approved processing contract. Central source owners remain authoritative for provider grants. Establish a second consumer or a policy mandate before commissioning a standalone shared consent product. |
 | N-10 audit | **Pod-owned domain evidence and view** on approved facilities. Platform/Security own central access, retention and integrity. Create a new shared evidence service only if the current facilities cannot satisfy the agreed contract. |
 | N-11 channel BFF | **Pod-owned new portal boundary.** Reuse approved ingress, sign-in and notification facilities. Make session-to-case authorization explicit and consistent. |
+
+## Capabilities to standardize with MyCTO
+
+Architecture is accountable for shipping the contract, reference implementation or supported configuration, conformance suite, release documentation and named operator. Use an existing CIS service when its implementation passes the acceptance test, and have its owner close gaps. Where a new shared implementation is necessary, commission the smallest product-independent version using MyCTO as the first integration. Keep application language, product rules and provider-specific business choices in the use case. A capability earns the “shared” label when another internal AI project can adopt it with its own identities and policy configuration, without copying MyCTO data, code paths or business rules.
+
+| ID | Reusable capability and what Architecture should deliver | First MyCTO proof and what other AI projects inherit | Delivery owner |
+|---|---|---|---|
+| **A1** | **Tenant, actor and workload authorization.** Standard subject and tenant claims, resource-to-tenant binding, delegated authority for users/service principals/jobs, explicit support roles, revocation/invalidation, and reusable backend enforcement and tests. | Two end customers under one reseller, plus Ops and a scheduled actor, prove least privilege and revocation. Future projects onboard a new domain with the same identity contract and their own membership rules. | CIS Architecture + Identity/Gateway + Customer Master |
+| **A2** | **Durable AI workflow execution.** Package the supported workflow/outbox pattern with versioned events, consumer deduplication, durable operation records, timeouts, controlled replay, handoff and recovery on deployment. Define how adapter outcomes reconcile before retry. | A restarted renewal resumes once after a duplicate or missing callback. Future workflows reuse the state/event and recovery primitives with their own states, policy and deadlines. | Architecture + Workflow/Event Platform |
+| **A3** | **Bound approvals and safe action execution.** Standard evidence for who approved which immutable action version, purpose, scope, expiry and result. Reuse Agent Bridge outcome work where supported. Provide a reference for scopes, approval handoff, concurrent decisions and current authorization at the commit boundary. | Prove separate owner/operator decisions, denial after offer drift, and correct outcome on duplicate approval. Other projects reuse approval evidence and enforcement while defining their own approvers and thresholds. | Architecture + Agent Bridge/Workflow + Security |
+| **A4** | **Scoped context and data lifecycle.** Provide a supported method for server-enforced access, field minimization, provenance, freshness, purpose checks, cache invalidation and deletion/retention of originals and derived data. Establish separate storage rules by approved data class. | Show signed-in and scheduled reads observe the same customer boundary. While personal memory is deferred, validate revocation on structured records. Future workloads get a documented path before indexing personal material. | Architecture + Data/Knowledge/File Platform + Privacy/Security |
+| **A5** | **AI runtime, model and tool control.** Standard runtime provisioning, environment and model entitlements, workload-scoped tool allow-lists, a governed read/write boundary, approved secret binding, budgets, processing constraints and coverage across input paths. | Provision the router with only approved context and prove a workload cannot reach unapproved tools or customer data. Future teams reuse the gateway configuration, deployment policy and test harness. | AI/MCP Gateway + Dev Studio + Security |
+| **A6** | **Shared connector and transaction contracts.** Standard adapter behavior for actor/tenant scope, errors, async status, idempotency, reconciliation, limits and conformance. Publish supported provider operations and evidence, starting with Stellr and CIS commerce. Keep credit, payment and cash-posting execution in their domain services. | One authorized renewal, event, invoice lookup and timeout recovery work on the selected account. Future software, fulfillment and finance agents can use the same supported APIs and semantics. | Architecture + CIS API / Stellr / Commerce / Finance-AR |
+| **A7** | **External AI ingress and notifications.** Reference portal/BFF edge, session binding, signed-in step-up, safe notification links, file ingress policy, external messaging approvals and tenant-aware channel integration. | Use email as notification and the signed-in portal for approvals. Future external projects reuse the ingress and identity pattern even when they choose different channels and UI. | Architecture + External Hosting/Identity + Notification Center |
+| **A8** | **Evidence, observability and incident response.** Publish correlation fields, approved redaction and evidence storage, access/retention rules, cross-service trace lookup, alert routing, replay/restore expectations and escalation. | Trace one renewal end to end, including approval, downstream operation, reconciliation and authorized evidence review. Future projects reuse the same data contracts and operational integrations. | Architecture + SRE/Security + Audit/Log Services |
+| **A9** | **Release and AI evaluation baseline.** Supported DEV/UAT/PROD paths, versioning and rollback for workflow/model/tool configuration, representative test identities and a shared conformance suite for tenancy, tool permissions, release/recovery and safe output. | Gate the first MyCTO rollout with a deployment/restore drill and common negative cases. Other AI teams run the same controls with their domain fixtures and model evaluation scenarios. | Architecture + Dev Studio/Release Engineering + AI Quality/Security |
+
+**Sequence.** Standardize A1–A3 before authorizing live changes, alongside the selected A6 provider contract. Use A4/A5 and A7–A9 as initial release requirements scoped to the actual pilot data, surfaces and runtime. Personal memory, additional channels and new providers extend the standards when their own features enter scope. Adoption should use a documented interface or template, with a second AI project onboarding as evidence of portability. Deprecation, versioning and support belong to the shared capability owner.
+
+## Full-scope ownership allocation
+
+| Original region | Original engineering hours | Architecture-led capability hours | MyCTO-specific hours | Architecture share at midpoint |
+|---|---:|---:|---:|---:|
+| AI Core | 504–808 | 274–428 | 230–380 | 54% |
+| Context Engine | 260–406 | 150–234 | 110–172 | 58% |
+| Integration | 332–532 | 197–320 | 135–212 | 60% |
+| Channels | 286–440 | 106–167 | 180–273 | 38% |
+| Governance | 328–498 | 230–348 | 98–150 | 70% |
+| External | 138–218 | 65–103 | 73–115 | 47% |
+| **Total** | **1,848–2,902** | **1,022–1,600** | **826–1,302** | **55% architecture / 45% MyCTO** |
+
+The split assigns hours already in the original estimate to the proposed accountabilities. The Architecture column includes standardization design, enablement, conformance and foundational work originally embedded in component ranges. Dedicated service owners deliver shared domain changes under that architecture. Product-side hours cover MyCTO integration and behavior even when they consume reusable services. The midpoint estimate is **1,311 / 2,375 = 55.2%**, paired low and high cases give 55.3% and 55.1%, and those endpoints are planning scenarios. These figures are judgment-based allocations, with overlapping work and unpriced platform implementation still subject to the build-time review. The separate **112–208h** allowance below funds platform **validation** for the narrower pilot. It does not measure the full-scope ownership share or price building the standards.
+
+### Net-new build versus extension
+
+| Scope | Net-new build | Extend existing capability | Reuse, configuration and other non-build effort |
+|---|---:|---:|---:|
+| **Full December 1 estimate** | **55%** | **32%** | **13%** |
+| Architecture-led work | **32%** | **51%** | **17%** |
+| MyCTO-specific work | **84%** | **8%** | **9%** |
+
+Percentages are rounded independently. The full-scope denominator is the original **2,375h midpoint**. The Architecture and MyCTO rows use their own midpoints of **1,311h** and **1,064h**. The full-scope midpoint allocates approximately **1,311h net new**, **749h extension** and **315h configuration or other non-build effort**. The net-new total and the Architecture-led total happen to round to the same hours. Ownership and build type are separate dimensions.
+
+**Classification rule.** Net new means a new owned capability or substantive application artifact, including a MyCTO workflow, adapter, portal or case model built on existing infrastructure. An extension changes a supported service or existing capability, such as adding a Graph operation to the shared proxy or expanding an existing approval contract. Reuse and configuration include access, migration/configuration, validation, and small allowances for deferred or manual items. Shared examples that move effort toward extension include the event outbox, Agent Bridge approval outcomes and AR cash posting. Existing case patterns and runtime primitives still leave the MyCTO implementation to build.
+
+**How the estimate was derived.** Each ownership slice in the 40 cards and six regional allowances below was weighted at its midpoint. For mixed slices, planning shares were assigned in quarter increments by work type. For example, the Architecture share of orchestration assumes an even mix of new durable execution and extensions to existing workflow/event/approval primitives. The MyCTO share is new journey logic. Vault work is predominantly existing capability setup, with the Architecture estimate carrying an extension allowance for runtime binding. These are effort estimates pending service-owner validation. If an existing shared pattern cannot be extended, its affected slice moves to net new and may change the total.
+
+For reference, the original labels give **5 of 40 cards marked New (12.5%)** and **28 marked Extend (70%)**. Those are card counts. Several cards marked Extend include a new MyCTO artifact, which is why this review also classifies the underlying hours.
+
+### Allocation by component and cross-cutting work
+
+Each row shows paired-endpoint hours and the work being assigned. Architecture-led entries specify the reusable outputs. The adjacent disposition tables carry the source citations and reuse limitations.
+
+| Component or regional allowance | Architecture-led standard or proof | Architecture hours | MyCTO-specific work | MyCTO hours |
+|---|---|---:|---|---:|
+| **AI Core** | | | | |
+| Router | A1/A5/A9 runtime entry, identity and common tool/eval checks | 8–14 | Intent and case handoff for Sam/Maria | 32–50 |
+| Workflow orchestrator | A2/A3 shared case execution pattern, outbox, approvals, retry/replay | 82–116 | Journey state/step rules, deadlines and compensation decisions | 34–52 |
+| Compute | A5/A9 supported runtime and release setup | 4–8 | App artifacts costed with their components | 0–0 |
+| Shared LLM | A5 approved model, client, budget and processing defaults | 6–12 | MyCTO model configuration | 2–4 |
+| Onboarding & Discovery | A1/A7 customer identity and onboarding authority pattern | 8–14 | MyCTO intake, role UX and onboarding steps | 16–26 |
+| Proactive Monitor | A1/A2/A6 scheduled identity, event and provider-read contract | 12–20 | Seat trigger, freshness rule and notification criteria | 20–36 |
+| Advisor & Configure | A4/A5/A6 trusted reads, provenance and tool scoping | 10–18 | Approved bundle rules and customer advice | 30–46 |
+| Transact | A2/A3/A6 safe execution boundary and outcomes | 10–14 | Workflow binding to approved commercial operations | 6–10 |
+| Eligibility & Credit | A1/A6 reusable authorized credit and eligibility interfaces | 12–20 | Policy integration and MyCTO exception behavior | 12–20 |
+| Quote & Order Validation | A3/A6 standardized offer version, authority and provider evidence | 20–32 | Offer presentation, product checks and rerouting | 12–24 |
+| Fulfilment Tracking | A6/A8 normalized status and evidence | 8–16 | Journey completion and customer status rules | 8–16 |
+| Billing & Settlement | A3/A6/A8 approved AR integration and reconciliation contract | 24–38 | MyCTO case display, proposed-match handoff and exceptions | 16–26 |
+| Exception Resolution | A2/A8 manual takeover, policy-safe retry and evidence pattern | 18–28 | MyCTO cases, queues and decision guidance | 22–36 |
+| AI Core regional allowance | A1/A3/A5/A8/A9 common auth, traces, approval and evaluation | 52–78 | Product scenarios, per-flow alerts and app evidence | 20–34 |
+| **Context Engine** | | | | |
+| Context Assembler | A1/A4 reusable authorized slice pattern, minimization and provenance | 48–72 | MyCTO slice definitions and product-specific data logic | 32–48 |
+| Tenant profile & inventory | A1/A4 scoped storage, identity and retention interfaces | 20–30 | MyCTO schema and inventory snapshots | 28–42 |
+| Long-context memory | A4/A5 isolated storage/retrieval, erasure and runtime memory policy | 30–48 | MyCTO summaries and memory integration if included | 10–16 |
+| Retrieval index | A4/A9 environment isolation and owned corpus onboarding | 8–16 | Product corpus and relevance evals | 8–16 |
+| Q2C record | A2/A6/A8 reusable lineage and lifecycle evidence conventions | 14–22 | MyCTO Q2C stages, views and references | 18–26 |
+| Context regional allowance | A1/A4/A8 shared access checks, lifecycle and evidence | 30–46 | Slice conformance tests, instrumentation and operational checks | 14–24 |
+| **Integration** | | | | |
+| Microsoft connector | A1/A4/A6 supported Graph/Stellr access, lifecycle and connector conformance | 64–104 | MyCTO field mapping, synchronization and operation binding | 48–72 |
+| Commerce adapter | A2/A3/A6 owned transaction contracts, retry and read-back | 52–86 | Selected rail mapping and user journey integration | 44–70 |
+| Manual fulfilment | A2/A8 shared task, takeover and reconciliation conventions | 22–36 | MyCTO routing, forms and task disposition | 18–28 |
+| Future connectors | A6 common interface and conformance boundary | 3–6 | MyCTO backlog scope | 1–2 |
+| N-03 read-only MCP | A1/A5 tool authorization, schema and service identity defaults | 28–44 | Product tool definitions and app configuration if needed | 12–20 |
+| Integration regional allowance | A1/A2/A6/A8 connector auth, lifecycle, reliability and telemetry | 28–44 | Per-rail tests, app instrumentation and alerts | 12–20 |
+| **Channels** | | | | |
+| Teams | A1/A7 tenant-aware external bot and publishing/sign-in pattern | 30–45 | MyCTO manifest, messages, cards and channel flow | 38–59 |
+| Web portal / N-11 | A1/A7/A9 secure external ingress, session and app release template | 28–44 | MyCTO portal, forms, statuses and application handlers | 68–104 |
+| Email and push | A3/A7 link safety, notification identities and delivery conventions | 14–24 | MyCTO templates, cadence and reminders | 22–32 |
+| Live meeting agent | Deferred work. Reusable media ingress would use A4/A5/A7 | 0–0 | Document MyCTO scope boundary | 2–4 |
+| Ops Console | A1/A7/A8 reusable staff authorization, evidence and queue components | 14–22 | Case views, disposition actions and journey screens | 38–56 |
+| Channels regional allowance | A1/A3/A7/A8 edge controls, delivery trace and link/ingress conformance | 20–32 | Product-specific negative tests and instrumentation | 12–18 |
+| **Governance** | | | | |
+| Identity & SSO | A1/A5 standard identity, tenant and service credential contracts | 28–44 | Product roles, app bindings and onboarding UX integration | 6–10 |
+| Consent & least privilege | A1/A4/A5 common purpose grants, revocation and policy hooks | 34–50 | MyCTO purposes, UX and feature checks | 14–22 |
+| Tenant isolation | A1/A4/A9 standard resource enforcement and conformance | 24–36 | MyCTO resource and data checks | 4–6 |
+| Vault | A5/A9 standardized runtime secret binding and rotation | 10–16 | App credential inventory and configuration | 2–4 |
+| Policy & approvals | A3 shared immutable evidence and authority semantics | 22–34 | MyCTO roles, thresholds, gates and decision tables | 18–26 |
+| Audit | A8 shared audit transport, retention and integrity | 38–54 | Product event fields, timeline and Ops view | 18–26 |
+| Monitoring | A8/A9 common telemetry, alert routing and incident interface | 18–30 | MyCTO SLIs, views and recovery runbook | 8–12 |
+| AI guardrails | A5/A8/A9 common gateway and policy coverage plus shared evaluations | 24–36 | Facts/offer validation and product scenarios | 16–26 |
+| Governance regional allowance | A1/A4/A8/A9 common release, threat/control baseline and recertification | 32–48 | MyCTO-specific safety evidence and release participation | 12–18 |
+| **External systems** | | | | |
+| Customer M365 tenant | A1/A4/A6 standardized GDAP, permissions and revocation | 18–27 | MyCTO onboarding guides, flow and data needs | 10–15 |
+| TD SYNNEX commerce & billing | A3/A6 approved account/payment/tax and AR service contracts | 30–48 | MyCTO commerce policy integration and customer flow | 30–48 |
+| Vendors & distribution | A6 shared product entitlement and status contract where needed | 6–10 | MyCTO bundle/allow-list selection and delivery criteria | 16–24 |
+| On-site & partners | A2/A8 reuse handoff and evidence template if needed | 1–2 | MyCTO routing and partner-specific form | 5–8 |
+| External regional allowance | A4/A6/A8 common egress, evidence and service conformance | 10–16 | Contract-specific watchdogs and case instrumentation | 12–20 |
+
+### Cross-check against the design logic findings
+
+| Deep red-team finding | Architecture-led standard and use-case boundary |
+|---|---|
+| RT-01, RT-02, RT-06, RT-14 · customer identity and all execution principals | **A1/A4/A5.** Central shared enforcement across user, scheduled, support and orchestrator calls. MyCTO supplies case membership, product access and authorized contexts. |
+| RT-03, RT-04, RT-10, RT-15 · gate scope, waits, monetary drift and retry | **A2/A3/A6/A8.** Standard durable actions, evidence and controlled reconciliation. MyCTO supplies the allowed operation sequence, offer and exception rules. |
+| RT-05, RT-17, RT-18 · channel identity, independent approval and email link handling | **A1/A3/A7.** Standard session, step-up and link handling with approval authority verified at action time. MyCTO chooses channels and designs the operator/owner experience. |
+| RT-07, RT-08, RT-09, RT-22 · commercial eligibility, risk, cash and channel constraints | **A1/A3/A6/A8.** Existing Finance, Credit, Commerce and Compliance domains own authoritative shared check and posting interfaces. Venture and domain policy owners decide what is allowed. MyCTO integrates approved rules and task routes. |
+| RT-11, RT-12 · Sam/Maria viability | **A4/A6.** Standard role, route and evidence contracts apply across projects. Signal selection, bundle, outcome promise and pilot scope remain product work. |
+| RT-13, RT-16 · tool/input safety and model data processing | **A4/A5/A9.** Shared runtime policy, allowed data paths and conformance. MyCTO adds rules and tests for its prompts, sources and outputs. |
+| RT-19, RT-20, RT-21 · consent, propagation and deletion | **A1/A4/A8.** Standard purpose, revocation, deletion and evidence governance. MyCTO defines its permitted data uses and implements the user-facing grant/revoke flow. |
+| RT-23 and estimate/method findings · cost, capacity and evidence | **A5/A8/A9.** Shared quotas, usage units, cost/trace reporting, release evidence and reference sizing assumptions. MyCTO owns forecast volumes, pricing, support demand and outcomes. |
+
+The deep red-team note is used here for coverage of findings, including claims it marks for verification. See [deep design-logic review](010-mycto-cis-deep-red-team.md). The estimates here allocate ownership of work. They do not establish legal conclusions, live controls, Jira status or new platform delivery dates.
 
 ## Build-time validation
 

@@ -75,6 +75,26 @@
         "collapsedIds": [],
         "notesVisible": false
       }
+    },
+    {
+      "path": "0-read/micro-smb/Digital IT Guy - SMB Personas v0.1.pptx",
+      "mtime": 1796399767982,
+      "format": "pptx",
+      "lastAccessed": 43,
+      "position": {
+        "scrollLeft": 0,
+        "scrollTop": 0,
+        "page": 1
+      },
+      "zoom": {
+        "scale": 1,
+        "fit": true
+      },
+      "navigation": {
+        "panelVisible": true,
+        "collapsedIds": [],
+        "notesVisible": false
+      }
     }
   ]
 }

@@ -18,5 +18,63 @@
   "xlsx": {
     "defaultFitWidth": true
   },
-  "readingStates": []
+  "readingStates": [
+    {
+      "path": "1-write/01-siq-first-proj/res/FDE Session 3 Business Case Brief Template.docx",
+      "mtime": 1794416399801,
+      "format": "docx",
+      "lastAccessed": 39,
+      "position": {
+        "scrollLeft": 0,
+        "scrollTop": 0
+      },
+      "zoom": {
+        "scale": 1,
+        "fit": false
+      },
+      "navigation": {
+        "panelVisible": true,
+        "collapsedIds": []
+      }
+    },
+    {
+      "path": "1-write/01-siq-first-proj/res/FDE Session 3 Capstone Discovery Tracker.xlsx",
+      "mtime": 1794327711233,
+      "format": "xlsx",
+      "lastAccessed": 41,
+      "position": {
+        "scrollLeft": 0,
+        "scrollTop": 0,
+        "page": 1
+      },
+      "zoom": {
+        "scale": 1,
+        "fit": true
+      },
+      "navigation": {
+        "panelVisible": false,
+        "collapsedIds": []
+      }
+    },
+    {
+      "path": "1-write/01-siq-first-proj/res/FDE Session 3 Framing the Capstone Problem.pptx",
+      "mtime": 1794327711233,
+      "format": "pptx",
+      "lastAccessed": 42,
+      "position": {
+        "scrollLeft": 0,
+        "scrollTop": 0,
+        "page": 15
+      },
+      "zoom": {
+        "scale": 1,
+        "fit": true
+      },
+      "navigation": {
+        "panelVisible": true,
+        "collapsedIds": [],
+        "notesVisible": false
+      }
+    }
+  ]
 }

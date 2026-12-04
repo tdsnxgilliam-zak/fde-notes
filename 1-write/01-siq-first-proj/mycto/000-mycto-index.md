@@ -20,6 +20,7 @@ Every MyCTO artifact and its Obsidian overview. Each note's `source:` field link
 | [[006-mycto-platform-data-decisions]] | [MyCTO: Platform, Data and the Decisions Ahead](https://claude.ai/artifact/LrcJ6HcVw9sCtLR9LwrTb5) | Slides | 2026-12-02 |
 | [[007-smb-communication-platforms]] | [SMB Communication Platforms — Market Landscape & Integration Priorities](https://claude.ai/artifact/SWZEq9syHBDQ6bJXjopJ1h) | Doc | 2026-12-04 |
 | [[008-smb-integration-priorities]] | [SMB Integration Priorities](https://claude.ai/artifact/NB2CssTXdTGignnoBKnZzj) | Slides | 2026-12-04 |
+| [[010-mycto-cis-deep-red-team]] | [MyCTO in CIS: Deep Red Team](https://claude.ai/artifact/W4ZYcY2bZoXihBfPnuidAm) | Doc | 2026-12-04 |
 
 The empty "Untitled" deck from 2026-12-04 (https://claude.ai/artifact/HZn3aXwh8NhHue9PQFt8tp) has no slides yet, so it has no note.
 

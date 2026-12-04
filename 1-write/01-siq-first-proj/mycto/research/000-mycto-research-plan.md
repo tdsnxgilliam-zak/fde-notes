@@ -9,6 +9,8 @@ status: active
 ---
 # MyCTO research plan
 
+Canvas view: [[000-mycto-research-plan.canvas]]
+
 Source: TODOs captured in [[003-mycto-venture-owner-review-2026-12-04]] (Jonathan and Dara). Context: [[000-mycto-index]].
 
 ## The question behind the TODOs

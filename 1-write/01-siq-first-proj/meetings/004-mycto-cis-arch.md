@@ -54,13 +54,13 @@ If time is short, cover these three in this order and skip everything else. All 
 
 Suggested time for a 60-minute meeting:
 
-| Segment | Minutes |
-|---|---:|
-| The bar and the labels | 12 |
-| Area 1: customer identity and isolation | 15 |
-| Area 2: durable execution and bound approvals | 13 |
-| Area 3: safe downstream operations | 10 |
-| Close | 10 |
+| Segment                                       | Minutes |
+| --------------------------------------------- | ------: |
+| The bar and the labels                        |      12 |
+| Area 1: customer identity and isolation       |      15 |
+| Area 2: durable execution and bound approvals |      13 |
+| Area 3: safe downstream operations            |      10 |
+| Close                                         |      10 |
 
 1. **Customer identity and isolation:** who is acting, and for which customer.
 2. **Durable execution and bound approvals:** an approved change happens exactly once.

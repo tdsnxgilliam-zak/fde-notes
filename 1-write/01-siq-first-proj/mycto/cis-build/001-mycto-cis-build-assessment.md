@@ -9,6 +9,8 @@ updated: 2026-12-01
 
 # MyCTO CIS Build Assessment
 
+> **Reconciled planning estimate.** Allow **740–1,200 h** for the architecture audit’s core scope (including WebChat/Teams and confirmed execution), **34–36%** below its original baseline of 1,152–1,814 h. Allow **1,410–2,270 h** for the full six-region scope, **22–24%** below 1,848–2,902 h. Both ranges are low-confidence engineering allowances and exclude calendar waits. The original component estimates below document the December 1 assessment. Live Jira and the audit strengthen the case for reusing Stellr inventory and sync, quote REST routes, AR matching and external storefront precedents. They also surface release and integration work for authorization, approval/recovery and write verification. The reconciled rubric counts 8 of 20 capabilities with reusable primitives (40%), 5 awaiting a release or target-use proof (25%), and 7 needing new shared or application work (35%). [Reconciliation and estimate basis](https://chatgpt.com/space/page_f0d68c65a26c81918fdd90ff2cdf6f9f)
+
 How feasible each component of the aspirational MyCTO architecture is to build in the current CIS ecosystem with Dev Studio, and how much work it takes. All six regions are assessed (Channels and External together in run 5).
 
 - **Regions completed:** 6 / 6
@@ -18,7 +20,7 @@ How feasible each component of the aspirational MyCTO architecture is to build i
 
 Sources, in priority order: Atlassian Confluence (primary), CIS API KB MCP and the "TD Synnex Partner API and MCP Capabilities" PDF (gap checks only, PDF read from run 3 [X1]). Jira could not be read in any run (see P-01). The `res/` inventory folder is still empty (P-02). Azure items in the chart are treated as capability needs and mapped to CIS equivalents. The Lucid page 2 drawing is suspended (all items deleted on 2026-12-01, free-plan limit); this page is the record.
 
-## Effort by region
+## Original effort by region
 
 | # | Region | Components | Reuse | Extend | New | New APIs / MCPs | Hours (min–max) | Feasibility |
 |---|---|---|---|---|---|---|---|---|

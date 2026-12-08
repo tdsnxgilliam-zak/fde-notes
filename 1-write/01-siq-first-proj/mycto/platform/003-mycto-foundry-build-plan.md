@@ -10,7 +10,7 @@ updated: 2026-12-02
 
 2026-12-01 · Zak
 
-Built in Foundry, with CIS data synced into the Ontology, MyCTO is about 560–890 hours: roughly 70% less than building it natively in CIS (1,848–2,902 hours). A team of three gets the first working journey live in about 4 weeks and the full MVP in 6–10 weeks. Foundry supplies the case state, orchestration, audit, ops screens and agent runtime that CIS would have had to build. CIS stays the system of record, and every order or licence change is written back to it.
+The original Foundry concept below sized a portal-and-email implementation at **556–892 h**. For a production comparison, price the same channels, account rights, rails, recovery, tests and release path. The reconciled CIS allowances are **740–1,200 h for the audited core** and **1,410–2,270 h for all six regions**. A Foundry savings percentage requires a matched scope. Foundry supplies modelling, automation, evaluation and application primitives. CIS and Stellr own the commercial records and commands, including order and licence changes. [Reconciliation and estimate basis](https://chatgpt.com/space/page_f0d68c65a26c81918fdd90ff2cdf6f9f)
 
 ## Data to bring in
 
@@ -74,11 +74,11 @@ flowchart LR
 | Testing and release | — | End-to-end tests on two synthetic tenants, security review, go-live | 40–60 |
 | **Total** | | | **556–892** |
 
-Why it's lower than CIS: Foundry already provides the case record, workflow engine, audit trail, data layer and ops screens, which in CIS were new builds worth about 500–700 hours on their own. Most of the remaining saving comes from needing far fewer agents, identities and security layers.
+Foundry can reduce app-layer work through Ontology, Actions, Automate, AIP Evals and Workshop. CIS has Workflow, Events, AgentForge, logging and AMIS primitives. Both need product case semantics, tenant authority, cross-system evidence and a supported release path. The amount of reusable integration and the time to promote an app change drive the comparison.
 
 ## Delivery
 
-Five two-week sprints at most, with three engineers (about 180 hours a sprint). Each sprint ends with something a customer or operator can use.
+The original concept assumed up to five two-week sprints with three engineers (about 180 hours a sprint). Treat the sequence as a concept plan pending external identity, connectivity and release proof.
 
 ```mermaid
 gantt
@@ -111,7 +111,7 @@ These stay the same whatever the platform, and the first two can stall Sprint 1.
 | Which account a micro-SMB buys under | Ordering, credit, invoicing and licence purchases all depend on it | Venture team |
 | Payment method, vendor resale rights, approval limits, consent terms | Each blocks a later slice, not Slice 1 | Venture team, Finance, Vendor management, Legal |
 | Microsoft device and sign-in activity routes | No CIS route exists today; device inventory and the full unused-seats signal wait for them | CIS API Service team |
-| Reliability of Stellr licence writes | Some writes reported success without making the change in testing, so every write is read back | Digital Bridge team |
+| Reliability of Stellr licence writes | Earlier UAT failures had passing retests. Verify terminal status and read back each supported operation. | Digital Bridge team |
 | Portal access for people outside TD SYNNEX | Foundry's consumer mode supports external users; confirm the licence covers them | Palantir account team |
 | Teams app | Not in this plan; the portal and email cover the MVP | Later phase |
 

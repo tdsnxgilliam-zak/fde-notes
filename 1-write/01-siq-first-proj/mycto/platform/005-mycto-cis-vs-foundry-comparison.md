@@ -13,9 +13,9 @@ updated: 2026-12-03
 
 # MyCTO: CIS vs Foundry Build Comparison
 
-**Headline:** For the same MVP (Sam's unused seats and Maria's new hires), Foundry takes about 70% less work.
+**Reconciled comparison.** CIS is **740–1,200 h for the audited core** and **1,410–2,270 h for the full six-region scope**, **34–36%** and **22–24%** below the original CIS baselines. The original Foundry concept’s **556–892 h** assumes a different scope. Retire the 70% savings claim and the red team’s preliminary 50–65% range as decision figures. Use a matched production slice to measure engineering effort and the time to deploy and revise it. [Reconciliation and estimate basis](https://chatgpt.com/space/page_f0d68c65a26c81918fdd90ff2cdf6f9f)
 
-| | Native CIS | Foundry (CIS data synced in) |
+| Original deck assumptions | Native CIS | Foundry (CIS data synced in) |
 |---|---|---|
 | Build hours | 1,850–2,900 h (≈1.2–1.8 engineer-years) | 560–890 h |
 | Time to MVP (3 engineers) | 21–32 weeks (derived: hours ÷ ~90 h/wk), plus approval waits | First journey in week 4; MVP in 6–10 weeks |
@@ -25,7 +25,7 @@ updated: 2026-12-03
 | Channels in MVP | Portal, **Teams app**, email, ops console | Portal, email, ops console (**Teams later**) |
 | Confidence | Medium-to-low (Jira not checked) | Medium (assumes a Foundry-skilled team) |
 
-## Deck flow
+## Original deck flow
 1. **Where the hours go.** On CIS, 63% of hours are in AI core, integration and governance (the plumbing). On Foundry, 36% are in moving data in and writing it back.
 2. **Five things CIS must build that Foundry already has:** job tracking, workflow and approvals, decision audit trail, keeping customers apart, ops screens. Together that is about 500–700 h.
 3. **Dev experience on CIS:** agents can only be tested after deploy; $50/month test budget per agent; test data only; approval queues; Human Task pattern discouraged; Jira unreadable.

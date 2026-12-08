@@ -4,6 +4,8 @@ tags:
 ---
 ## Meeting Context
 ---
+**Updated review agenda.** Review customer and workload authority, durable execution and approval evidence, and downstream contracts and the change cycle. Apply the same UAT criteria to both platforms. [CIS and Foundry Architecture Reconciliation](https://chatgpt.com/space/page_f0d68c65a26c81918fdd90ff2cdf6f9f)
+
 There is a meeting with CIS owners and developers that will review our architecture review of CIS. They are essentially reviewing what the estimated effort is to align on feasibility for this venture to be built in CIS at extreme velocity as required from an FDE. 
 
 ## Presentation approach
@@ -40,7 +42,7 @@ There is a meeting with CIS owners and developers that will review our architect
 - Mention EU direct unless it's necessary.
 - Show our own status labels before the room has labelled. Show the red-team counts only if someone insists that a piece "exists."
 - Lead with the 1,848–2,902h total or the CIS vs Foundry comparison deck. Keep the narrowed-pilot numbers (688–1,112h plus 112–208h of validation, with shared platform work not estimated) for when someone says "just narrow the scope." See [[011-mycto-cis-build-validation-and-ownership]].
-- Quote "Foundry is ~70% less work." The red team found it compares different scopes; like-for-like is roughly 50–65%, low confidence. See [[000-synthesis]].
+- Present the historical 70% or preliminary 50–65% Foundry savings as decision figures. The reconciled comparison requires a matched production slice and a measured change cycle.
 - Imply that another platform solves customer identity or isolation. The red team found the account model, end-customer isolation and external owner identity are unproven on **both** platforms. The CIS-specific case rests on how many teams own the pieces, their lead times, and who builds the shared foundation.
 - Claim that Stellr writes "falsely report success." The later retests passed, and one review misread a read as a write. Ask for evidence per operation instead.
 - Add up shared-hour ranges on a slide. They double count.
@@ -68,7 +70,7 @@ Suggested time for a 60-minute meeting:
 
 **Left out on purpose** (not crucial for the pilot, or not well-defined yet):
 - Teams app: deferred in the proposed pilot.
-- Personal memory, transcripts and retrieval: deferred until deletion exists (Knowledge Service has no delete API and only a UAT route).
+- Personal memory and transcripts: defer until scoped deletion and lifecycle proof. The architecture audit cites a Knowledge Service deletion route, and the production knowledge-base deployment fix is UATReady in Jira.
 - Per-user activity, device and Intune routes: not in the pilot. The pilot's seat signal (purchased minus assigned) needs no new routes.
 - Google, HRIS, on-site dispatch: scope not approved.
 - Audit, AI guardrails, consent, monitoring, release and evaluation: real gaps, but they don't decide feasibility.

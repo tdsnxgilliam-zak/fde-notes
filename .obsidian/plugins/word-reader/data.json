@@ -95,6 +95,24 @@
         "collapsedIds": [],
         "notesVisible": false
       }
+    },
+    {
+      "path": "0-read/micro-smb/MyCTO_Complete_CIS_Gap_Audit_v2.docx",
+      "mtime": 1796747557632,
+      "format": "docx",
+      "lastAccessed": 44,
+      "position": {
+        "scrollLeft": 0,
+        "scrollTop": 12
+      },
+      "zoom": {
+        "scale": 1,
+        "fit": false
+      },
+      "navigation": {
+        "panelVisible": true,
+        "collapsedIds": []
+      }
     }
   ]
 }

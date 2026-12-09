@@ -40,9 +40,6 @@ updated: 2026-12-09
 3. AIP Evals run on the seat-savings explanation, before any deploy.
 4. Workshop exception queue.
 
-IGNORING MYCTO 
 
-Create a presentation plan as a doc artifact that goes over the following:
-take an example dataset - models it in ontology, one action with write/readback
-show that I can branch ontology to work with production data without messing up production
-fool-proof prompt that allows me to generate some application and value-driven action from the new dataset, run action log view on that and then a sxhort AIP eva
+
+

@@ -1,0 +1,241 @@
+request_id,customer_slot,sku_slot,submitted_at,sales_rep,channel,customer_tier,sku_lifecycle,list_price,unit_cost,current_price,competitor_name,competitor_price,requested_price,annual_qty,competitor_quote_age_days,quote_evidence,min_margin_pct,floor_price,margin_given_up_usd,annual_margin_at_request_usd,status,decision_price,margin_kept_usd,decision_note,decided_by,decided_at,duplicate_of,exception_type,exception_severity,exception_reason
+PMR-0001,38,19,2026-11-17T10:13:00Z,rep_11,Portal,Silver,Active,405.11,312.93,395.05,Competitor E,374.58,374.79,837,10,Attached,0.12,355.61,16957.62,51776.82,Open,,,,,,,,,
+PMR-0002,30,20,2026-11-17T13:11:00Z,rep_05,Portal,Silver,Active,12.54,9.63,12.2,Competitor D,10.65,10.76,234,4,Missing,0.06,10.25,336.96,264.42,Open,,,,,,,NO_EVIDENCE,Medium,No competitor quote attached
+PMR-0003,26,39,2026-11-17T15:11:00Z,rep_08,Email,Gold,Active,28.12,22.72,27.72,Competitor E,26.74,26.88,405,14,Attached,0.06,24.18,340.2,1684.8,Open,,,,,,,,,
+PMR-0004,38,5,2026-11-17T17:16:00Z,rep_01,Phone,Silver,Active,328.31,278.6,317.71,Competitor C,257.88,259.06,564,8,Attached,0.12,316.60,33078.6,-11020.56,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0005,34,39,2026-11-17T21:36:00Z,rep_02,Email,Silver,Active,28.12,22.72,27.58,Competitor A,25.11,25.38,856,11,Attached,0.06,24.18,1883.2,2276.96,Open,,,,,,,,,
+PMR-0006,5,44,2026-11-18T00:30:00Z,rep_01,Email,Silver,Active,61.07,50.6,59.36,Competitor B,55.54,56.32,1872,0,Attached,0.12,57.50,5690.88,10707.84,Countered,57.5,2208.96,Countered at margin floor price,mgr_01,2026-11-19T07:30:00Z,,,,
+PMR-0007,38,13,2026-11-18T00:42:00Z,rep_07,Phone,Silver,Active,198.79,158.12,191.58,Competitor C,179.02,180.23,3171,3,Attached,0.08,171.87,35990.85,70110.81,Open,,,,,,,,,
+PMR-0008,13,9,2026-11-18T01:00:00Z,rep_10,Portal,Gold,Active,18.91,14.78,18.68,Competitor B,16.82,17.05,57,3,Verbal,0.08,16.07,92.91,129.39,Open,,,,,,,,,
+PMR-0009,29,57,2026-11-18T01:07:00Z,rep_11,Email,Bronze,Active,1051.87,820.97,1048.37,Competitor B,1007.52,1019.38,447,2,Missing,0.08,892.36,12958.53,88689.27,Open,,,,,,,NO_EVIDENCE,Medium,No competitor quote attached
+PMR-0010,9,15,2026-11-18T02:12:00Z,rep_11,Phone,Silver,Active,380.45,328.95,372.13,Competitor D,317.58,319.65,1550,11,Missing,0.1,365.50,81344.0,-14415.0,Open,,,,,,,NO_EVIDENCE,Medium,No competitor quote attached
+PMR-0011,24,59,2026-11-18T03:05:00Z,rep_03,Email,Silver,Active,203.81,157.48,198.0,Competitor E,173.84,175.12,2119,4,Attached,0.08,171.18,48482.72,37379.16,Open,,,,,,,,,
+PMR-0012,16,39,2026-11-18T03:31:00Z,rep_02,Portal,Gold,Active,28.12,22.72,26.56,Competitor A,23.91,24.12,235,9,Attached,0.06,24.18,573.4,329.0,Open,,,,,,,,,
+PMR-0013,10,26,2026-11-18T04:17:00Z,rep_09,Phone,Bronze,EndOfLife,331.86,247.86,327.83,Competitor B,277.73,281.84,3720,5,Attached,0.12,281.66,171082.8,126405.6,Open,,,,,,,END_OF_LIFE,Low,SKU is end of life; pricing needs product owner sign-off
+PMR-0014,34,19,2026-11-18T05:57:00Z,rep_08,Phone,Silver,Active,405.11,312.93,401.2,Competitor E,324.84,324.92,4602,5,Attached,0.12,355.61,351040.56,55177.98,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0015,7,43,2026-11-18T09:26:00Z,rep_03,Email,Silver,Active,204.18,178.41,194.03,Competitor A,188.0,190.61,1869,5,Attached,0.06,189.80,6391.98,22801.8,Approved,190.61,0.00,Request meets margin floor,mgr_02,2026-11-20T14:26:00Z,,,,
+PMR-0016,15,53,2026-11-18T10:23:00Z,rep_12,Email,Bronze,Active,84.89,69.65,84.67,Competitor B,81.14,81.73,157,4,Attached,0.12,79.15,461.58,1896.56,Open,,,,,,,,,
+PMR-0017,30,53,2026-11-18T10:40:00Z,rep_10,Email,Silver,Active,84.89,69.65,83.22,Competitor B,75.35,76.29,263,3,Attached,0.12,79.15,1822.59,1746.32,Countered,79.15,752.18,Countered at margin floor price,mgr_03,2026-11-20T01:40:00Z,,,,
+PMR-0018,12,18,2026-11-18T10:56:00Z,rep_10,Portal,Bronze,Active,57.81,49.29,57.4,Competitor D,50.4,50.44,153,3,Attached,0.06,52.44,1064.88,175.95,Open,,,,,,,,,
+PMR-0019,21,54,2026-11-18T11:27:00Z,rep_02,Portal,Silver,Active,128.62,96.8,123.84,Competitor B,106.58,108.04,556,9,Attached,0.1,107.56,8784.8,6249.44,Approved,108.04,0.00,Request meets margin floor,mgr_03,2026-11-20T01:27:00Z,,,,
+PMR-0020,34,59,2026-11-18T14:13:00Z,rep_04,Email,Silver,Active,203.81,157.48,198.4,Competitor E,159.07,159.34,56,14,Attached,0.08,171.18,2187.36,104.16,Open,,,,,,,,,
+PMR-0021,38,12,2026-11-18T15:23:00Z,rep_09,Portal,Silver,EndOfLife,103.09,83.35,98.91,Competitor D,81.43,82.57,166,5,Attached,0.08,90.60,2712.44,-129.48,Open,,,,,,,END_OF_LIFE,Low,SKU is end of life; pricing needs product owner sign-off
+PMR-0022,28,48,2026-11-18T17:23:00Z,rep_02,Phone,Gold,Active,62.28,48.08,58.77,Competitor D,53.5,54.12,1469,6,Attached,0.06,51.15,6830.85,8872.76,Open,,,,,,,,,
+PMR-0023,1,42,2026-11-18T21:30:00Z,rep_08,Email,Silver,Active,78.72,59.03,75.28,Competitor B,64.42,65.31,60,6,Attached,0.12,67.08,598.2,376.8,Countered,67.08,106.20,Countered at margin floor price,mgr_03,2026-11-20T03:30:00Z,,,,
+PMR-0024,8,29,2026-11-18T23:47:00Z,rep_01,Phone,Bronze,Active,38.02,29.81,37.46,Competitor C,32.21,32.39,430,5,Attached,0.1,33.13,2180.1,1109.4,Open,,,,,,,,,
+PMR-0025,35,35,2026-11-19T00:00:00Z,rep_12,Portal,Gold,Active,12.74,10.95,12.25,Competitor C,11.52,11.58,199,5,Attached,0.12,12.45,133.33,125.37,Open,,,,,,,,,
+PMR-0026,16,18,2026-11-19T00:26:00Z,rep_09,Email,Gold,Active,57.81,49.29,57.36,Competitor A,46.77,47.25,708,2,Verbal,0.06,52.44,7157.88,-1444.32,Open,,,,,,,,,
+PMR-0027,2,31,2026-11-19T05:27:00Z,rep_07,Phone,Bronze,Active,83.77,70.17,82.49,Competitor B,66.19,66.58,57,1,Attached,0.08,76.28,906.87,-204.63,Open,,,,,,,,,
+PMR-0028,13,45,2026-11-19T05:32:00Z,rep_10,Phone,Gold,Active,25.38,21.51,24.15,Competitor B,19.97,20.13,67,14,Attached,0.1,23.90,269.34,-92.46,Open,,,,,,,,,
+PMR-0029,33,51,2026-11-19T06:18:00Z,rep_08,Email,Bronze,Active,35.88,27.31,35.83,Competitor C,31.63,32.03,717,12,Attached,0.06,29.06,2724.6,3384.24,Open,,,,,,,,,
+PMR-0030,23,34,2026-11-19T06:49:00Z,rep_11,Email,Silver,Active,12.09,10.32,12.07,Competitor E,11.16,11.22,2351,7,Attached,0.06,10.98,1998.35,2115.9,Open,,,,,,,,,
+PMR-0031,22,29,2026-11-19T12:39:00Z,rep_02,Portal,Silver,Active,38.02,29.81,37.73,Competitor E,32.61,33.08,188,12,Attached,0.1,33.13,874.2,614.76,Countered,33.13,9.40,Countered at margin floor price,mgr_02,2026-11-19T15:39:00Z,,,,
+PMR-0032,39,21,2026-11-19T13:23:00Z,rep_10,Phone,Silver,Active,384.59,305.6,370.74,Competitor A,315.42,319.16,2023,9,Attached,0.12,347.28,104346.34,27431.88,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0033,25,39,2026-11-19T16:27:00Z,rep_07,Portal,Silver,Active,28.12,22.72,28.12,Competitor C,24.22,24.55,498,13,Attached,0.06,24.18,1777.86,911.34,Open,,,,,,,,,
+PMR-0034,13,52,2026-11-19T19:53:00Z,rep_12,Email,Gold,Active,66.11,55.08,61.26,Competitor B,53.63,54.32,367,2,Verbal,0.1,61.20,2546.98,-278.92,Open,,,,,,,,,
+PMR-0035,22,35,2026-11-19T21:59:00Z,rep_05,Portal,Silver,Active,12.74,10.95,12.42,Competitor B,11.26,11.34,3080,34,Attached,0.12,12.45,3326.4,1201.2,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0036,1,35,2026-11-19T22:02:00Z,rep_11,Email,Silver,Active,12.74,10.95,12.22,Competitor C,10.12,10.14,1079,12,Attached,0.12,12.45,2244.32,-873.99,Rejected,,2244.32,Current price already at or below floor,mgr_02,2026-11-21T14:02:00Z,,,,
+PMR-0037,25,25,2026-11-19T22:26:00Z,rep_06,Email,Silver,Active,17.99,14.61,17.19,Competitor A,14.53,14.57,972,0,Attached,0.06,15.55,2546.64,-38.88,Open,,,,,,,,,
+PMR-0038,29,9,2026-11-19T22:47:00Z,rep_07,Email,Bronze,Active,18.91,14.78,18.45,Competitor B,14.79,14.94,1929,74,Attached,0.08,16.07,6770.79,308.64,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0039,38,24,2026-11-20T00:49:00Z,rep_11,Phone,Silver,Active,574.58,478.51,554.61,Competitor B,532.34,539.49,912,2,Attached,0.06,509.06,13789.44,55613.76,Open,,,,,,,,,
+PMR-0040,14,43,2026-11-20T02:13:00Z,rep_10,Email,Gold,Active,204.18,178.41,199.49,Competitor B,188.12,189.25,564,3,Attached,0.06,189.80,5775.36,6113.76,Countered,189.8,310.20,Countered at margin floor price,mgr_01,2026-11-20T23:13:00Z,,,,
+PMR-0041,1,9,2026-11-20T05:02:00Z,rep_10,Email,Silver,Active,18.91,14.78,18.17,Competitor E,15.59,15.75,2417,7,Missing,0.08,16.07,5849.14,2344.49,Open,,,,,,,NO_EVIDENCE,Medium,No competitor quote attached
+PMR-0042,1,19,2026-11-20T05:52:00Z,rep_12,Email,Silver,Active,405.11,312.93,389.09,Competitor B,321.72,323.53,116,12,Attached,0.12,355.61,7604.96,1229.6,Countered,355.61,3721.28,Countered at margin floor price,mgr_01,2026-11-20T20:52:00Z,,,,
+PMR-0043,13,19,2026-11-20T06:54:00Z,rep_02,Portal,Gold,Active,405.11,312.93,374.51,Competitor B,343.3,345.11,395,5,Attached,0.12,355.61,11613.0,12711.1,Open,,,,,,,,,
+PMR-0044,14,24,2026-11-20T07:35:00Z,rep_06,Portal,Gold,Active,574.58,478.51,569.09,Competitor C,524.12,527.91,338,8,Attached,0.06,509.06,13918.84,16697.2,Open,,,,,,,,,
+PMR-0045,20,27,2026-11-20T07:53:00Z,rep_06,Portal,Silver,Active,164.4,146.77,162.18,Competitor E,138.06,139.29,515,7,Attached,0.12,166.79,11788.35,-3852.2,Open,,,,,,,,,
+PMR-0046,26,26,2026-11-20T08:20:00Z,rep_07,Email,Gold,EndOfLife,331.86,247.86,326.35,Competitor A,288.93,289.89,2960,10,Attached,0.12,281.66,107921.6,124408.8,Open,,,,,,,END_OF_LIFE,Low,SKU is end of life; pricing needs product owner sign-off
+PMR-0047,5,48,2026-11-20T09:08:00Z,rep_05,Phone,Silver,Active,62.28,48.08,61.22,Competitor B,50.93,51.02,3018,70,Attached,0.06,51.15,30783.6,8872.92,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0048,13,49,2026-11-20T09:16:00Z,rep_11,Email,Gold,Active,11.06,9.25,10.32,Competitor E,8.41,8.44,158,12,Attached,0.06,9.85,297.04,-127.98,Open,,,,,,,,,
+PMR-0049,40,39,2026-11-20T12:16:00Z,rep_12,Email,Gold,Active,28.12,22.72,27.0,Competitor E,22.55,22.64,1830,1,Attached,0.06,24.18,7978.8,-146.4,Open,,,,,,,,,
+PMR-0050,9,15,2026-11-20T14:12:00Z,rep_11,Phone,Silver,Active,380.45,328.95,372.13,Competitor D,317.58,319.65,1550,11,Verbal,0.1,365.50,81344.0,-14415.0,Open,,,,,,PMR-0010,DUPLICATE_REQUEST,Low,Same customer and SKU already requested in the last 3 days
+PMR-0051,38,60,2026-11-21T00:26:00Z,rep_04,Portal,Silver,Active,17.6,13.9,17.29,Competitor D,13.89,14.03,176,11,Attached,0.12,15.80,573.76,22.88,Countered,15.8,311.52,Countered at margin floor price,mgr_03,2026-11-22T08:26:00Z,,,,
+PMR-0052,13,52,2026-11-21T00:53:00Z,rep_02,Email,Gold,Active,66.11,55.08,61.26,Competitor B,53.63,54.32,367,2,Verbal,0.1,61.20,2546.98,-278.92,Open,,,,,,PMR-0034,DUPLICATE_REQUEST,Low,Same customer and SKU already requested in the last 3 days
+PMR-0053,16,57,2026-11-21T02:06:00Z,rep_04,Phone,Gold,Active,1051.87,820.97,1020.77,Competitor A,954.64,959.62,650,14,Attached,0.08,892.36,39747.5,90122.5,Open,,,,,,,,,
+PMR-0054,11,5,2026-11-21T03:40:00Z,rep_07,Portal,Bronze,Active,328.31,278.6,323.66,Competitor B,306.26,309.73,855,2,Verbal,0.12,316.60,11910.15,26616.15,Open,,,,,,,,,
+PMR-0055,12,49,2026-11-21T07:53:00Z,rep_04,Email,Bronze,Active,11.06,9.25,10.88,Competitor C,9.98,10.11,3117,7,Attached,0.06,9.85,2400.09,2680.62,Open,,,,,,,,,
+PMR-0056,27,25,2026-11-21T11:56:00Z,rep_05,Email,Bronze,Active,17.99,14.61,17.89,Competitor B,17.51,17.57,1048,73,Verbal,0.06,15.55,335.36,3102.08,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0057,16,54,2026-11-21T12:04:00Z,rep_03,Phone,Gold,Active,128.62,96.8,127.46,Competitor E,115.7,116.8,1274,5,Verbal,0.1,107.56,13580.84,25480.0,Open,,,,,,,,,
+PMR-0058,13,53,2026-11-21T17:33:00Z,rep_08,Phone,Gold,Active,84.89,69.65,81.13,Competitor E,66.68,67.51,2187,13,Attached,0.12,79.15,29786.94,-4680.18,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0059,9,20,2026-11-21T17:45:00Z,rep_02,Email,Silver,Active,12.54,9.63,12.35,Competitor E,10.78,10.9,129,8,Attached,0.06,10.25,187.05,163.83,Open,,,,,,,,,
+PMR-0060,33,51,2026-11-21T18:18:00Z,rep_04,Email,Bronze,Active,35.88,27.31,35.83,Competitor C,31.63,32.03,717,12,Attached,0.06,29.06,2724.6,3384.24,Open,,,,,,PMR-0029,DUPLICATE_REQUEST,Low,Same customer and SKU already requested in the last 3 days
+PMR-0061,11,24,2026-11-21T18:30:00Z,rep_06,Portal,Bronze,Active,574.58,478.51,561.64,Competitor B,543.22,546.12,2440,10,Attached,0.06,509.06,37868.8,164968.4,Open,,,,,,,,,
+PMR-0062,17,48,2026-11-21T18:35:00Z,rep_02,Email,Bronze,Active,62.28,48.08,61.82,Competitor D,50.65,50.9,89,14,Attached,0.06,51.15,971.88,250.98,Open,,,,,,,,,
+PMR-0063,31,30,2026-11-21T19:11:00Z,rep_08,Email,Silver,Active,959.77,,943.17,Competitor D,889.6,896.69,129,11,Verbal,0.1,,5995.92,,Open,,,,,,,MISSING_COST,High,Unit cost not on file; floor price cannot be computed
+PMR-0064,29,37,2026-11-21T20:36:00Z,rep_06,Email,Bronze,Active,191.42,153.6,191.37,Competitor A,183.32,185.01,3574,10,Verbal,0.08,166.96,22730.64,112259.34,Open,,,,,,,,,
+PMR-0065,3,13,2026-11-22T00:19:00Z,rep_08,Portal,Silver,Active,198.79,158.12,189.08,Competitor D,184.08,184.13,908,4,Attached,0.08,171.87,4494.6,23617.08,Approved,184.13,0.00,Request meets margin floor,mgr_02,2026-11-23T13:19:00Z,,,,
+PMR-0066,8,41,2026-11-22T00:29:00Z,rep_07,Phone,Bronze,Active,25.87,20.76,25.69,Competitor D,20.89,21.18,56,2,Verbal,0.08,22.57,252.56,23.52,Open,,,,,,,,,
+PMR-0067,31,45,2026-11-22T00:52:00Z,rep_05,Phone,Silver,Active,25.38,21.51,25.06,Competitor B,21.63,21.64,244,8,Attached,0.1,23.90,834.48,31.72,Open,,,,,,,,,
+PMR-0068,27,16,2026-11-22T01:12:00Z,rep_06,Phone,Bronze,Active,15.16,13.38,14.73,Competitor A,11.88,11.94,85,3,Attached,0.08,14.55,237.15,-122.4,Open,,,,,,,,,
+PMR-0069,30,49,2026-11-22T02:21:00Z,rep_09,Email,Silver,Active,11.06,,10.66,Competitor C,8.6,8.65,181,11,Attached,0.06,,363.81,,Open,,,,,,,MISSING_COST,High,Unit cost not on file; floor price cannot be computed
+PMR-0070,35,3,2026-11-22T02:41:00Z,rep_02,Phone,Gold,Active,143.17,125.05,132.31,Competitor B,108.43,109.91,694,1,Attached,0.12,142.11,15545.6,-10507.16,Rejected,,15545.60,Current price already at or below floor,mgr_01,2026-11-24T06:41:00Z,,,,
+PMR-0071,31,48,2026-11-22T07:59:00Z,rep_09,Email,Silver,Active,62.28,48.08,60.39,Competitor A,49.07,49.68,155,11,Attached,0.06,51.15,1660.05,248.0,Open,,,,,,,,,
+PMR-0072,39,55,2026-11-22T08:47:00Z,rep_10,Portal,Silver,Active,465.93,372.2,452.66,Competitor E,405.0,407.03,2354,13,Attached,0.06,395.96,107413.02,81989.82,Open,,,,,,,,,
+PMR-0073,23,35,2026-11-22T14:45:00Z,rep_02,Email,Silver,Active,12.74,10.95,12.59,Competitor E,11.31,11.47,280,7,Attached,0.12,12.45,313.6,145.6,Countered,12.45,274.40,Countered at margin floor price,mgr_02,2026-11-22T16:45:00Z,,,,
+PMR-0074,19,20,2026-11-22T18:12:00Z,rep_02,Portal,Silver,Active,12.54,9.63,12.18,Competitor A,10.62,10.63,738,0,Attached,0.06,10.25,1143.9,738.0,Open,,,,,,,,,
+PMR-0075,11,30,2026-11-22T18:16:00Z,rep_04,Email,Bronze,Active,959.77,724.75,958.35,Competitor E,768.13,778.56,836,8,Attached,0.1,805.28,150304.44,44985.16,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0076,8,27,2026-11-22T18:32:00Z,rep_11,Email,Bronze,Active,164.4,146.77,160.74,Competitor E,144.11,146.22,551,1,Attached,0.12,166.79,8000.52,-303.05,Open,,,,,,,,,
+PMR-0077,24,52,2026-11-22T19:24:00Z,rep_02,Portal,Silver,Active,66.11,55.08,65.72,Competitor C,54.29,54.83,99,5,Attached,0.1,61.20,1078.11,-24.75,Open,,,,,,,,,
+PMR-0078,40,34,2026-11-22T21:02:00Z,rep_08,Portal,Gold,Active,12.09,10.32,11.61,Competitor C,10.26,10.4,709,1,Attached,0.06,10.98,857.89,56.72,Open,,,,,,,,,
+PMR-0079,9,40,2026-11-22T22:17:00Z,rep_09,Email,Silver,Active,79.68,70.21,75.77,Competitor E,72.28,72.33,1027,13,Missing,0.1,78.02,3532.88,2177.24,Open,,,,,,,NO_EVIDENCE,Medium,No competitor quote attached
+PMR-0080,22,7,2026-11-22T22:55:00Z,rep_10,Phone,Silver,Active,776.85,633.55,750.68,Competitor B,733.41,733.88,547,3,Attached,0.06,673.99,9189.6,54880.51,Open,,,,,,,,,
+PMR-0081,16,45,2026-11-22T23:23:00Z,rep_03,Email,Gold,Active,25.38,21.51,24.89,Competitor E,21.37,21.66,983,6,Attached,0.1,23.90,3175.09,147.45,Countered,23.9,2201.92,Countered at margin floor price,mgr_03,2026-11-24T10:23:00Z,,,,
+PMR-0082,9,58,2026-11-22T23:28:00Z,rep_01,Portal,Silver,Active,1015.7,850.68,999.65,Competitor E,908.98,915.28,1163,9,Verbal,0.12,966.69,98122.31,75129.8,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0083,10,37,2026-11-23T11:09:00Z,rep_09,Email,Bronze,Active,191.42,153.6,188.01,Competitor A,174.4,176.46,535,11,Attached,0.08,166.96,6179.25,12230.1,Open,,,,,,,,,
+PMR-0084,24,47,2026-11-23T14:46:00Z,rep_04,Email,Silver,Active,49.39,39.48,46.97,Competitor C,41.17,41.58,593,72,Attached,0.12,44.87,3196.27,1245.3,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0085,33,58,2026-11-23T16:08:00Z,rep_12,Email,Bronze,Active,1015.7,850.68,1000.28,Competitor A,851.71,856.97,64,8,Attached,0.12,966.69,9171.84,402.56,Open,,,,,,,,,
+PMR-0086,21,31,2026-11-23T17:14:00Z,rep_06,Portal,Silver,Active,83.77,70.17,80.81,Competitor C,74.39,74.95,108,0,Attached,0.08,76.28,632.88,516.24,Open,,,,,,,,,
+PMR-0087,10,13,2026-11-23T21:39:00Z,rep_06,Email,Bronze,Active,198.79,158.12,198.12,Competitor B,182.39,182.98,249,9,Attached,0.08,171.87,3769.86,6190.14,Open,,,,,,,,,
+PMR-0088,21,20,2026-11-23T22:25:00Z,rep_05,Email,Silver,Active,12.54,9.63,12.26,Competitor C,11.89,12.02,671,6,Attached,0.06,10.25,161.04,1603.69,Open,,,,,,,,,
+PMR-0089,4,45,2026-11-24T00:43:00Z,rep_12,Portal,Bronze,Active,25.38,21.51,24.85,Competitor E,23.93,24.07,2797,0,Verbal,0.1,23.90,2181.66,7160.32,Open,,,,,,,,,
+PMR-0090,33,30,2026-11-24T06:11:00Z,rep_07,Portal,Bronze,Active,959.77,724.75,952.02,Competitor A,842.72,843.39,485,14,Attached,0.1,805.28,52685.55,57540.4,Open,,,,,,,,,
+PMR-0091,20,47,2026-11-24T06:35:00Z,rep_03,Phone,Silver,Active,49.39,39.48,49.3,Competitor E,43.33,43.87,236,10,Verbal,0.12,44.87,1281.48,1036.04,Open,,,,,,,,,
+PMR-0092,36,36,2026-11-24T07:51:00Z,rep_07,Portal,Silver,Active,29.93,26.41,29.11,Competitor E,26.7,26.87,441,13,Attached,0.08,28.71,987.84,202.86,Open,,,,,,,,,
+PMR-0093,37,16,2026-11-24T08:24:00Z,rep_07,Email,Bronze,Active,15.16,13.38,14.89,Competitor E,14.14,14.15,491,13,Attached,0.08,14.55,363.34,378.07,Open,,,,,,,,,
+PMR-0094,10,34,2026-11-24T09:22:00Z,rep_05,Email,Bronze,Active,12.09,10.32,12.07,Competitor E,11.73,11.86,1532,9,Attached,0.06,10.98,321.72,2359.28,Approved,11.86,0.00,Request meets margin floor,mgr_02,2026-11-26T21:22:00Z,,,,
+PMR-0095,35,16,2026-11-24T10:34:00Z,rep_01,Email,Gold,Active,15.16,13.38,14.1,Competitor E,12.38,12.4,2899,10,Attached,0.08,14.55,4928.3,-2841.02,Open,,,,,,,,,
+PMR-0096,33,28,2026-11-24T10:57:00Z,rep_01,Phone,Bronze,Active,144.69,122.87,142.15,Competitor E,124.74,125.32,599,9,Missing,0.1,136.53,10081.17,1467.55,Open,,,,,,,NO_EVIDENCE,Medium,No competitor quote attached
+PMR-0097,25,19,2026-11-24T14:36:00Z,rep_11,Email,Silver,Active,405.11,312.93,401.62,Competitor D,389.88,392.62,725,8,Attached,0.12,355.61,6525.0,57775.25,Approved,392.62,0.00,Request meets margin floor,mgr_01,2026-11-25T07:36:00Z,,,,
+PMR-0098,24,1,2026-11-24T20:31:00Z,rep_01,Portal,Silver,Active,50.54,39.96,49.93,Competitor D,42.48,42.76,4611,3,Attached,0.1,44.40,33060.87,12910.8,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0099,7,2,2026-11-24T20:42:00Z,rep_03,Portal,Silver,Active,22.19,19.59,21.37,Competitor A,19.97,20.14,2771,12,Attached,0.06,20.85,3408.33,1524.05,Open,,,,,,,,,
+PMR-0100,31,57,2026-11-24T23:40:00Z,rep_03,Portal,Silver,Active,1051.87,820.97,1011.39,Competitor B,831.0,840.27,1417,62,Attached,0.08,892.36,242477.04,27348.1,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0101,26,4,2026-11-25T07:45:00Z,rep_08,Portal,Gold,Active,15.53,11.78,15.14,Competitor B,12.38,12.44,77,1,Attached,0.12,13.39,207.9,50.82,Countered,13.39,73.15,Countered at margin floor price,mgr_03,2026-11-25T23:45:00Z,,,,
+PMR-0102,32,11,2026-11-25T09:19:00Z,rep_10,Email,Bronze,Active,835.95,646.38,819.3,Competitor C,659.82,665.06,4337,9,Attached,0.06,687.64,668938.88,81015.16,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0103,8,10,2026-11-25T11:06:00Z,rep_09,Email,Bronze,Active,266.17,229.92,265.0,Competitor B,223.87,224.36,56,12,Attached,0.06,244.60,2275.84,-311.36,Countered,244.6,1133.44,Countered at margin floor price,mgr_03,2026-11-27T21:06:00Z,,,,
+PMR-0104,19,45,2026-11-25T13:46:00Z,rep_01,Email,Silver,Active,25.38,21.51,24.72,Competitor C,21.16,21.44,499,12,Attached,0.1,23.90,1636.72,-34.93,Open,,,,,,,,,
+PMR-0105,8,9,2026-11-25T19:10:00Z,rep_02,Email,Bronze,Active,18.91,14.78,18.77,Competitor A,16.73,16.88,284,8,Attached,0.08,16.07,536.76,596.4,Open,,,,,,,,,
+PMR-0106,34,47,2026-11-25T20:04:00Z,rep_04,Portal,Silver,Active,49.39,39.48,46.94,Competitor C,40.75,41.07,127,0,Attached,0.12,44.87,745.49,201.93,Open,,,,,,,,,
+PMR-0107,13,46,2026-11-25T23:33:00Z,rep_02,Email,Gold,Active,32.71,28.75,32.17,Competitor D,26.68,26.91,1445,10,Attached,0.1,31.95,7600.7,-2658.8,Open,,,,,,,,,
+PMR-0108,34,1,2026-11-25T23:50:00Z,rep_01,Email,Silver,Active,50.54,39.96,48.25,Competitor B,45.29,45.73,730,2,Verbal,0.1,44.40,1839.6,4212.1,Open,,,,,,,,,
+PMR-0109,39,25,2026-11-26T00:53:00Z,rep_10,Email,Silver,Active,17.99,14.61,17.64,Competitor B,15.49,15.64,91,34,Attached,0.06,15.55,182.0,93.73,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0110,23,48,2026-11-26T02:18:00Z,rep_06,Email,Silver,Active,62.28,48.08,61.75,Competitor E,57.82,58.54,1197,4,Attached,0.06,51.15,3842.37,12520.62,Approved,58.54,0.00,Request meets margin floor,mgr_03,2026-11-28T02:18:00Z,,,,
+PMR-0111,39,54,2026-11-26T07:45:00Z,rep_11,Email,Silver,Active,128.62,96.8,124.77,Competitor D,104.79,105.89,414,6,Attached,0.1,107.56,7816.32,3763.26,Open,,,,,,,,,
+PMR-0112,31,28,2026-11-26T09:59:00Z,rep_11,Portal,Silver,Active,144.69,,141.05,Competitor D,131.73,133.53,1026,6,Attached,0.1,,7715.52,,Open,,,,,,,MISSING_COST,High,Unit cost not on file; floor price cannot be computed
+PMR-0113,7,18,2026-11-26T10:11:00Z,rep_08,Email,Silver,Active,57.81,49.29,56.78,Competitor A,46.0,46.11,182,10,Attached,0.06,52.44,1941.94,-578.76,Countered,52.44,1152.06,Countered at margin floor price,mgr_01,2026-11-28T04:11:00Z,,,,
+PMR-0114,31,20,2026-11-26T10:31:00Z,rep_01,Phone,Silver,Active,12.54,9.63,12.32,Competitor C,10.35,10.47,88,2,Attached,0.06,10.25,162.8,73.92,Open,,,,,,,,,
+PMR-0115,11,58,2026-11-26T11:00:00Z,rep_09,Email,Bronze,Active,1015.7,850.68,1013.74,Competitor C,829.79,837.56,160,11,Attached,0.12,966.69,28188.8,-2099.2,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0116,35,18,2026-11-26T11:22:00Z,rep_09,Phone,Gold,Active,57.81,49.29,56.32,Competitor E,49.28,50.0,927,11,Verbal,0.06,52.44,5858.64,658.17,Countered,52.44,2261.88,Countered at margin floor price,mgr_01,2026-11-27T04:22:00Z,,,,
+PMR-0117,32,9,2026-11-26T12:17:00Z,rep_05,Email,Bronze,Active,18.91,14.78,18.52,Competitor E,15.59,15.72,3134,1,Attached,0.08,16.07,8775.2,2945.96,Open,,,,,,,,,
+PMR-0118,25,30,2026-11-26T13:14:00Z,rep_08,Email,Silver,Active,959.77,724.75,934.4,Competitor A,843.38,853.51,759,4,Attached,0.1,805.28,61395.51,97728.84,Open,,,,,,,,,
+PMR-0119,20,30,2026-11-26T14:07:00Z,rep_01,Phone,Silver,Active,959.77,724.75,933.98,Competitor D,838.98,843.53,141,7,Attached,0.1,805.28,12753.45,16747.98,Open,,,,,,,,,
+PMR-0120,5,38,2026-11-26T18:21:00Z,rep_07,Email,Silver,EndOfLife,20.58,17.19,19.93,Competitor B,18.18,18.24,178,12,Attached,0.08,18.69,300.82,186.9,Open,,,,,,,END_OF_LIFE,Low,SKU is end of life; pricing needs product owner sign-off
+PMR-0121,14,48,2026-11-26T19:57:00Z,rep_04,Email,Gold,Active,62.28,48.08,61.53,Competitor D,51.61,52.26,1683,13,Attached,0.06,51.15,15601.41,7034.94,Approved,52.26,0.00,Request meets margin floor,mgr_02,2026-11-28T15:57:00Z,,,,
+PMR-0122,37,7,2026-11-26T22:37:00Z,rep_11,Phone,Bronze,Active,776.85,633.55,767.35,Competitor A,710.53,715.17,218,9,Attached,0.06,673.99,11375.24,17793.16,Approved,715.17,0.00,Request meets margin floor,mgr_03,2026-11-28T15:37:00Z,,,,
+PMR-0123,7,2,2026-11-26T23:42:00Z,rep_11,Portal,Silver,Active,22.19,19.59,21.37,Competitor A,19.97,20.14,2771,12,Attached,0.06,20.85,3408.33,1524.05,Open,,,,,,PMR-0099,DUPLICATE_REQUEST,Low,Same customer and SKU already requested in the last 3 days
+PMR-0124,12,14,2026-11-27T00:12:00Z,rep_11,Portal,Bronze,Active,991.39,822.1,961.83,Competitor A,870.52,873.75,1414,3,Attached,0.1,913.45,124545.12,73033.1,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0125,5,59,2026-11-27T01:50:00Z,rep_06,Email,Silver,Active,203.81,157.48,203.74,Competitor E,180.85,182.67,82,9,Missing,0.08,171.18,1727.74,2065.58,Open,,,,,,,NO_EVIDENCE,Medium,No competitor quote attached
+PMR-0126,19,45,2026-11-27T04:46:00Z,rep_02,Email,Silver,Active,25.38,21.51,24.72,Competitor C,21.16,21.44,499,12,Attached,0.1,23.90,1636.72,-34.93,Open,,,,,,PMR-0104,DUPLICATE_REQUEST,Low,Same customer and SKU already requested in the last 3 days
+PMR-0127,18,7,2026-11-27T05:35:00Z,rep_11,Email,Bronze,Active,776.85,633.55,757.23,Competitor A,727.77,733.62,191,1,Attached,0.06,673.99,4509.51,19113.37,Open,,,,,,,,,
+PMR-0128,28,49,2026-11-27T12:19:00Z,rep_03,Email,Gold,Active,11.06,9.25,10.75,Competitor A,10.24,10.34,1895,59,Attached,0.06,9.85,776.95,2065.55,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0129,32,33,2026-11-27T13:27:00Z,rep_03,Email,Bronze,Active,44.9,35.89,43.8,Competitor C,37.71,37.83,4716,13,Missing,0.1,39.88,28154.52,9149.04,Open,,,,,,,NO_EVIDENCE,Medium,No competitor quote attached
+PMR-0130,14,8,2026-11-27T15:18:00Z,rep_07,Phone,Gold,Active,701.38,592.62,665.8,Competitor A,652.36,660.47,213,1,Attached,0.06,630.45,1135.29,14452.05,Open,,,,,,,,,
+PMR-0131,9,10,2026-11-27T19:35:00Z,rep_03,Email,Silver,Active,266.17,,265.22,Competitor D,243.84,245.21,4029,5,Verbal,0.06,,80620.29,,Open,,,,,,,MISSING_COST,High,Unit cost not on file; floor price cannot be computed
+PMR-0132,2,22,2026-11-28T02:34:00Z,rep_07,Portal,Bronze,Active,58.0,43.39,56.5,Competitor A,55.25,55.39,247,1,Attached,0.06,46.16,274.17,2964.0,Open,,,,,,,,,
+PMR-0133,3,20,2026-11-28T02:34:00Z,rep_01,Phone,Silver,Active,12.54,9.63,12.07,Competitor D,10.64,10.7,53,14,Attached,0.06,10.25,72.61,56.71,Open,,,,,,,,,
+PMR-0134,21,51,2026-11-28T03:46:00Z,rep_01,Email,Silver,Active,35.88,27.31,35.22,Competitor A,33.82,33.97,348,12,Attached,0.06,29.06,435.0,2317.68,Open,,,,,,,,,
+PMR-0135,17,59,2026-11-28T03:54:00Z,rep_03,Email,Bronze,Active,203.81,157.48,203.41,Competitor E,166.0,167.6,2804,5,Attached,0.08,171.18,100411.24,28376.48,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0136,4,49,2026-11-28T08:59:00Z,rep_12,Email,Bronze,Active,11.06,9.25,10.79,Competitor D,8.69,8.7,289,8,Attached,0.06,9.85,604.01,-158.95,Open,,,,,,,,,
+PMR-0137,36,58,2026-11-28T12:51:00Z,rep_06,Phone,Silver,Active,1015.7,,972.74,Competitor E,851.12,862.88,509,1,Attached,0.12,,55918.74,,Open,,,,,,,MISSING_COST,High,Unit cost not on file; floor price cannot be computed
+PMR-0138,23,57,2026-11-28T14:23:00Z,rep_03,Email,Silver,Active,1051.87,820.97,1027.62,Competitor A,954.7,960.46,172,13,Attached,0.08,892.36,11551.52,23992.28,Open,,,,,,,,,
+PMR-0139,30,3,2026-11-28T15:19:00Z,rep_11,Email,Silver,Active,143.17,125.05,136.43,Competitor C,121.18,121.84,4599,52,Verbal,0.12,142.11,67099.41,-14762.79,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0140,12,24,2026-11-28T20:15:00Z,rep_11,Email,Bronze,Active,574.58,478.51,558.87,Competitor C,532.72,535.48,202,9,Attached,0.06,509.06,4724.78,11507.94,Open,,,,,,,,,
+PMR-0141,20,56,2026-11-28T23:40:00Z,rep_04,Portal,Silver,Active,11.22,10.01,10.98,Competitor B,9.24,9.32,226,9,Attached,0.12,11.38,375.16,-155.94,Open,,,,,,,,,
+PMR-0142,11,11,2026-11-29T01:33:00Z,rep_02,Email,Bronze,Active,835.95,646.38,826.92,Competitor C,776.86,785.67,145,2,Attached,0.06,687.64,5981.25,20197.05,Approved,785.67,0.00,Request meets margin floor,mgr_03,2026-11-30T21:33:00Z,,,,
+PMR-0143,12,27,2026-11-29T02:02:00Z,rep_11,Email,Bronze,Active,164.4,146.77,163.45,Competitor A,154.36,155.48,2287,11,Attached,0.12,166.79,18227.39,19919.77,Open,,,,,,,,,
+PMR-0144,38,23,2026-11-29T03:22:00Z,rep_07,Email,Silver,Active,53.7,41.41,51.44,Competitor D,47.59,47.65,428,7,Attached,0.06,44.06,1622.12,2670.72,Open,,,,,,,,,
+PMR-0145,40,55,2026-11-29T06:06:00Z,rep_12,Email,Gold,Active,465.93,372.2,443.95,Competitor B,364.38,365.78,294,11,Verbal,0.06,395.96,22981.98,-1887.48,Open,,,,,,,,,
+PMR-0146,34,20,2026-11-29T08:44:00Z,rep_11,Portal,Silver,Active,12.54,9.63,11.98,Competitor B,11.57,11.71,132,12,Attached,0.06,10.25,35.64,274.56,Open,,,,,,,,,
+PMR-0147,18,7,2026-11-29T10:35:00Z,rep_03,Email,Bronze,Active,776.85,633.55,757.23,Competitor A,727.77,733.62,191,1,Attached,0.06,673.99,4509.51,19113.37,Open,,,,,,PMR-0127,DUPLICATE_REQUEST,Low,Same customer and SKU already requested in the last 3 days
+PMR-0148,26,11,2026-11-29T11:51:00Z,rep_02,Portal,Gold,Active,835.95,646.38,803.26,Competitor E,717.83,719.42,4139,9,Verbal,0.06,687.64,347013.76,302312.56,Open,,,,,,,,,
+PMR-0149,10,22,2026-11-29T12:40:00Z,rep_09,Email,Bronze,Active,58.0,43.39,57.24,Competitor E,52.89,53.26,60,14,Attached,0.06,46.16,238.8,592.2,Approved,53.26,0.00,Request meets margin floor,mgr_02,2026-11-29T20:40:00Z,,,,
+PMR-0150,35,56,2026-11-29T15:22:00Z,rep_10,Email,Gold,Active,11.22,10.01,10.74,Competitor B,10.06,10.12,61,51,Attached,0.12,11.38,37.82,6.71,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0151,17,51,2026-11-29T16:21:00Z,rep_02,Portal,Bronze,Active,35.88,27.31,35.07,Competitor B,29.32,29.71,421,12,Attached,0.06,29.06,2256.56,1010.4,Approved,29.71,0.00,Request meets margin floor,mgr_03,2026-12-01T04:21:00Z,,,,
+PMR-0152,9,10,2026-11-29T17:35:00Z,rep_08,Email,Silver,Active,266.17,229.92,265.22,Competitor D,243.84,245.21,4029,5,Verbal,0.06,244.60,80620.29,61603.41,Open,,,,,,PMR-0131,DUPLICATE_REQUEST,Low,Same customer and SKU already requested in the last 3 days
+PMR-0153,40,49,2026-11-29T21:19:00Z,rep_10,Portal,Gold,Active,11.06,9.25,10.67,Competitor C,9.85,9.88,414,0,Attached,0.06,9.85,327.06,260.82,Open,,,,,,,,,
+PMR-0154,2,48,2026-11-30T01:37:00Z,rep_11,Portal,Bronze,Active,62.28,48.08,61.83,Competitor D,51.71,52.25,148,1,Verbal,0.06,51.15,1417.84,617.16,Approved,52.25,0.00,Request meets margin floor,mgr_01,2026-12-02T07:37:00Z,,,,
+PMR-0155,15,10,2026-11-30T01:55:00Z,rep_03,Email,Bronze,Active,266.17,229.92,261.13,Competitor C,219.72,221.72,3108,8,Attached,0.06,244.60,122486.28,-25485.6,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0156,17,34,2026-11-30T03:05:00Z,rep_08,Email,Bronze,Active,12.09,10.32,12.06,Competitor A,10.51,10.51,118,11,Attached,0.06,10.98,182.9,22.42,Open,,,,,,,,,
+PMR-0157,13,8,2026-11-30T07:32:00Z,rep_03,Phone,Gold,Active,701.38,592.62,666.45,Competitor D,604.93,606.52,1542,11,Attached,0.06,630.45,92412.06,21433.8,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0158,31,1,2026-11-30T08:50:00Z,rep_09,Portal,Silver,Active,50.54,39.96,48.77,Competitor A,45.19,45.8,1272,2,Attached,0.1,44.40,3777.84,7428.48,Approved,45.8,0.00,Request meets margin floor,mgr_02,2026-12-02T10:50:00Z,,,,
+PMR-0159,29,12,2026-11-30T08:55:00Z,rep_07,Email,Bronze,EndOfLife,103.09,83.35,101.25,Competitor D,93.77,94.98,4266,2,Attached,0.08,90.60,26747.82,49613.58,Open,,,,,,,END_OF_LIFE,Low,SKU is end of life; pricing needs product owner sign-off
+PMR-0160,36,37,2026-11-30T13:08:00Z,rep_01,Email,Silver,Active,191.42,153.6,187.43,Competitor A,173.46,174.59,88,9,Attached,0.08,166.96,1129.92,1847.12,Open,,,,,,,,,
+PMR-0161,14,7,2026-11-30T16:12:00Z,rep_01,Portal,Gold,Active,776.85,633.55,720.09,Competitor D,660.09,660.64,739,0,Attached,0.06,673.99,43933.55,20019.51,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0162,30,32,2026-11-30T16:45:00Z,rep_09,Portal,Silver,Active,237.75,186.83,228.8,Competitor B,210.25,211.57,222,12,Attached,0.1,207.59,3825.06,5492.28,Open,,,,,,,,,
+PMR-0163,27,30,2026-11-30T19:12:00Z,rep_10,Email,Bronze,Active,959.77,724.75,947.55,Competitor D,777.68,778.91,2525,5,Attached,0.1,805.28,425816.0,136754.0,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0164,13,42,2026-11-30T19:20:00Z,rep_12,Phone,Gold,Active,78.72,,75.14,Competitor B,68.43,68.49,1525,7,Attached,0.12,,10141.25,,Open,,,,,,,MISSING_COST,High,Unit cost not on file; floor price cannot be computed
+PMR-0165,39,40,2026-12-01T01:45:00Z,rep_02,Portal,Silver,Active,79.68,70.21,78.55,Competitor D,76.5,76.98,519,11,Attached,0.1,78.02,814.83,3513.63,Open,,,,,,,,,
+PMR-0166,37,51,2026-12-01T04:13:00Z,rep_07,Email,Bronze,Active,35.88,27.31,34.94,Competitor A,30.82,31.02,347,0,Attached,0.06,29.06,1360.24,1287.37,Open,,,,,,,,,
+PMR-0167,2,48,2026-12-01T11:37:00Z,rep_07,Portal,Bronze,Active,62.28,48.08,61.83,Competitor D,51.71,52.25,148,1,Verbal,0.06,51.15,1417.84,617.16,Open,,,,,,PMR-0154,DUPLICATE_REQUEST,Low,Same customer and SKU already requested in the last 3 days
+PMR-0168,34,7,2026-12-01T11:41:00Z,rep_06,Portal,Silver,Active,776.85,633.55,751.26,Competitor B,657.98,658.39,117,1,Attached,0.06,673.99,10865.79,2906.28,Open,,,,,,,,,
+PMR-0169,20,8,2026-12-01T12:58:00Z,rep_10,Email,Silver,Active,701.38,592.62,676.61,Competitor B,592.1,595.99,3533,1,Verbal,0.06,630.45,284830.46,11906.21,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0170,3,60,2026-12-01T15:27:00Z,rep_05,Phone,Silver,Active,17.6,13.9,17.28,Competitor E,15.86,15.96,4328,3,Attached,0.12,15.80,5712.96,8915.68,Approved,15.96,0.00,Request meets margin floor,mgr_01,2026-12-03T22:27:00Z,,,,
+PMR-0171,34,37,2026-12-02T04:34:00Z,rep_04,Email,Silver,Active,191.42,153.6,184.51,Competitor C,169.05,169.3,201,7,Attached,0.08,166.96,3057.21,3155.7,Open,,,,,,,,,
+PMR-0172,24,7,2026-12-02T06:28:00Z,rep_06,Portal,Silver,Active,776.85,633.55,740.58,Competitor B,704.67,714.11,409,0,Attached,0.06,673.99,10826.23,32949.04,Open,,,,,,,,,
+PMR-0173,1,1,2026-12-02T07:23:00Z,rep_12,Phone,Silver,Active,50.54,39.96,49.87,Competitor B,41.2,41.22,632,6,Attached,0.1,44.40,5466.8,796.32,Open,,,,,,,,,
+PMR-0174,1,5,2026-12-02T07:29:00Z,rep_05,Email,Silver,Active,328.31,278.6,319.75,Competitor B,308.96,311.47,670,14,Verbal,0.12,316.60,5547.6,22022.9,Countered,316.6,3437.10,Countered at margin floor price,mgr_03,2026-12-04T02:29:00Z,,,,
+PMR-0175,33,36,2026-12-02T11:01:00Z,rep_11,Phone,Bronze,Active,29.93,26.41,29.64,Competitor E,25.06,25.41,4576,0,Attached,0.08,28.71,19356.48,-4576.0,Countered,28.71,15100.80,Countered at margin floor price,mgr_02,2026-12-04T03:01:00Z,,,,
+PMR-0176,37,45,2026-12-02T14:25:00Z,rep_08,Email,Bronze,Active,25.38,21.51,25.13,Competitor A,23.17,23.18,169,3,Attached,0.1,23.90,329.55,282.23,Open,,,,,,,,,
+PMR-0177,33,35,2026-12-02T19:31:00Z,rep_07,Phone,Bronze,Active,12.74,10.95,12.59,Competitor E,10.73,10.85,451,8,Attached,0.12,12.45,784.74,-45.1,Open,,,,,,,,,
+PMR-0178,32,27,2026-12-02T20:18:00Z,rep_08,Portal,Bronze,Active,164.4,146.77,161.38,Competitor C,152.64,153.08,2931,6,Attached,0.12,166.79,24327.3,18494.61,Open,,,,,,,,,
+PMR-0179,39,58,2026-12-03T00:21:00Z,rep_06,Email,Silver,Active,1015.7,850.68,1007.15,Competitor E,876.92,881.53,1370,7,Attached,0.12,966.69,172099.4,42264.5,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0180,34,36,2026-12-03T02:20:00Z,rep_05,Email,Silver,Active,29.93,26.41,29.32,Competitor C,24.91,24.98,305,3,Attached,0.08,28.71,1323.7,-436.15,Open,,,,,,,,,
+PMR-0181,3,31,2026-12-03T02:51:00Z,rep_11,Portal,Silver,Active,83.77,70.17,82.43,Competitor C,73.2,74.15,68,12,Attached,0.08,76.28,563.04,270.64,Countered,76.28,144.84,Countered at margin floor price,mgr_02,2026-12-05T04:51:00Z,,,,
+PMR-0182,28,25,2026-12-03T05:27:00Z,rep_10,Email,Gold,Active,17.99,14.61,17.23,Competitor D,15.75,15.92,59,8,Attached,0.06,15.55,77.29,77.29,Open,,,,,,,,,
+PMR-0183,27,19,2026-12-03T08:52:00Z,rep_07,Email,Bronze,Active,405.11,312.93,397.93,Competitor E,361.89,362.27,197,10,Missing,0.12,355.61,7025.02,9719.98,Open,,,,,,,NO_EVIDENCE,Medium,No competitor quote attached
+PMR-0184,6,26,2026-12-03T16:28:00Z,rep_10,Portal,Silver,EndOfLife,331.86,247.86,328.47,Competitor D,307.66,310.15,3431,8,Attached,0.12,281.66,62855.92,213716.99,Open,,,,,,,END_OF_LIFE,Low,SKU is end of life; pricing needs product owner sign-off
+PMR-0185,38,25,2026-12-03T17:12:00Z,rep_12,Portal,Silver,Active,17.99,14.61,17.19,Competitor C,15.3,15.51,3952,13,Attached,0.06,15.55,6639.36,3556.8,Open,,,,,,,,,
+PMR-0186,12,20,2026-12-03T17:42:00Z,rep_07,Phone,Bronze,Active,12.54,9.63,12.3,Competitor C,10.06,10.13,82,1,Attached,0.06,10.25,177.94,41.0,Open,,,,,,,,,
+PMR-0187,20,20,2026-12-03T19:20:00Z,rep_08,Portal,Silver,Active,12.54,9.63,12.46,Competitor E,12.2,12.37,667,1,Attached,0.06,10.25,60.03,1827.58,Open,,,,,,,,,
+PMR-0188,33,35,2026-12-03T20:31:00Z,rep_12,Phone,Bronze,Active,12.74,10.95,12.59,Competitor E,10.73,10.85,451,8,Attached,0.12,12.45,784.74,-45.1,Open,,,,,,PMR-0177,DUPLICATE_REQUEST,Low,Same customer and SKU already requested in the last 3 days
+PMR-0189,29,15,2026-12-03T23:13:00Z,rep_10,Phone,Bronze,Active,380.45,328.95,376.1,Competitor A,358.89,361.29,222,64,Verbal,0.1,365.50,3287.82,7179.48,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0190,28,25,2026-12-04T03:27:00Z,rep_06,Email,Gold,Active,17.99,14.61,17.23,Competitor D,15.75,15.92,59,8,Attached,0.06,15.55,77.29,77.29,Open,,,,,,PMR-0182,DUPLICATE_REQUEST,Low,Same customer and SKU already requested in the last 3 days
+PMR-0191,33,10,2026-12-04T04:21:00Z,rep_05,Portal,Bronze,Active,266.17,229.92,261.74,Competitor A,229.7,230.23,1792,0,Verbal,0.06,244.60,56465.92,555.52,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0192,2,11,2026-12-04T06:06:00Z,rep_02,Phone,Bronze,Active,835.95,646.38,833.64,Competitor D,729.94,731.5,3594,14,Attached,0.06,687.64,367091.16,305921.28,Open,,,,,,,,,
+PMR-0193,16,43,2026-12-04T07:28:00Z,rep_06,Email,Gold,Active,204.18,178.41,200.78,Competitor D,185.6,186.36,3404,8,Attached,0.06,189.80,49085.68,27061.8,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0194,35,6,2026-12-04T08:01:00Z,rep_03,Portal,Gold,Active,62.33,51.03,59.89,Competitor A,53.01,53.55,3110,10,Missing,0.1,56.70,19717.4,7837.2,Open,,,,,,,NO_EVIDENCE,Medium,No competitor quote attached
+PMR-0195,7,58,2026-12-04T11:09:00Z,rep_10,Portal,Silver,Active,1015.7,850.68,999.39,Competitor E,870.53,876.08,2850,6,Attached,0.12,966.69,351433.5,72390.0,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0196,32,2,2026-12-04T13:35:00Z,rep_05,Email,Bronze,Active,22.19,19.59,21.9,Competitor E,20.93,21.23,477,0,Attached,0.06,20.85,319.59,782.28,Open,,,,,,,,,
+PMR-0197,36,10,2026-12-04T15:04:00Z,rep_02,Email,Silver,Active,266.17,229.92,260.56,Competitor D,249.64,250.83,2269,12,Attached,0.06,244.60,22077.37,47444.79,Open,,,,,,,,,
+PMR-0198,2,54,2026-12-04T15:28:00Z,rep_05,Email,Bronze,Active,128.62,96.8,127.99,Competitor A,116.79,118.44,70,3,Attached,0.1,107.56,668.5,1514.8,Open,,,,,,,,,
+PMR-0199,36,57,2026-12-04T16:28:00Z,rep_03,Portal,Silver,Active,1051.87,820.97,1040.74,Competitor D,996.02,998.88,747,10,Attached,0.08,892.36,31269.42,132898.77,Open,,,,,,,,,
+PMR-0200,15,11,2026-12-04T18:11:00Z,rep_04,Email,Bronze,Active,835.95,646.38,813.73,Competitor E,693.19,701.77,113,1,Attached,0.06,687.64,12651.48,6259.07,Approved,701.77,0.00,Request meets margin floor,mgr_01,2026-12-05T13:11:00Z,,,,
+PMR-0201,8,15,2026-12-04T18:21:00Z,rep_09,Email,Bronze,Active,380.45,328.95,371.67,Competitor D,335.49,336.38,117,13,Attached,0.1,365.50,4128.93,869.31,Open,,,,,,,,,
+PMR-0202,16,25,2026-12-04T19:36:00Z,rep_03,Email,Gold,Active,17.99,14.61,16.93,Competitor D,13.98,13.98,1637,0,Attached,0.06,15.55,4829.15,-1031.31,Open,,,,,,,,,
+PMR-0203,31,8,2026-12-04T20:34:00Z,rep_05,Phone,Silver,Active,701.38,592.62,681.31,Competitor A,547.04,549.99,3693,12,Attached,0.06,630.45,484964.76,-157432.59,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0204,28,34,2026-12-04T20:39:00Z,rep_07,Portal,Gold,Active,12.09,10.32,11.57,Competitor C,10.9,10.9,712,68,Verbal,0.06,10.98,477.04,412.96,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0205,25,44,2026-12-04T21:15:00Z,rep_11,Portal,Silver,Active,61.07,50.6,59.64,Competitor A,52.18,52.28,83,4,Attached,0.12,57.50,610.88,139.44,Open,,,,,,,,,
+PMR-0206,17,18,2026-12-04T23:37:00Z,rep_04,Email,Bronze,Active,57.81,49.29,56.4,Competitor D,53.5,54.08,228,13,Attached,0.06,52.44,528.96,1092.12,Open,,,,,,,,,
+PMR-0207,4,28,2026-12-05T02:58:00Z,rep_02,Phone,Bronze,Active,144.69,122.87,144.22,Competitor C,126.28,126.5,2665,7,Missing,0.1,136.53,47223.8,9673.95,Open,,,,,,,NO_EVIDENCE,Medium,No competitor quote attached
+PMR-0208,31,47,2026-12-05T07:02:00Z,rep_11,Email,Silver,Active,49.39,39.48,47.4,Competitor E,44.13,44.63,96,3,Attached,0.12,44.87,265.92,494.4,Open,,,,,,,,,
+PMR-0209,30,38,2026-12-05T11:05:00Z,rep_05,Email,Silver,EndOfLife,20.58,17.19,19.62,Competitor A,16.67,16.68,2280,6,Verbal,0.08,18.69,6703.2,-1162.8,Open,,,,,,,END_OF_LIFE,Low,SKU is end of life; pricing needs product owner sign-off
+PMR-0210,29,19,2026-12-05T11:42:00Z,rep_05,Portal,Bronze,Active,405.11,312.93,398.87,Competitor C,371.2,375.74,576,10,Attached,0.12,355.61,13322.88,36178.56,Open,,,,,,,,,
+PMR-0211,10,2,2026-12-05T12:40:00Z,rep_03,Portal,Bronze,Active,22.19,19.59,21.6,Competitor D,18.58,18.62,1175,3,Attached,0.06,20.85,3501.5,-1139.75,Open,,,,,,,,,
+PMR-0212,10,41,2026-12-05T12:50:00Z,rep_11,Email,Bronze,Active,25.87,20.76,25.51,Competitor A,22.71,22.76,89,2,Attached,0.08,22.57,244.75,178.0,Approved,22.76,0.00,Request meets margin floor,mgr_02,2026-12-07T18:50:00Z,,,,
+PMR-0213,2,36,2026-12-05T13:18:00Z,rep_09,Portal,Bronze,Active,29.93,26.41,29.87,Competitor E,25.8,25.88,178,4,Attached,0.08,28.71,710.22,-94.34,Open,,,,,,,,,
+PMR-0214,29,16,2026-12-05T14:13:00Z,rep_03,Email,Bronze,Active,15.16,13.38,15.0,Competitor A,12.72,12.75,1645,0,Attached,0.08,14.55,3701.25,-1036.35,Open,,,,,,,,,
+PMR-0215,36,23,2026-12-05T17:19:00Z,rep_07,Email,Silver,Active,53.7,41.41,51.89,Competitor D,49.02,49.09,1810,12,Attached,0.06,44.06,5068.0,13900.8,Open,,,,,,,,,
+PMR-0216,27,20,2026-12-05T20:42:00Z,rep_08,Email,Bronze,Active,12.54,,12.33,Competitor E,11.15,11.27,1701,5,Attached,0.06,,1803.06,,Open,,,,,,,MISSING_COST,High,Unit cost not on file; floor price cannot be computed
+PMR-0217,12,19,2026-12-05T22:03:00Z,rep_12,Portal,Bronze,Active,405.11,312.93,398.49,Competitor A,330.38,334.71,104,40,Attached,0.12,355.61,6633.12,2265.12,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0218,17,52,2026-12-06T01:00:00Z,rep_05,Phone,Bronze,Active,66.11,55.08,64.61,Competitor D,62.56,63.4,205,2,Attached,0.1,61.20,248.05,1705.6,Open,,,,,,,,,
+PMR-0219,9,22,2026-12-06T02:39:00Z,rep_01,Email,Silver,Active,58.0,43.39,56.05,Competitor C,54.82,55.06,59,5,Attached,0.06,46.16,58.41,688.53,Open,,,,,,,,,
+PMR-0220,10,7,2026-12-06T06:39:00Z,rep_06,Email,Bronze,Active,776.85,,764.65,Competitor E,697.34,706.87,170,5,Attached,0.06,,9822.6,,Open,,,,,,,MISSING_COST,High,Unit cost not on file; floor price cannot be computed
+PMR-0221,16,19,2026-12-06T07:41:00Z,rep_03,Phone,Gold,Active,405.11,312.93,397.29,Competitor A,370.5,374.12,161,12,Verbal,0.12,355.61,3730.37,9851.59,Open,,,,,,,,,
+PMR-0222,9,41,2026-12-06T07:57:00Z,rep_12,Email,Silver,Active,25.87,20.76,24.64,Competitor D,22.96,23.05,3248,13,Missing,0.08,22.57,5164.32,7437.92,Open,,,,,,,NO_EVIDENCE,Medium,No competitor quote attached
+PMR-0223,8,44,2026-12-06T08:29:00Z,rep_06,Email,Bronze,Active,61.07,50.6,60.52,Competitor A,50.57,50.64,1206,8,Verbal,0.12,57.50,11915.28,48.24,Open,,,,,,,,,
+PMR-0224,35,12,2026-12-06T11:14:00Z,rep_11,Email,Gold,EndOfLife,103.09,83.35,101.17,Competitor B,94.54,94.62,2046,14,Attached,0.08,90.60,13401.3,23058.42,Open,,,,,,,END_OF_LIFE,Low,SKU is end of life; pricing needs product owner sign-off
+PMR-0225,5,60,2026-12-06T11:36:00Z,rep_04,Email,Silver,Active,17.6,13.9,16.74,Competitor E,16.31,16.51,2115,6,Attached,0.12,15.80,486.45,5520.15,Open,,,,,,,,,
+PMR-0226,10,49,2026-12-06T11:43:00Z,rep_12,Portal,Bronze,Active,11.06,9.25,10.97,Competitor A,10.02,10.08,76,13,Attached,0.06,9.85,67.64,63.08,Open,,,,,,,,,
+PMR-0227,12,31,2026-12-06T13:39:00Z,rep_12,Phone,Bronze,Active,83.77,70.17,82.77,Competitor E,71.13,71.85,198,8,Verbal,0.08,76.28,2162.16,332.64,Open,,,,,,,,,
+PMR-0228,5,9,2026-12-06T13:52:00Z,rep_05,Phone,Silver,Active,18.91,14.78,18.67,Competitor E,17.89,17.92,72,44,Attached,0.08,16.07,54.0,226.08,Open,,,,,,,STALE_QUOTE,Medium,Competitor quote is older than 30 days
+PMR-0229,3,27,2026-12-06T15:52:00Z,rep_10,Portal,Silver,Active,164.4,146.77,157.93,Competitor C,138.21,139.66,1358,7,Attached,0.12,166.79,24810.66,-9655.38,Open,,,,,,,,,
+PMR-0230,39,50,2026-12-06T18:40:00Z,rep_05,Email,Silver,Active,247.48,215.06,235.83,Competitor A,205.15,205.32,4244,1,Verbal,0.08,233.77,129484.44,-41336.56,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0231,6,60,2026-12-06T19:40:00Z,rep_02,Email,Silver,Active,17.6,13.9,16.75,Competitor C,15.16,15.2,151,3,Attached,0.12,15.80,234.05,196.3,Countered,15.8,90.60,Countered at margin floor price,mgr_02,2026-12-07T19:40:00Z,,,,
+PMR-0232,33,20,2026-12-06T20:54:00Z,rep_11,Email,Bronze,Active,12.54,9.63,12.44,Competitor D,10.28,10.35,3327,2,Attached,0.06,10.25,6953.43,2395.44,Open,,,,,,,,,
+PMR-0233,26,54,2026-12-07T01:24:00Z,rep_11,Portal,Gold,Active,128.62,96.8,124.41,Competitor B,106.63,107.05,387,1,Attached,0.1,107.56,6718.32,3966.75,Open,,,,,,,,,
+PMR-0234,31,36,2026-12-07T05:38:00Z,rep_12,Phone,Silver,Active,29.93,26.41,29.09,Competitor D,24.34,24.39,1269,10,Attached,0.08,28.71,5964.3,-2563.38,Open,,,,,,,,,
+PMR-0235,32,43,2026-12-07T06:44:00Z,rep_09,Portal,Bronze,Active,204.18,178.41,198.89,Competitor C,163.12,164.6,237,3,Verbal,0.06,189.80,8126.73,-3272.97,Open,,,,,,,,,
+PMR-0236,17,47,2026-12-07T07:06:00Z,rep_10,Email,Bronze,Active,49.39,39.48,49.25,Competitor E,43.3,43.63,543,9,Attached,0.12,44.87,3051.66,2253.45,Open,,,,,,,,,
+PMR-0237,9,8,2026-12-07T09:54:00Z,rep_12,Portal,Silver,Active,701.38,592.62,673.4,Competitor E,545.77,553.39,3469,12,Attached,0.06,630.45,416314.69,-136088.87,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0238,11,18,2026-12-07T13:10:00Z,rep_01,Portal,Bronze,Active,57.81,49.29,57.47,Competitor A,49.0,49.35,1908,0,Attached,0.06,52.44,15492.96,114.48,Countered,52.44,5895.72,Countered at margin floor price,mgr_01,2026-12-09T07:10:00Z,,,,
+PMR-0239,26,48,2026-12-07T14:41:00Z,rep_10,Phone,Gold,Active,62.28,48.08,60.99,Competitor A,49.42,50.03,4004,13,Verbal,0.06,51.15,43883.84,7807.8,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year
+PMR-0240,38,15,2026-12-08T02:05:00Z,rep_11,Portal,Silver,Active,380.45,328.95,380.41,Competitor A,353.36,357.49,4337,2,Attached,0.1,365.50,99404.04,123777.98,Open,,,,,,,HIGH_VALUE_BELOW_FLOOR,High,Request is below margin floor and gives up at least $25k a year

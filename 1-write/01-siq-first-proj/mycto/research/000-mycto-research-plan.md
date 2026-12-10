@@ -34,6 +34,8 @@ The owners questioned 2 and 3. The SMB market doc ([[007-smb-communication-platf
 | F | Proactive preferences at onboarding | [[002-onboarding-proactive-preferences]] | P2 | Started: draft options | Onboarding step and data each option needs |
 | G | Google Workspace gap | [[005-google-workspace-gap]] | P1 | Opened today | Does TD SYNNEX have a Google route? |
 
+**2026-12-10:** Deep research on A, B, C, D and G is synthesised in [[006-research-synthesis-and-decisions]], with decisions awaiting Zak.
+
 ## Sequence
 1. **This week:** A and B together. A gives the scope the owners asked for. B gets questions to Dara while the questionnaire idea is fresh.
 2. **Next:** C and G. Both decide whether non-Microsoft firms can be served and whether Slice 2 needs transcripts at all.
